@@ -50,11 +50,8 @@ class PostsController {
         };
         this.getAllPostPaging = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword;
                 const keyword = req.query.keyword || '';
-                // const page: number = Number(req.params.page);
                 const page = Number(req.query.page);
-                //  console.log("keyword:", keyword, " | page:", page);
                 const pagination = await this.postService.getAllPostPaging(keyword, page);
                 res.status(200).json(pagination);
             }
@@ -64,7 +61,6 @@ class PostsController {
         };
         this.deletePost = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword     
                 const userId = req.user.id;
                 const postId = req.params.id;
                 const resultr = await this.postService.deletePost(userId, postId);
@@ -76,7 +72,6 @@ class PostsController {
         };
         this.likePost = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword     
                 const userId = req.user.id;
                 const postId = req.params.id;
                 const likes = await this.postService.likePost(userId, postId);
@@ -88,7 +83,6 @@ class PostsController {
         };
         this.unlikePost = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword     
                 const userId = req.user.id;
                 const postId = req.params.id;
                 const likes = await this.postService.unlikePost(userId, postId);
@@ -100,7 +94,6 @@ class PostsController {
         };
         this.addComment = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword     
                 const userId = req.user.id;
                 const content = req.body.content;
                 const postId = req.params.id;
@@ -113,7 +106,6 @@ class PostsController {
         };
         this.deleteComment = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword  
                 const commentId = req.params.commentId;
                 const postId = req.params.id;
                 const userId = req.user.id;

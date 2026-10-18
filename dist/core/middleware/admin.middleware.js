@@ -2,7 +2,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const exceptions_1 = require("../exceptions");
 const users_1 = require("../../modules/users");
-// Extend Express Request interface để có type cho req.user
 const adminMiddleware = async (req, res, next) => {
     try {
         // Kiểm tra xem user đã được xác thực chưa

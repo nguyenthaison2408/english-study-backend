@@ -18,6 +18,16 @@ class ChatController {
                 next(error);
             }
         };
+        this.getChat = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const result = await this.chatService.getChat(userId);
+                res.status(201).json(result);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
     }
 }
 exports.default = ChatController;

@@ -11,35 +11,40 @@ const cors_1 = __importDefault(require("cors"));
 const helmet_1 = __importDefault(require("helmet"));
 const utils_1 = require("./core/utils");
 const middleware_1 = require("./core/middleware");
+const http_1 = require("http");
+const socket_1 = __importDefault(require("./core/socket/socket"));
 class App {
     constructor(routes) {
-        this.app = (0, express_1.default)(); //Tạo HTTP server
+        this.app = (0, express_1.default)();
         this.port = process.env.PORT || 5000;
         this.production = process.env.NODE_ENV == "production" ? true : false;
-        this.connectToDatabase(); // Gọi kết nối DB
+        this.connectToDatabase();
         this.initializeMiddleware();
         this.initializeRoutes(routes);
         this.initializeErrorMiddleware();
     }
-    //hàm run
     listen() {
-        this.app.listen(this.port, () => {
-            utils_1.Logger.info("Server đang chạy tại cổng " + this.port);
+        this.server = (0, http_1.createServer)(this.app);
+        // Khởi tạo Socket.IO
+        socket_1.default.initialize(this.server);
+        this.server.listen(this.port, () => {
+            utils_1.Logger.info(` Server đang chạy tại http://localhost:${this.port}`);
+            utils_1.Logger.info(` Socket.IO ready on http://localhost:${this.port}`);
         });
     }
-    //duyệt hết các route truy cập vào 
+    // Duyệt hết các route truy cập vào
     initializeRoutes(routes) {
         routes.forEach((route) => {
             this.app.use('/', route.router);
         });
     }
-    //bảo mật
+    // Bảo mật
     initializeMiddleware() {
         if (this.production) {
-            this.app.use((0, hpp_1.default)()); //lọc giá trị trùng
+            this.app.use((0, hpp_1.default)());
             this.app.use((0, helmet_1.default)());
             this.app.use((0, morgan_1.default)('combined'));
-            this.app.use((0, cors_1.default)({ origin: 'your.domain.com', credentials: true })); //chỉ cho phép domain chỉ định try cập  
+            this.app.use((0, cors_1.default)({ origin: 'your.domain.com', credentials: true }));
         }
         else {
             this.app.use((0, morgan_1.default)('dev'));
@@ -51,7 +56,7 @@ class App {
     initializeErrorMiddleware() {
         this.app.use(middleware_1.errorMiddleware);
     }
-    // kết nối database
+    // Kết nối database
     async connectToDatabase() {
         const connectString = process.env.MONGODB_URI;
         if (!connectString) {
@@ -61,7 +66,7 @@ class App {
         await mongoose_1.default.connect(connectString).catch((reason) => {
             utils_1.Logger.error(reason);
         });
-        utils_1.Logger.info("Kết nối MongoDB Atlas thành công!");
+        utils_1.Logger.info(" Kết nối MongoDB Atlas thành công!");
     }
 }
 exports.default = App;

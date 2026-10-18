@@ -17,6 +17,26 @@ class UsersController {
                 next(error);
             }
         };
+        this.registerAdmin = async (req, res, next) => {
+            try {
+                const model = req.body;
+                const tokenData = await this.userService.createAdmin(model);
+                res.status(201).json(tokenData);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.login = async (req, res, next) => {
+            try {
+                const model = req.body;
+                const result = await this.userService.login(model);
+                res.status(200).json(result);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
         this.getUserById = async (req, res, next) => {
             try {
                 const userId = req.params.id;
@@ -49,11 +69,8 @@ class UsersController {
         };
         this.getAllUserPaging = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword;
                 const keyword = req.query.keyword || '';
-                // const page: number = Number(req.params.page);
-                const page = Number(req.query.page);
-                //  console.log("keyword:", keyword, " | page:", page);
+                const page = Number(req.query.page) || 1;
                 const pagination = await this.userService.getAllUserPaging(keyword, page);
                 res.status(200).json(pagination);
             }
@@ -63,9 +80,8 @@ class UsersController {
         };
         this.deleteUser = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword      
-                const resultr = await this.userService.deleteUser(req.params.id);
-                res.status(200).json(resultr);
+                const result = await this.userService.deleteUser(req.params.id);
+                res.status(200).json(result);
             }
             catch (error) {
                 next(error);
@@ -87,6 +103,81 @@ class UsersController {
                 const userId = req.params.id;
                 const progress = await this.userService.getUserProgress(userId);
                 res.status(200).json(progress);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.sendFriendRequest = async (req, res, next) => {
+            try {
+                const senderId = req.user.id;
+                const dto = req.body;
+                const request = await this.userService.sendFriendRequest(senderId, dto.receiverId);
+                res.status(201).json(request);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.acceptFriendRequest = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const requestId = req.params.requestId;
+                const user = await this.userService.acceptFriendRequest(requestId, userId);
+                res.status(200).json(user);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.rejectFriendRequest = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const requestId = req.params.requestId;
+                await this.userService.rejectFriendRequest(requestId, userId);
+                res.status(200).json({ message: "Đã từ chối yêu cầu kết bạn" });
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.cancelFriendRequest = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const requestId = req.params.requestId;
+                await this.userService.cancelFriendRequest(requestId, userId);
+                res.status(200).json({ message: "Đã hủy yêu cầu kết bạn" });
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.removeFriend = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const friendId = req.params.friendId;
+                const user = await this.userService.removeFriend(userId, friendId);
+                res.status(200).json(user);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.getPendingRequests = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const requests = await this.userService.getPendingRequests(userId);
+                res.status(200).json(requests);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        this.getFriends = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const friends = await this.userService.getFriends(userId);
+                res.status(200).json(friends);
             }
             catch (error) {
                 next(error);

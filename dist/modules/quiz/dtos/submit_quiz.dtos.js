@@ -10,7 +10,6 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.UserAnswerDto = void 0;
-// submit_quiz_dto.ts
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class UserAnswerDto {
@@ -23,7 +22,7 @@ __decorate([
 ], UserAnswerDto.prototype, "questionId", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsOptional)(),
     __metadata("design:type", String)
 ], UserAnswerDto.prototype, "selectedOption", void 0);
 class SubmitQuizDto {

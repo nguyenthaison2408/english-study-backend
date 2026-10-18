@@ -15,26 +15,24 @@ class AuthService {
     async login(model) {
         //kiểm tra rỗng
         if ((0, utils_1.isEmptyObj)(model)) {
-            throw new exceptions_1.httpException(400, 'lỗi đăng ký rỗng rồi cu');
+            throw new exceptions_1.httpException(400, 'Dữ liệu đăng nhập không được để trống');
         }
         //kiểm tra email tồn tại chưa
         const user = await this.userSchema.findOne({ email: model.email });
         if (!user) {
-            throw new exceptions_1.httpException(409, `sai mail rồi cu (hông có mail nha) ${model.email}`);
+            throw new exceptions_1.httpException(404, `Email không tồn tại trong hệ thống: ${model.email}`);
         }
         const isMatchPassword = await bcryptjs_1.default.compare(model.password, user.password);
         if (!isMatchPassword)
-            throw new exceptions_1.httpException(400, "login sai rồi cu");
-        //rả về token đăng nhập luôn
+            throw new exceptions_1.httpException(400, "Mật khẩu không chính xác");
+        //trả về token đăng nhập luôn
         return this.createToken(user);
     }
     async getCurrentLoginUser(userId) {
-        //kiểm tra email tồn tại chưa
-        // const user = await  this.userSchema.findOne(userId: userId);
-        //vì t tạo thêm cái userID nên không dùng findbyId để tìm theo _id được
+        // Tìm người dùng theo userId
         const user = await this.userSchema.findOne({ userId: userId });
         if (!user) {
-            throw new exceptions_1.httpException(404, `user không tồn tại nha cu`);
+            throw new exceptions_1.httpException(404, `Người dùng không tồn tại`);
         }
         return user;
     }
@@ -54,10 +52,10 @@ class AuthService {
     // }
     createToken(user) {
         const dataInToken = { id: user.userId };
-        const secret = process.env.JWT_SECRET;
-        const expiresIn = 259200; // 3 days
+        const secret = process.env.JWT_TOKEN_SECRET;
+        const expiresIn = 259200;
         return {
-            token: jsonwebtoken_1.default.sign(dataInToken, secret, { expiresIn })
+            token: jsonwebtoken_1.default.sign(dataInToken, secret, { expiresIn: expiresIn }),
         };
     }
 }

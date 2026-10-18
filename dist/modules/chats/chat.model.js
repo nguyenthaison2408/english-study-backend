@@ -52,4 +52,5 @@ const ChatSchema = new mongoose_1.default.Schema({
             },
         }]
 });
+ChatSchema.index({ user1: 1, user2: 1 }, { unique: true });
 exports.default = mongoose_1.default.model('chat', ChatSchema);

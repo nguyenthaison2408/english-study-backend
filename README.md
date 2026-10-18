@@ -1,24 +1,24 @@
-# Web leaning english
+# Web Learning English & TOEIC Preparation
+
+Đồ án Website Luyện Thi Tiếng Anh & TOEIC Trực Tuyến Tích Hợp AI (Google Gemini) và Giao Tiếp Thời Gian Thực (Socket.IO).
 
 ## Technologies Stack
+- Node.js & TypeScript
+- Express.js
+- MongoDB Atlas & Mongoose
+- Socket.IO
+- Google Generative AI (Gemini Flash)
+- VNPay Payment Gateway
 
--Nodejs
--MongoDB
--Express
--TypeScript
+## Thông tin Tác giả
+- Tác giả: **Nguyễn Thái Sơn**
+- Ngày sinh: **24/08/2005**
+- GitHub: [https://github.com/nguyenthaison2408](https://github.com/nguyenthaison2408)
+- Email: [nguyenthaison2408@gmail.com](mailto:nguyenthaison2408@gmail.com)
 
-## command remembers
-- npm init or yarn init
--git init
--git commit -m "Initial commit"
--git config --global user.name "nguyenquanghuy12052005"
--git config --global user.email daotran1252005@gmail.com
--git config --global core.editor "'C:/Program Files/Notepad++/notepad++.exe' -multiInst -nosession"
--git remote add origin https://github.com/nguyenquanghuy12052005/english-backend-DOAN4.git
--git push -u origin main
-
--https://www.npmjs.com/package/morgan
--https://www.npmjs.com/package/validator
--https://www.npmjs.com/package/winston
--https://www.npmjs.com/package/bcryptjs
--npm install reflect-metadata
+## Hướng dẫn Khởi chạy
+```bash
+npm install
+npm run build
+npm run server
+```

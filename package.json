@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "DOAN4 web learning english",
   "main": "dist/server.js",
-  "author": "Quang Huy",
+  "author": "Nguyễn Thái Sơn <nguyenthaison2408@gmail.com>",
   "license": "MIT",
   "scripts": {
     "build": "tsc",

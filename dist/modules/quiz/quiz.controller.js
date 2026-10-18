@@ -7,111 +7,88 @@ const quiz_service_1 = __importDefault(require("./quiz.service"));
 class QuizController {
     constructor() {
         this.quizService = new quiz_service_1.default();
-        // quiz.controller.ts
+        // Create
         this.createQuiz = async (req, res, next) => {
             try {
-                const model = req.body;
-                const result = await this.quizService.createQuiz(model);
+                const result = await this.quizService.createQuiz(req.body);
                 res.status(201).json(result);
             }
             catch (error) {
                 next(error);
             }
         };
-        this.getQuizById = async (req, res, next) => {
-            try {
-                const quizId = req.params.id;
-                const quiz = await this.quizService.getQuizById(quizId);
-                res.status(200).json(quiz);
-            }
-            catch (error) {
-                next(error);
-            }
-        };
+        // Update
         this.updateQuiz = async (req, res, next) => {
             try {
-                const quizId = req.params.id;
-                const model = req.body;
-                const result = await this.quizService.updateQuiz(quizId, model);
+                const result = await this.quizService.updateQuiz(req.params.id, req.body);
                 res.status(200).json(result);
             }
             catch (error) {
                 next(error);
             }
         };
+        // Get All
         this.getAllQuiz = async (req, res, next) => {
             try {
-                const quizzes = await this.quizService.getAllQUiz();
-                res.status(200).json(quizzes);
-            }
-            catch (error) {
-                next(error);
-            }
-        };
-        this.submitQuiz = async (req, res, next) => {
-            try {
-                const model = req.body;
-                // Lấy user ID từ token sau khi middleware ở cái route
-                const userId = req.user.id;
-                const result = await this.quizService.submitQuiz(userId, model);
+                const result = await this.quizService.getAllQUiz();
                 res.status(200).json(result);
             }
             catch (error) {
                 next(error);
             }
         };
-        //      public getAllUserPaging = async (req: Request, res: Response, next: NextFunction) =>{
-        //       try {
-        //         // const keyword: string = req.params.keyword;
-        //           const keyword: string = (req.query.keyword as string) || '';
-        //         // const page: number = Number(req.params.page);
-        //           const page: number = Number(req.query.page);
-        //         //  console.log("keyword:", keyword, " | page:", page);
-        //         const pagination =  await this.userService.getAllUserPaging(keyword, page);
-        //       res.status(200).json(pagination);
-        //       } catch (error) {
-        //           next(error);
-        //       }
-        //   }
+        // Get One
+        this.getQuizById = async (req, res, next) => {
+            try {
+                const result = await this.quizService.getQuizById(req.params.id);
+                res.status(200).json(result);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        // Delete
         this.deleteQuiz = async (req, res, next) => {
             try {
-                // const keyword: string = req.params.keyword      
-                const resultr = await this.quizService.deleteQuiz(req.params.id);
-                res.status(200).json(resultr);
+                const result = await this.quizService.deleteQuiz(req.params.id);
+                res.status(200).json(result);
             }
             catch (error) {
                 next(error);
             }
         };
+        // Submit
+        this.submitQuiz = async (req, res, next) => {
+            try {
+                const userId = req.user.id; // Lấy ID từ Token (authMiddleware)
+                const result = await this.quizService.submitQuiz(userId, req.body);
+                res.status(200).json(result);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
+        // Get Result Detail
         this.getQuizResultById = async (req, res, next) => {
             try {
-                const quizId = req.params.id;
-                const quiz = await this.quizService.getQuizResultById(quizId);
-                res.status(200).json(quiz);
+                const result = await this.quizService.getQuizResultById(req.params.id);
+                res.status(200).json(result);
             }
             catch (error) {
                 next(error);
             }
         };
-        //  public addXP = async (req: Request, res: Response, next: NextFunction) =>{
-        //       try {
-        //           const userId: string = req.params.id;
-        //           const xp: number = Number(req.body.xp)
-        //           const user = await this.userService.addXP(userId, xp);
-        //       res.status(200).json(user);
-        //       } catch (error) {
-        //           next(error);
-        //       }
-        //   }
-        //   public getUserProgress = async (req: Request, res: Response, next: NextFunction) => {
-        //   try {
-        //     const userId: string = req.params.id;
-        //     const progress = await this.userService.getUserProgress(userId);
-        //     res.status(200).json(progress);
-        //   } catch (error) {
-        //     next(error);
-        //   }
-        // }
+        // Get User History
+        this.getHistory = async (req, res, next) => {
+            try {
+                const userId = req.user.id;
+                const history = await this.quizService.getHistoryByUserId(userId);
+                res.status(200).json(history);
+            }
+            catch (error) {
+                next(error);
+            }
+        };
     }
 }
 exports.default = QuizController;

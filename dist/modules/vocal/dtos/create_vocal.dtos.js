@@ -92,13 +92,14 @@ __decorate([
     __metadata("design:type", Object)
 ], MeaningsDto.prototype, "synonyms", void 0);
 class CreateVocalDto {
-    constructor(word, phonetic, image, meanings, voice, level) {
+    constructor(word, phonetic, image, meanings, voice, level, user_learned) {
         this.word = word;
         this.phonetic = phonetic;
         this.image = image;
         this.meanings = meanings;
         this.voice = voice;
         this.level = level;
+        this.user_learned = user_learned;
     }
 }
 exports.default = CreateVocalDto;
@@ -129,6 +130,11 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Object)
 ], CreateVocalDto.prototype, "voice", void 0);
+__decorate([
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.IsString)({ each: true }),
+    __metadata("design:type", Object)
+], CreateVocalDto.prototype, "user_learned", void 0);
 __decorate([
     (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsNotEmpty)(),

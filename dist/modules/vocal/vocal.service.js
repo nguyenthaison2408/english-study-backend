@@ -56,7 +56,8 @@ class VocalService {
             image: vocalDto.image,
             meanings: vocalDto.meanings || [],
             voice: vocalDto.voice,
-            level: vocalDto.level
+            level: vocalDto.level,
+            user_learned: vocalDto.user_learned || []
         });
         const vocal = await newVocal.save();
         return vocal;

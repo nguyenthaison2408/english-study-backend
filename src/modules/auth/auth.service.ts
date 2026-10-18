@@ -17,31 +17,29 @@ import { UserSchema } from '../users';
         
         //kiểm tra rỗng
         if(isEmptyObj(model)){
-            throw new httpException(400,'lỗi đăng ký rỗng rồi cu');
+            throw new httpException(400,'Dữ liệu đăng nhập không được để trống');
         }
 
         //kiểm tra email tồn tại chưa
         const user = await  this.userSchema.findOne({email: model.email});
         if( !user) {
-            throw new httpException(409, `sai mail rồi cu (hông có mail nha) ${model.email}`)
+            throw new httpException(404, `Email không tồn tại trong hệ thống: ${model.email}`)
         }
 
     const isMatchPassword = await bcryptjs.compare(model.password, user.password!);
-    if(!isMatchPassword) throw new httpException(400,"login sai rồi cu");
+    if(!isMatchPassword) throw new httpException(400,"Mật khẩu không chính xác");
 
-        //rả về token đăng nhập luôn
+        //trả về token đăng nhập luôn
         return this.createToken(user);
     }
 
 
      public async getCurrentLoginUser(userId: string) : Promise<IUser> {  
 
-        //kiểm tra email tồn tại chưa
-        // const user = await  this.userSchema.findOne(userId: userId);
-        //vì t tạo thêm cái userID nên không dùng findbyId để tìm theo _id được
+        // Tìm người dùng theo userId
          const user = await this.userSchema.findOne({ userId: userId });
         if( !user) {
-            throw new httpException(404, `user không tồn tại nha cu`)
+            throw new httpException(404, `Người dùng không tồn tại`)
         }
        
         return user;

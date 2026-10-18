@@ -12,6 +12,7 @@ import QuizRoute from "./modules/quiz/quiz.route";
 import GeminiRoute from "./modules/gemini/gemini.route";
 import "dotenv";
 import { VnPayRoute } from "./modules/vnpay";
+import { DashboardRoute } from "./modules/dashboard";
 
 validateEnv(); 
 
@@ -25,6 +26,7 @@ const routes = [
   new QuizRoute(),
   new VnPayRoute(),
   new GeminiRoute(),
+  new DashboardRoute(),
 ];
 
 const app = new App(routes);

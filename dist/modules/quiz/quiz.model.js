@@ -3,14 +3,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-// quiz.model.ts
 const mongoose_1 = __importDefault(require("mongoose"));
 const OptionSchema = new mongoose_1.default.Schema({
     text: { type: String, required: true },
     image: { type: String }
-});
+}, { _id: false });
 const QuestionSchema = new mongoose_1.default.Schema({
-    questionText: { type: String, required: true },
+    questionText: { type: [String], required: true },
     questionImage: String,
     questionAudio: String,
     options: { type: [OptionSchema], required: true },
@@ -21,10 +20,16 @@ const QuestionSchema = new mongoose_1.default.Schema({
 const QuizSchema = new mongoose_1.default.Schema({
     title: { type: String, required: true },
     description: String,
+    audio: { type: String, default: "" },
     part: {
         type: Number,
-        required: true,
-        enum: [1, 2, 3, 4, 5, 6, 7]
+        required: false,
+        default: 0
+    },
+    type: {
+        type: String,
+        enum: ['FULL_TEST', 'PART_TEST', 'MINI_TEST'],
+        default: 'PART_TEST'
     },
     level: {
         type: String,
@@ -32,18 +37,33 @@ const QuizSchema = new mongoose_1.default.Schema({
         enum: ["Easy", "Medium", "Hard"],
         default: "Medium"
     },
+    userPay: [{ type: String }],
+    vip: { type: String,
+        required: false,
+        default: 0
+    },
     timeLimit: { type: Number, required: true },
     questions: { type: [QuestionSchema], required: true },
     totalQuestions: { type: Number, default: 0 },
     maxScore: { type: Number, default: 0 }
+    // ----------------------
 }, {
-    timestamps: true, // auto tạo createdAt + updatedAt
+    timestamps: true,
     collection: "quizzes"
 });
-// Auto tính totalQuestions & maxScore
+// Middleware tự động tính toán số câu hỏi và điểm tối đa trước khi lưu
 QuizSchema.pre("save", function (next) {
-    this.totalQuestions = this.questions.length;
-    this.maxScore = this.questions.reduce((sum, q) => sum + q.point, 0);
+    const quiz = this;
+    if (quiz.questions && Array.isArray(quiz.questions)) {
+        quiz.totalQuestions = quiz.questions.length;
+        quiz.maxScore = quiz.questions.reduce((sum, q) => {
+            return sum + (q.point || 0);
+        }, 0);
+    }
+    else {
+        quiz.totalQuestions = 0;
+        quiz.maxScore = 0;
+    }
     next();
 });
 exports.default = mongoose_1.default.model("Quiz", QuizSchema);

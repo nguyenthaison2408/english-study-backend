@@ -33,5 +33,11 @@ export default class VnPayRoute implements Route {
       authMiddleware,
       this.vnPayController.checkPaymentStatus
     );
+
+    // Lấy toàn bộ lịch sử giao dịch (Admin)
+    this.router.get(
+      `${this.path}/transactions`,
+      this.vnPayController.getAllTransactions
+    );
   }
 }

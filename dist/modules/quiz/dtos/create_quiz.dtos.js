@@ -9,8 +9,7 @@ var __metadata = (this && this.__metadata) || function (k, v) {
     if (typeof Reflect === "object" && typeof Reflect.metadata === "function") return Reflect.metadata(k, v);
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.QuestionDto = exports.OptionDto = void 0;
-// create_quiz_dto.ts
+exports.GroupedQuestionDto = exports.QuestionDto = exports.OptionDto = void 0;
 const class_validator_1 = require("class-validator");
 const class_transformer_1 = require("class-transformer");
 class OptionDto {
@@ -22,26 +21,25 @@ __decorate([
     __metadata("design:type", String)
 ], OptionDto.prototype, "text", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], OptionDto.prototype, "image", void 0);
 class QuestionDto {
 }
 exports.QuestionDto = QuestionDto;
 __decorate([
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    __metadata("design:type", String)
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
 ], QuestionDto.prototype, "questionText", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], QuestionDto.prototype, "questionImage", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], QuestionDto.prototype, "questionAudio", void 0);
 __decorate([
@@ -56,8 +54,8 @@ __decorate([
     __metadata("design:type", String)
 ], QuestionDto.prototype, "correctAnswer", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], QuestionDto.prototype, "explanation", void 0);
 __decorate([
@@ -65,6 +63,33 @@ __decorate([
     (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], QuestionDto.prototype, "point", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", String)
+], QuestionDto.prototype, "description", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Number)
+], QuestionDto.prototype, "number", void 0);
+// Class hỗ trợ cấu trúc nhóm của Part 6, 7
+class GroupedQuestionDto {
+}
+exports.GroupedQuestionDto = GroupedQuestionDto;
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], GroupedQuestionDto.prototype, "groupTitle", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], GroupedQuestionDto.prototype, "passageText", void 0);
+__decorate([
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => QuestionDto),
+    __metadata("design:type", Array)
+], GroupedQuestionDto.prototype, "questions", void 0);
 class CreateQuizDto {
 }
 exports.default = CreateQuizDto;
@@ -74,12 +99,18 @@ __decorate([
     __metadata("design:type", String)
 ], CreateQuizDto.prototype, "title", void 0);
 __decorate([
-    (0, class_validator_1.IsString)(),
     (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
     __metadata("design:type", String)
 ], CreateQuizDto.prototype, "description", void 0);
 __decorate([
-    (0, class_validator_1.IsEnum)([1, 2, 3, 4, 5, 6, 7]),
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsString)(),
+    __metadata("design:type", String)
+], CreateQuizDto.prototype, "audio", void 0);
+__decorate([
+    (0, class_validator_1.IsNumber)(),
+    (0, class_validator_1.IsNotEmpty)(),
     __metadata("design:type", Number)
 ], CreateQuizDto.prototype, "part", void 0);
 __decorate([
@@ -92,8 +123,16 @@ __decorate([
     __metadata("design:type", Number)
 ], CreateQuizDto.prototype, "timeLimit", void 0);
 __decorate([
+    (0, class_validator_1.IsOptional)(),
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ValidateNested)({ each: true }),
     (0, class_transformer_1.Type)(() => QuestionDto),
     __metadata("design:type", Array)
 ], CreateQuizDto.prototype, "questions", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ValidateNested)({ each: true }),
+    (0, class_transformer_1.Type)(() => GroupedQuestionDto),
+    __metadata("design:type", Array)
+], CreateQuizDto.prototype, "data", void 0);

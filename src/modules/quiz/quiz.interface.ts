@@ -28,6 +28,7 @@ export interface IQuiz extends Document {
     level?: string;
     userPay?: string[];
     vip?: string;
+    price?: number;
     
 
     totalQuestions?: number; 

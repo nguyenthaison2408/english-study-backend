@@ -17,6 +17,7 @@ class ChatRoute {
     initializeRoutes() {
         // post data lên http://localhost:5000/api/chats
         this.router.post(this.path, middleware_1.authMiddleware, (0, middleware_1.validationMiddleware)(send_message_dto_1.default, true), this.chatController.createChat);
+        this.router.get(this.path, middleware_1.authMiddleware, this.chatController.getChat);
     }
 }
 exports.default = ChatRoute;

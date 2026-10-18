@@ -1,6 +1,8 @@
 import { NextFunction, Request, Response } from "express";
 import VnPayService from "./vnpay.service";
 import QuizModel from "../quiz/quiz.model"; // Import Quiz model
+import UserModel from "../users/user.model";
+import TransactionModel from "./transaction.model";
 
 export default class VnPayController {
   private vnPayService = new VnPayService();
@@ -94,6 +96,24 @@ public handlePaymentCallback = async (req: Request, res: Response) => {
       return res.redirect('http://localhost:3000/payment-failed');
     }
 
+    // Lưu bản ghi giao dịch Transaction
+    try {
+      const rawAmount = Number(req.query.vnp_Amount);
+      const amountNum = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount / 100 : 50000;
+      await TransactionModel.create({
+        userId,
+        quizId,
+        amount: amountNum,
+        bankCode: (req.query.vnp_BankCode as string) || "VNPAY",
+        txnRef: (req.query.vnp_TxnRef as string) || Date.now().toString(),
+        orderInfo: orderInfo,
+        status: "success"
+      });
+      console.log(' Đã lưu Transaction thành công!');
+    } catch (txErr) {
+      console.error(' Lỗi lưu Transaction:', txErr);
+    }
+
     console.log(' Updated userPay:', quiz.userPay);
 
     // Redirect về route bài quiz
@@ -145,6 +165,54 @@ public handlePaymentCallback = async (req: Request, res: Response) => {
       });
     } catch (error) {
       console.error('Check payment error:', error);
+      next(error);
+    }
+  };
+
+  // Lấy toàn bộ lịch sử giao dịch (cho Admin)
+  public getAllTransactions = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const transactions = await TransactionModel.find({}).sort({ createdAt: -1 });
+      const userIds = [...new Set(transactions.map((t) => t.userId))];
+      const quizIds = [...new Set(transactions.map((t) => t.quizId))];
+
+      const [users, quizzes] = await Promise.all([
+        UserModel.find({ $or: [{ userId: { $in: userIds } }, { _id: { $in: userIds.filter((id) => id.match(/^[0-9a-fA-F]{24}$/)) } }] }, { userId: 1, name: 1, email: 1 }),
+        QuizModel.find({ _id: { $in: quizIds } }, { title: 1, part: 1, price: 1 })
+      ]);
+
+      const userMap: { [key: string]: any } = {};
+      users.forEach((u: any) => {
+        if (u.userId) userMap[u.userId] = u;
+        if (u._id) userMap[u._id.toString()] = u;
+      });
+
+      const quizMap: { [key: string]: any } = {};
+      quizzes.forEach((q: any) => {
+        if (q._id) quizMap[q._id.toString()] = q;
+      });
+
+      const result = transactions.map((t) => ({
+        id: t._id,
+        userId: t.userId,
+        userName: userMap[t.userId]?.name || userMap[t.userId]?.email || "Học viên",
+        userEmail: userMap[t.userId]?.email || "",
+        quizId: t.quizId,
+        quizTitle: quizMap[t.quizId]?.title || "Đề thi TOEIC",
+        part: quizMap[t.quizId]?.part,
+        amount: t.amount,
+        bankCode: t.bankCode,
+        txnRef: t.txnRef,
+        status: t.status,
+        createdAt: t.createdAt
+      }));
+
+      res.status(200).json({
+        success: true,
+        data: result
+      });
+    } catch (error) {
+      console.error("Get transactions error:", error);
       next(error);
     }
   };
