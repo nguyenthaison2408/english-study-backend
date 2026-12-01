@@ -31,4 +31,4 @@ const routes = [
 
 const app = new App(routes);
 
-app.listen();
+app.listen().catch(error => { console.error('Không thể khởi động server:', error.message); process.exitCode = 1; });

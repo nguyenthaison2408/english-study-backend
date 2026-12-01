@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const route_param_1 = require("../../core/utils/route-param");
 const quiz_service_1 = __importDefault(require("./quiz.service"));
 class QuizController {
     constructor() {
@@ -20,7 +21,7 @@ class QuizController {
         // Update
         this.updateQuiz = async (req, res, next) => {
             try {
-                const result = await this.quizService.updateQuiz(req.params.id, req.body);
+                const result = await this.quizService.updateQuiz((0, route_param_1.routeParam)(req, 'id'), req.body);
                 res.status(200).json(result);
             }
             catch (error) {
@@ -30,7 +31,7 @@ class QuizController {
         // Get All
         this.getAllQuiz = async (req, res, next) => {
             try {
-                const result = await this.quizService.getAllQUiz();
+                const result = await this.quizService.getAllQUiz(req.user);
                 res.status(200).json(result);
             }
             catch (error) {
@@ -40,7 +41,7 @@ class QuizController {
         // Get One
         this.getQuizById = async (req, res, next) => {
             try {
-                const result = await this.quizService.getQuizById(req.params.id);
+                const result = await this.quizService.getQuizById((0, route_param_1.routeParam)(req, 'id'), req.user);
                 res.status(200).json(result);
             }
             catch (error) {
@@ -50,7 +51,7 @@ class QuizController {
         // Delete
         this.deleteQuiz = async (req, res, next) => {
             try {
-                const result = await this.quizService.deleteQuiz(req.params.id);
+                const result = await this.quizService.deleteQuiz((0, route_param_1.routeParam)(req, 'id'));
                 res.status(200).json(result);
             }
             catch (error) {
@@ -71,7 +72,7 @@ class QuizController {
         // Get Result Detail
         this.getQuizResultById = async (req, res, next) => {
             try {
-                const result = await this.quizService.getQuizResultById(req.params.id);
+                const result = await this.quizService.getQuizResultById((0, route_param_1.routeParam)(req, 'id'), req.user);
                 res.status(200).json(result);
             }
             catch (error) {

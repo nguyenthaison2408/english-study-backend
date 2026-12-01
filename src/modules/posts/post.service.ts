@@ -25,8 +25,14 @@ export default class PostService {
       return post;
     }
 
- public async updatePost(postId: string, postDto: CreatePostDto) : Promise<IPost> {
-    const updatePostById  = await PostSchema.findByIdAndUpdate( postId, {...postDto},{ new: true }).exec();
+ public async updatePost(postId: string, postDto: CreatePostDto, userId: string) : Promise<IPost> {
+    const allowed: any = {};
+    for (const key of ['content', 'title', 'image'] as const) {
+      if (postDto[key] !== undefined) allowed[key] = postDto[key];
+    }
+    const updatePostById = await PostSchema.findOneAndUpdate(
+      { _id: postId, user: userId }, { $set: allowed }, { new: true, runValidators: true }
+    ).exec();
 
     if(!updatePostById) throw new httpException(400, " lỗi update post") 
 
@@ -47,6 +53,8 @@ export default class PostService {
 
  public async getAllPostPaging(keyword: string, page: number): Promise<IPagination<IPost>> {
      const pageSize: number = Number(process.env.PAGE_SIZE) || 10;
+     if (!Number.isSafeInteger(page) || page < 1) throw new httpException(400, 'Trang không hợp lệ');
+     keyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
      const skip = (page - 1) * pageSize;
  
     // console.log(` SEARCH: keyword="${keyword}", page=${page}, pageSize=${pageSize}, skip=${skip}`);
@@ -89,7 +97,8 @@ public async deletePost(userId: string, postId: string): Promise<IPost> {
    }
 
    // Kiểm tra quyền sở hữu
-   if (post.user.toString() !== userId) {
+   const actor = await UserSchema.findOne({ userId }).select('role');
+   if (post.user.toString() !== userId && actor?.role !== 'admin') {
       throw new httpException(403, "Không có quyền xóa bài viết này");
    }
 
@@ -168,7 +177,7 @@ public async addComment(comment: CreateCommentDto) : Promise<Icomments[]>{
 //    const comment = post.comments.find((c) => c._id.toString() === commentId);
 //    if(!comment) throw new httpException(400, "Không tìm thấy comment");
 
-//    if(comment.user.toString() !== userId)  throw new httpException(401, "không có quyền xoá comment");
+//    if(comment.user.toString() !== userId)  throw new httpException(403, "Không có quyền xóa bình luận này");
 
 //          post.comments =  post.comments.filter(({_id}) => _id.toString() !== commentId);
 //          await post.save();
@@ -213,7 +222,7 @@ public async deleteComment(commentId: string, postId: string, userId: string): P
     console.log('Request user:', userId);
     
     if(comment.user.toString() !== userId) {
-        throw new httpException(401, "không có quyền xoá comment");
+        throw new httpException(403, "Không có quyền xóa bình luận này");
     }
 
     // 4. Xóa comment

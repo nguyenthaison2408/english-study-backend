@@ -17,6 +17,17 @@ class UserService {
         this.userSchema = user_model_1.default;
         this.friendRequestSchema = friendRequest_model_1.default;
     }
+    async getFriendStatus(userId, targetId) {
+        const user = await this.userSchema.findOne({ userId }).select('friends');
+        if (!user)
+            throw new exceptions_1.httpException(401, 'Tài khoản không tồn tại');
+        if (user.friends?.includes(targetId))
+            return { status: 'friends' };
+        const request = await this.friendRequestSchema.findOne({ status: 'pending', $or: [
+                { senderId: userId, receiverId: targetId }, { senderId: targetId, receiverId: userId }
+            ] }).sort({ createdAt: -1 });
+        return request ? { status: request.senderId === userId ? 'sent' : 'pending', requestId: request._id } : { status: 'none' };
+    }
     // --- AUTH METHODS ---
     async createUser(model) {
         if ((0, utils_1.isEmptyObj)(model))
@@ -59,7 +70,9 @@ class UserService {
         return this.createToken(createAdmin);
     }
     async login(loginData) {
-        const user = await this.userSchema.findOne({ email: loginData.email });
+        if (!loginData || typeof loginData.email !== 'string' || typeof loginData.password !== 'string')
+            throw new exceptions_1.httpException(400, 'Thông tin đăng nhập không hợp lệ');
+        const user = await this.userSchema.findOne({ email: loginData.email }).select('+password');
         if (!user)
             throw new exceptions_1.httpException(409, `Email hoặc mật khẩu không đúng`);
         const isMatch = await bcryptjs_1.default.compare(loginData.password, user.password);
@@ -73,32 +86,37 @@ class UserService {
         const user = await this.userSchema.findById(userID);
         if (!user)
             throw new exceptions_1.httpException(400, `Không tìm thấy User ID`);
-        const updateData = { name: model.name };
-        if (model.avatar) {
+        const updateData = {};
+        if (model.name !== undefined)
+            updateData.name = model.name;
+        if (model.avatar !== undefined) {
             updateData.avatar = model.avatar;
         }
         if (model.password) {
             const salt = await bcryptjs_1.default.genSalt(10);
             updateData.password = await bcryptjs_1.default.hash(model.password, salt);
         }
-        const updatedUser = await this.userSchema.findByIdAndUpdate(userID, updateData, { new: true }).exec();
+        const updatedUser = await this.userSchema.findByIdAndUpdate(userID, updateData, { new: true, runValidators: true }).exec();
         if (!updatedUser)
             throw new exceptions_1.httpException(404, 'Update thất bại');
         return updatedUser;
     }
     async getUserById(userId) {
-        const user = await this.userSchema.findById(userId);
+        const user = await this.userSchema.findById(userId).select('_id userId name avatar level role');
         if (!user)
             throw new exceptions_1.httpException(404, `User không tồn tại`);
         return user;
     }
     async getAllUser() {
-        return await this.userSchema.find();
+        return await this.userSchema.find().select('_id userId name avatar level role');
     }
     async getAllUserPaging(keyword, page) {
         const pageSize = Number(process.env.PAGE_SIZE) || 10;
         const skip = (page - 1) * pageSize;
         let baseQuery = this.userSchema.find();
+        if (!Number.isSafeInteger(page) || page < 1)
+            throw new exceptions_1.httpException(400, 'Trang không hợp lệ');
+        keyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         if (keyword)
             baseQuery = baseQuery.where('name', new RegExp(keyword, 'i'));
         const [users, total] = await Promise.all([
@@ -117,6 +135,8 @@ class UserService {
         const user = await this.userSchema.findById(userId);
         if (!user)
             throw new exceptions_1.httpException(404, 'User not found');
+        if (!Number.isSafeInteger(xp) || xp < 1 || xp > 1000)
+            throw new exceptions_1.httpException(400, 'XP không hợp lệ');
         user.xpPoints += xp;
         // Tăng level: 100 XP cho mỗi level 
         const newLevel = Math.floor(user.xpPoints / 100 + 1);
@@ -153,6 +173,7 @@ class UserService {
         }
         // Kiểm tra xem đã có request chưa
         const existingRequest = await this.friendRequestSchema.findOne({
+            status: { $in: ['pending', 'accepted'] },
             $or: [
                 { senderId, receiverId },
                 { senderId: receiverId, receiverId: senderId }
@@ -167,7 +188,9 @@ class UserService {
             }
         }
         // Tạo yêu cầu kết bạn
-        const friendRequest = await this.friendRequestSchema.create({
+        // Reuse a rejected request: senderId/receiverId have a unique index.
+        const reusedRequest = await this.friendRequestSchema.findOneAndUpdate({ senderId, receiverId, status: 'rejected' }, { $set: { status: 'pending', updatedAt: new Date() } }, { new: true, runValidators: true });
+        const friendRequest = reusedRequest || await this.friendRequestSchema.create({
             senderId,
             receiverId,
             status: 'pending'
@@ -246,6 +269,9 @@ class UserService {
         if (request.receiverId !== userId) {
             throw new exceptions_1.httpException(403, "Bạn không có quyền từ chối yêu cầu này");
         }
+        if (request.status !== 'pending') {
+            throw new exceptions_1.httpException(400, "Yêu cầu kết bạn không còn hiệu lực");
+        }
         // Cập nhật trạng thái request
         request.status = 'rejected';
         request.updatedAt = new Date();
@@ -271,6 +297,9 @@ class UserService {
         }
         if (request.senderId !== userId) {
             throw new exceptions_1.httpException(403, "Bạn không có quyền hủy yêu cầu này");
+        }
+        if (request.status !== 'pending') {
+            throw new exceptions_1.httpException(400, "Yêu cầu kết bạn không còn hiệu lực");
         }
         await this.friendRequestSchema.findByIdAndDelete(requestId);
         // Tìm user để xóa khỏi danh sách

@@ -1,172 +1,107 @@
-import { NextFunction, Request, Response } from "express";
-import VnPayService from "./vnpay.service";
-import QuizModel from "../quiz/quiz.model"; // Import Quiz model
-import UserModel from "../users/user.model";
-import TransactionModel from "./transaction.model";
+import { routeParam } from '../../core/utils/route-param';
+import { NextFunction, Request, Response } from 'express';
+import mongoose from 'mongoose';
+import { randomUUID } from 'crypto';
+import { IpnSuccess, IpnOrderNotFound, IpnInvalidAmount, IpnFailChecksum, IpnUnknownError } from 'vnpay';
+import VnPayService from './vnpay.service';
+import QuizModel from '../quiz/quiz.model';
+import UserModel from '../users/user.model';
+import TransactionModel from './transaction.model';
+import PaymentOrder from './payment-order.model';
+import { frontendUrl } from '../../core/config/origins';
+import { httpException } from '../../core/exceptions';
 
 export default class VnPayController {
   private vnPayService = new VnPayService();
 
   public createQrVnPay = async (req: Request, res: Response, next: NextFunction) => {
-  try {
-    const { amount, orderInfo, quizId } = req.body;
-    const userId = (req as any).user?.id;
-    
-    if (!quizId) {
-      return res.status(400).json({ 
-        success: false, 
-        message: "Quiz ID là bắt buộc" 
-      });
-    }
-
-    if (!userId) {
-      return res.status(401).json({ 
-        success: false, 
-        message: "Unauthorized" 
-      });
-    }
-
-    // Kiểm tra quiz có tồn tại không
-    const quiz = await QuizModel.findById(quizId);
-    if (!quiz) {
-      return res.status(404).json({ 
-        success: false, 
-        message: "Không tìm thấy bài thi" 
-      });
-    }
-
-    // Thêm userId vào orderInfo để lấy lại sau khi callback
-    const fullOrderInfo = `${orderInfo}|userId:${userId}|quizId:${quizId}`;
-
-    const paymentUrl = await this.vnPayService.createPaymentUrl(
-      { amount, orderInfo: fullOrderInfo  },
-    
-    );
-    
-    console.log('Payment URL created:', paymentUrl);
-    
-    res.status(201).json({
-      success: true,
-      paymentUrl
-    });
-  } catch (error) {
-    console.error('Create payment error:', error);
-    next(error);
-  }
-};
-
-  // Xử lý callback sau khi thanh toán
-public handlePaymentCallback = async (req: Request, res: Response) => {
-  try {
-    console.log('=== PAYMENT CALLBACK ===');
-    console.log('Query:', req.query);
-
-    //  Verify VNPay
-    const verifyResult = this.vnPayService.verifyReturnUrl(req.query);
-
-    if (!verifyResult.isVerified || !verifyResult.isSuccess) {
-      console.error('Verify failed');
-      return res.redirect('http://localhost:3000/payment-failed');
-    }
-
-    const orderInfo = req.query.vnp_OrderInfo as string;
-    console.log('OrderInfo:', orderInfo);
-
-    const quizIdMatch = orderInfo.match(/quizId:([a-f0-9]+)/);
-    const userIdMatch = orderInfo.match(/userId:([a-f0-9]+)/);
-
-    if (!quizIdMatch || !userIdMatch) {
-      console.error(' Missing quizId or userId');
-      return res.redirect('http://localhost:3000/payment-failed');
-    }
-
-    const quizId = quizIdMatch[1];
-    const userId = userIdMatch[1];
-
-
-    //  Update userPay
-    const quiz = await QuizModel.findByIdAndUpdate(
-      quizId,
-      { $addToSet: { userPay: userId } }, 
-      { new: true }
-    );
-
-    if (!quiz) {
-      console.error(' Quiz not found');
-      return res.redirect('http://localhost:3000/payment-failed');
-    }
-
-    // Lưu bản ghi giao dịch Transaction
     try {
-      const rawAmount = Number(req.query.vnp_Amount);
-      const amountNum = !isNaN(rawAmount) && rawAmount > 0 ? rawAmount / 100 : 50000;
-      await TransactionModel.create({
-        userId,
-        quizId,
-        amount: amountNum,
-        bankCode: (req.query.vnp_BankCode as string) || "VNPAY",
-        txnRef: (req.query.vnp_TxnRef as string) || Date.now().toString(),
-        orderInfo: orderInfo,
-        status: "success"
-      });
-      console.log(' Đã lưu Transaction thành công!');
-    } catch (txErr) {
-      console.error(' Lỗi lưu Transaction:', txErr);
+      const quizId = req.body.quizId;
+      if (typeof quizId !== 'string' || !mongoose.isValidObjectId(quizId)) throw new httpException(400, 'Quiz ID không hợp lệ');
+      const quiz = await QuizModel.findById(quizId);
+      if (!quiz) throw new httpException(404, 'Không tìm thấy bài thi');
+      if (quiz.vip !== '1') throw new httpException(400, 'Bài thi này không cần thanh toán');
+      if (quiz.userPay?.includes(req.user.id)) throw new httpException(409, 'Bạn đã mua bài thi này');
+      const amount = quiz.price ?? 50000;
+      if (!Number.isSafeInteger(amount) || amount < 1000 || amount > 100000000) throw new httpException(400, 'Giá bài thi không hợp lệ');
+      const txnRef = randomUUID().replace(/-/g, '');
+      const expiresAt = new Date(Date.now() + 15 * 60000);
+      // Identity and price come exclusively from authenticated state and the database.
+      const paymentUrl = await this.vnPayService.createPaymentUrl({amount, txnRef, expiresAt,
+        ipAddr: req.ip || '127.0.0.1', orderInfo: `Thanh toan de thi ${txnRef}`});
+      await PaymentOrder.create({txnRef, userId: req.user.id, quizId, amount, expiresAt, status: 'pending'});
+      res.status(201).json({success: true, paymentUrl});
+    } catch (error) { next(error); }
+  };
+
+  private async settle(params: any) {
+    const verified = this.vnPayService.verifyReturnUrl(params);
+    if (!verified.isVerified) throw Object.assign(new httpException(400, 'Chữ ký thanh toán không hợp lệ'), {ipn: IpnFailChecksum});
+    if (typeof params.vnp_TxnRef !== 'string' || !/^\d+$/.test(String(params.vnp_Amount))) throw new httpException(400, 'Dữ liệu thanh toán không hợp lệ');
+    const order = await PaymentOrder.findOne({txnRef: params.vnp_TxnRef});
+    if (!order) throw Object.assign(new httpException(404, 'Không tìm thấy đơn thanh toán'), {ipn: IpnOrderNotFound});
+    if (Number(params.vnp_Amount) !== order.amount * 100) throw Object.assign(new httpException(400, 'Số tiền thanh toán không khớp'), {ipn: IpnInvalidAmount});
+    if (!verified.isSuccess || params.vnp_TransactionStatus !== '00') {
+      await PaymentOrder.updateOne({txnRef: order.txnRef, status: 'pending'}, {$set: {status: 'failed'}});
+      throw Object.assign(new httpException(400, 'Thanh toán chưa thành công'), {ipn: IpnSuccess});
     }
-
-    console.log(' Updated userPay:', quiz.userPay);
-
-    // Redirect về route bài quiz
-    return res.redirect(
-      `http://localhost:3000/test-part${quiz.part}/${quizId}`
-    );
-  } catch (error) {
-    console.error(' Callback error:', error);
-    return res.redirect('http://localhost:3000/payment-failed');
+    const session = await mongoose.startSession();
+    let part = 0;
+    try {
+      await session.withTransaction(async () => {
+        const current = await PaymentOrder.findOne({txnRef: order.txnRef}).session(session);
+        if (!current) throw Object.assign(new httpException(404, 'Không tìm thấy đơn thanh toán'), {ipn: IpnOrderNotFound});
+        const quiz = await QuizModel.findById(current.quizId).session(session);
+        if (!quiz) throw new httpException(404, 'Bài thi không còn tồn tại');
+        part = quiz.part || 0;
+        if (current.status === 'success') return;
+        if (current.status !== 'pending') throw new httpException(409, 'Đơn thanh toán đã được xử lý');
+        await PaymentOrder.updateOne({_id: current._id, status: 'pending'}, {$set: {status: 'success'}}, {session});
+        await TransactionModel.updateOne({txnRef: current.txnRef}, {$setOnInsert: {
+          userId: current.userId, quizId: current.quizId, amount: current.amount,
+          bankCode: String(params.vnp_BankCode || 'VNPAY'), txnRef: current.txnRef,
+          orderInfo: String(params.vnp_OrderInfo || ''), status: 'success',
+        }}, {upsert: true, session});
+        await QuizModel.updateOne({_id: current.quizId}, {$addToSet: {userPay: current.userId}}, {session});
+      });
+    } finally { await session.endSession(); }
+    return {quizId: order.quizId, userId: order.userId, part};
   }
-};
 
+  public handlePaymentCallback = async (req: Request, res: Response) => {
+    try {
+      const result = await this.settle(req.query);
+      const route = result.part === 0 ? 'test-full' : `test-part${result.part}`;
+      return res.redirect(`${frontendUrl()}/${route}/${result.quizId}`);
+    } catch { return res.redirect(`${frontendUrl()}/payment-failed`); }
+  };
 
+  public verifyPayment = async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (typeof req.query.vnp_TxnRef !== 'string') throw new httpException(400, 'Mã giao dịch không hợp lệ');
+      const order = await PaymentOrder.findOne({txnRef: req.query.vnp_TxnRef});
+      if (!order || order.userId !== req.user.id) throw new httpException(403, 'Đơn thanh toán không thuộc tài khoản này');
+      const data = await this.settle(req.query);
+      res.json({success: true, data});
+    } catch (error) { next(error); }
+  };
 
-  // Kiểm tra user đã thanh toán quiz chưa
+  public handleIpn = async (req: Request, res: Response) => {
+    try {
+      await this.settle(req.query);
+      res.json(IpnSuccess);
+    } catch (error: any) {
+      res.json(error.ipn || IpnUnknownError);
+    }
+  };
+
   public checkPaymentStatus = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const { quizId } = req.params;
-      const userId = (req as any).user?._id || (req as any).user?.id;
-
-
-      if (!userId) {
-        console.error('No userId found in token');
-        return res.status(401).json({
-          success: false,
-          message: "Unauthorized - No user ID"
-        });
-      }
-
-      const quiz = await QuizModel.findById(quizId);
-      
-      if (!quiz) {
-        return res.status(404).json({
-          success: false,
-          message: "Không tìm thấy bài thi"
-        });
-      }
-
-      const hasPaid = quiz.userPay?.includes(userId.toString()) || false;
-
-      console.log('Payment status:', { hasPaid, isVip: quiz.vip === "1" });
-
-      res.status(200).json({
-        success: true,
-        data: {
-          hasPaid,
-          isVip: quiz.vip === "1"
-        }
-      });
-    } catch (error) {
-      console.error('Check payment error:', error);
-      next(error);
-    }
+      if (!mongoose.isValidObjectId(routeParam(req, 'quizId'))) throw new httpException(400, 'Quiz ID không hợp lệ');
+      const quiz = await QuizModel.findById(routeParam(req, 'quizId'));
+      if (!quiz) throw new httpException(404, 'Không tìm thấy bài thi');
+      res.json({success: true, data: {hasPaid: req.user.role === 'admin' || !!quiz.userPay?.includes(req.user.id), isVip: quiz.vip === '1'}});
+    } catch (error) { next(error); }
   };
 
   // Lấy toàn bộ lịch sử giao dịch (cho Admin)

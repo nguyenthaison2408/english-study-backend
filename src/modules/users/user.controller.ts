@@ -1,3 +1,4 @@
+import { routeParam } from '../../core/utils/route-param';
 import { NextFunction, Request, Response } from "express";
 import UserService from "./user.service";
 import RegisterDto from "./dtos/register.dtos";
@@ -6,6 +7,10 @@ import SendFriendRequestDto from "./dtos/sendFriendRequest.dto";
 
 export default class UsersController {
     private userService = new UserService();
+    public getFriendStatus = async (req: Request, res: Response, next: NextFunction) => {
+        try {res.json(await this.userService.getFriendStatus(req.user.id, routeParam(req, 'userId')));}
+        catch (error) {next(error);}
+    };
 
     public register = async (req: Request, res: Response, next: NextFunction) => {
         try {
@@ -39,7 +44,7 @@ export default class UsersController {
 
     public getUserById = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const userId: string = req.params.id;
+            const userId: string = routeParam(req, 'id');
             const user = await this.userService.getUserById(userId);
             res.status(200).json(user);
         } catch (error) {
@@ -49,7 +54,7 @@ export default class UsersController {
 
     public updateUser = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const userId: string = req.params.id;
+            const userId: string = routeParam(req, 'id');
             const model: RegisterDto = req.body;
             const user = await this.userService.updateUser(userId, model);
             res.status(200).json(user);
@@ -80,7 +85,7 @@ export default class UsersController {
 
     public deleteUser = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await this.userService.deleteUser(req.params.id)
+            const result = await this.userService.deleteUser(routeParam(req, 'id'))
             res.status(200).json(result);
         } catch (error) {
             next(error);
@@ -89,7 +94,7 @@ export default class UsersController {
 
     public addXP = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const userId: string = req.params.id;
+            const userId: string = routeParam(req, 'id');
             const xp: number = Number(req.body.xp)
             const user = await this.userService.addXP(userId, xp);
             res.status(200).json(user);
@@ -100,7 +105,7 @@ export default class UsersController {
 
     public getUserProgress = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const userId: string = req.params.id;
+            const userId: string = routeParam(req, 'id');
             const progress = await this.userService.getUserProgress(userId);
             res.status(200).json(progress);
         } catch (error) {
@@ -124,7 +129,7 @@ export default class UsersController {
     public acceptFriendRequest = async (req: any, res: Response, next: NextFunction) => {
         try {
             const userId = req.user.id;
-            const requestId = req.params.requestId;          
+            const requestId = routeParam(req, 'requestId');
             const user = await this.userService.acceptFriendRequest(requestId, userId);
             res.status(200).json(user);
         } catch (error) {
@@ -135,7 +140,7 @@ export default class UsersController {
     public rejectFriendRequest = async (req: any, res: Response, next: NextFunction) => {
         try {
             const userId = req.user.id;
-            const requestId = req.params.requestId;
+            const requestId = routeParam(req, 'requestId');
             await this.userService.rejectFriendRequest(requestId, userId);
             res.status(200).json({ message: "Đã từ chối yêu cầu kết bạn" });
         } catch (error) {
@@ -146,7 +151,7 @@ export default class UsersController {
     public cancelFriendRequest = async (req: any, res: Response, next: NextFunction) => {
         try {
             const userId = req.user.id;
-            const requestId = req.params.requestId;
+            const requestId = routeParam(req, 'requestId');
             await this.userService.cancelFriendRequest(requestId, userId);
             res.status(200).json({ message: "Đã hủy yêu cầu kết bạn" });
         } catch (error) {
@@ -157,7 +162,7 @@ export default class UsersController {
     public removeFriend = async (req: any, res: Response, next: NextFunction) => {
         try {
             const userId = req.user.id;
-            const friendId = req.params.friendId;
+            const friendId = routeParam(req, 'friendId');
             const user = await this.userService.removeFriend(userId, friendId);
             res.status(200).json(user);
         } catch (error) {

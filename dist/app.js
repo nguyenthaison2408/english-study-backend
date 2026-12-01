@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
+const origins_1 = require("./core/config/origins");
 const mongoose_1 = __importDefault(require("mongoose"));
 const hpp_1 = __importDefault(require("hpp"));
 const morgan_1 = __importDefault(require("morgan"));
@@ -18,12 +19,12 @@ class App {
         this.app = (0, express_1.default)();
         this.port = process.env.PORT || 5000;
         this.production = process.env.NODE_ENV == "production" ? true : false;
-        this.connectToDatabase();
         this.initializeMiddleware();
         this.initializeRoutes(routes);
         this.initializeErrorMiddleware();
     }
-    listen() {
+    async listen() {
+        await this.connectToDatabase();
         this.server = (0, http_1.createServer)(this.app);
         // Khởi tạo Socket.IO
         socket_1.default.initialize(this.server);
@@ -44,11 +45,11 @@ class App {
             this.app.use((0, hpp_1.default)());
             this.app.use((0, helmet_1.default)());
             this.app.use((0, morgan_1.default)('combined'));
-            this.app.use((0, cors_1.default)({ origin: 'your.domain.com', credentials: true }));
+            this.app.use((0, cors_1.default)({ origin: (0, origins_1.allowedOrigins)(), credentials: true }));
         }
         else {
             this.app.use((0, morgan_1.default)('dev'));
-            this.app.use((0, cors_1.default)({ origin: true, credentials: true }));
+            this.app.use((0, cors_1.default)({ origin: (0, origins_1.allowedOrigins)(), credentials: true }));
         }
         this.app.use(express_1.default.json());
         this.app.use(express_1.default.urlencoded({ extended: true }));
@@ -60,12 +61,9 @@ class App {
     async connectToDatabase() {
         const connectString = process.env.MONGODB_URI;
         if (!connectString) {
-            utils_1.Logger.error("connectString invalid");
-            return;
+            throw new Error('MONGODB_URI is required');
         }
-        await mongoose_1.default.connect(connectString).catch((reason) => {
-            utils_1.Logger.error(reason);
-        });
+        await mongoose_1.default.connect(connectString);
         utils_1.Logger.info(" Kết nối MongoDB Atlas thành công!");
     }
 }

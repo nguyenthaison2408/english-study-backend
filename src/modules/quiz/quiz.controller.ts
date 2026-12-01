@@ -1,3 +1,4 @@
+import { routeParam } from '../../core/utils/route-param';
 import { NextFunction, Request, Response } from "express";
 import QuizService from "./quiz.service";
 
@@ -15,7 +16,7 @@ export default class QuizController {
     // Update
     public updateQuiz = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await this.quizService.updateQuiz(req.params.id, req.body);
+            const result = await this.quizService.updateQuiz(routeParam(req, 'id'), req.body);
             res.status(200).json(result);
         } catch (error) { next(error); }
     }
@@ -23,7 +24,7 @@ export default class QuizController {
     // Get All
     public getAllQuiz = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await this.quizService.getAllQUiz();
+            const result = await this.quizService.getAllQUiz(req.user);
             res.status(200).json(result);
         } catch (error) { next(error); }
     }
@@ -31,7 +32,7 @@ export default class QuizController {
     // Get One
     public getQuizById = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await this.quizService.getQuizById(req.params.id);
+            const result = await this.quizService.getQuizById(routeParam(req, 'id'), req.user);
             res.status(200).json(result);
         } catch (error) { next(error); }
     }
@@ -39,7 +40,7 @@ export default class QuizController {
     // Delete
     public deleteQuiz = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await this.quizService.deleteQuiz(req.params.id);
+            const result = await this.quizService.deleteQuiz(routeParam(req, 'id'));
             res.status(200).json(result);
         } catch (error) { next(error); }
     }
@@ -56,7 +57,7 @@ export default class QuizController {
     // Get Result Detail
     public getQuizResultById = async (req: Request, res: Response, next: NextFunction) => {
         try {
-            const result = await this.quizService.getQuizResultById(req.params.id);
+            const result = await this.quizService.getQuizResultById(routeParam(req, 'id'), req.user);
             res.status(200).json(result);
         } catch (error) { next(error); }
     }

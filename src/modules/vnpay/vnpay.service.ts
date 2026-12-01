@@ -1,84 +1,23 @@
-import { dateFormat, HashAlgorithm, ProductCode, VNPay, VnpLocale } from "vnpay";
-import { IVnPay } from "./vnpay.interface";
-
-class VnPayService {
-  private vnPay: VNPay;
-
-  constructor() {
-    this.vnPay = new VNPay({
-      tmnCode: 'MT8YND35',
-      secureSecret: 'UXM1TEUIN5YFM8FSBBYMQT0FV7LLQ5FX',
-      vnpayHost: 'https://sandbox.vnpayment.vn',
-      testMode: true,
-      hashAlgorithm: HashAlgorithm.SHA512,
+import { dateFormat, HashAlgorithm, ProductCode, VNPay, VnpLocale } from 'vnpay';
+import { IVnPay } from './vnpay.interface';
+import { httpException } from '../../core/exceptions';
+export default class VnPayService {
+  private client() {
+    const tmnCode = process.env.VNPAY_TMN_CODE;
+    const secureSecret = process.env.VNPAY_HASH_SECRET;
+    if (!tmnCode || !secureSecret) throw new httpException(503, 'Cổng thanh toán chưa được cấu hình');
+    return new VNPay({tmnCode, secureSecret,
+      vnpayHost: process.env.VNPAY_HOST || 'https://sandbox.vnpayment.vn',
+      testMode: process.env.VNPAY_TEST_MODE !== 'false', hashAlgorithm: HashAlgorithm.SHA512});
+  }
+  public async createPaymentUrl(payload: IVnPay): Promise<string> {
+    return this.client().buildPaymentUrl({
+      vnp_Amount: payload.amount, vnp_IpAddr: payload.ipAddr, vnp_TxnRef: payload.txnRef,
+      vnp_OrderInfo: payload.orderInfo, vnp_OrderType: ProductCode.Other,
+      vnp_ReturnUrl: process.env.VNPAY_RETURN_URL || 'http://localhost:5000/api/vnpay/callback',
+      vnp_Locale: VnpLocale.VN, vnp_CreateDate: dateFormat(new Date()),
+      vnp_ExpireDate: dateFormat(payload.expiresAt),
     });
   }
-
-  public async createPaymentUrl(payload: IVnPay): Promise<string> {
-  const tomorrow = new Date();
-  tomorrow.setMinutes(tomorrow.getMinutes() + 15);
-
-  const url = await this.vnPay.buildPaymentUrl({
-    vnp_Amount: 50000,
-    vnp_IpAddr: '127.0.0.1',
-    vnp_TxnRef: Date.now().toString(),
-    vnp_OrderInfo: payload.orderInfo,
-    vnp_OrderType: ProductCode.Other,
-
-  
-    vnp_ReturnUrl: 'http://localhost:5000/api/vnpay/callback',
-
-    vnp_Locale: VnpLocale.VN,
-    vnp_CreateDate: dateFormat(new Date()),
-    vnp_ExpireDate: dateFormat(tomorrow),
-  });
-
-  return url;
+  public verifyReturnUrl(params: any) { return this.client().verifyReturnUrl(params); }
 }
-
-  // Xác thực callback từ VNPay
-  public verifyReturnUrl(vnpayParams: any): {
-  isSuccess: boolean;
-  isVerified: boolean;
-  message: string;
-} {
-  try {
-    console.log('Verifying VNPay params:', vnpayParams);
-    
-    const verify = this.vnPay.verifyReturnUrl(vnpayParams);
-    
-    console.log('VNPay verify result:', verify);
-    
-    if (!verify.isVerified) {
-      return {
-        isSuccess: false,
-        isVerified: false,
-        message: 'Xác thực chữ ký không thành công'
-      };
-    }
-
-    if (!verify.isSuccess) {
-      return {
-        isSuccess: false,
-        isVerified: true,
-        message: 'Giao dịch không thành công'
-      };
-    }
-
-    return {
-      isSuccess: true,
-      isVerified: true,
-      message: 'Thanh toán thành công'
-    };
-  } catch (error) {
-    console.error('Verify error:', error);
-    return {
-      isSuccess: false,
-      isVerified: false,
-      message: 'Lỗi xác thực thanh toán'
-    };
-  }
-}
-}
-
-export default VnPayService;

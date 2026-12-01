@@ -3,10 +3,19 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const route_param_1 = require("../../core/utils/route-param");
 const user_service_1 = __importDefault(require("./user.service"));
 class UsersController {
     constructor() {
         this.userService = new user_service_1.default();
+        this.getFriendStatus = async (req, res, next) => {
+            try {
+                res.json(await this.userService.getFriendStatus(req.user.id, (0, route_param_1.routeParam)(req, 'userId')));
+            }
+            catch (error) {
+                next(error);
+            }
+        };
         this.register = async (req, res, next) => {
             try {
                 const model = req.body;
@@ -39,7 +48,7 @@ class UsersController {
         };
         this.getUserById = async (req, res, next) => {
             try {
-                const userId = req.params.id;
+                const userId = (0, route_param_1.routeParam)(req, 'id');
                 const user = await this.userService.getUserById(userId);
                 res.status(200).json(user);
             }
@@ -49,7 +58,7 @@ class UsersController {
         };
         this.updateUser = async (req, res, next) => {
             try {
-                const userId = req.params.id;
+                const userId = (0, route_param_1.routeParam)(req, 'id');
                 const model = req.body;
                 const user = await this.userService.updateUser(userId, model);
                 res.status(200).json(user);
@@ -80,7 +89,7 @@ class UsersController {
         };
         this.deleteUser = async (req, res, next) => {
             try {
-                const result = await this.userService.deleteUser(req.params.id);
+                const result = await this.userService.deleteUser((0, route_param_1.routeParam)(req, 'id'));
                 res.status(200).json(result);
             }
             catch (error) {
@@ -89,7 +98,7 @@ class UsersController {
         };
         this.addXP = async (req, res, next) => {
             try {
-                const userId = req.params.id;
+                const userId = (0, route_param_1.routeParam)(req, 'id');
                 const xp = Number(req.body.xp);
                 const user = await this.userService.addXP(userId, xp);
                 res.status(200).json(user);
@@ -100,7 +109,7 @@ class UsersController {
         };
         this.getUserProgress = async (req, res, next) => {
             try {
-                const userId = req.params.id;
+                const userId = (0, route_param_1.routeParam)(req, 'id');
                 const progress = await this.userService.getUserProgress(userId);
                 res.status(200).json(progress);
             }
@@ -122,7 +131,7 @@ class UsersController {
         this.acceptFriendRequest = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const requestId = req.params.requestId;
+                const requestId = (0, route_param_1.routeParam)(req, 'requestId');
                 const user = await this.userService.acceptFriendRequest(requestId, userId);
                 res.status(200).json(user);
             }
@@ -133,7 +142,7 @@ class UsersController {
         this.rejectFriendRequest = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const requestId = req.params.requestId;
+                const requestId = (0, route_param_1.routeParam)(req, 'requestId');
                 await this.userService.rejectFriendRequest(requestId, userId);
                 res.status(200).json({ message: "Đã từ chối yêu cầu kết bạn" });
             }
@@ -144,7 +153,7 @@ class UsersController {
         this.cancelFriendRequest = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const requestId = req.params.requestId;
+                const requestId = (0, route_param_1.routeParam)(req, 'requestId');
                 await this.userService.cancelFriendRequest(requestId, userId);
                 res.status(200).json({ message: "Đã hủy yêu cầu kết bạn" });
             }
@@ -155,7 +164,7 @@ class UsersController {
         this.removeFriend = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const friendId = req.params.friendId;
+                const friendId = (0, route_param_1.routeParam)(req, 'friendId');
                 const user = await this.userService.removeFriend(userId, friendId);
                 res.status(200).json(user);
             }

@@ -41,6 +41,7 @@ const QuizSchema = new mongoose.Schema<IQuiz>(
             default: "Medium"
         },
         userPay: [{ type: String }],
+        price: { type: Number, default: 50000, min: 1000, max: 100000000 },
         vip: { type: String,
             required: false, 
             default: 0    

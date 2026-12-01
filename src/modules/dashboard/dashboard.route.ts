@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { Route } from "../../core/interface";
+import { adminMiddleware, authMiddleware } from '../../core/middleware';
 import DashboardController from "./dashboard.controller";
 
 export default class DashboardRoute implements Route {
@@ -13,7 +14,7 @@ export default class DashboardRoute implements Route {
 
   private initializeRoutes() {
     // GET /api/dashboard/stats
-    this.router.get(`${this.path}/stats`, this.dashboardController.getStats);
+    this.router.get(`${this.path}/stats`, authMiddleware, adminMiddleware, this.dashboardController.getStats);
   }
 }
 

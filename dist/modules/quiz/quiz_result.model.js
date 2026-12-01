@@ -56,6 +56,7 @@ const QuizResultSchema = new mongoose_1.Schema({
         required: true
     },
     answers: [UserAnswerSchema],
+    quizSnapshot: { type: mongoose_1.Schema.Types.Mixed },
     score: { type: Number, required: true },
     timeSpent: { type: Number, required: true },
     completedAt: { type: Date, default: Date.now }

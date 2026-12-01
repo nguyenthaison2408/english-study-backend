@@ -13,9 +13,8 @@ const validationMiddleware = (type, skipMissingProperties = false) => {
         (0, class_validator_1.validate)((0, class_transformer_1.plainToClass)(type, req.body), { skipMissingProperties }).then((errors) => {
             // KIỂM TRA CÓ LỖI VALIDATION KHÔNG
             if (errors.length > 0) {
-                utils_1.Logger.error(errors);
                 const message = errors.map((error) => {
-                    return Object.values(error.constraints);
+                    return Object.values(error.constraints || {}).concat(error.children?.map(child => Object.values(child.constraints || {}).join(', ')) || []);
                 }).join(', ');
                 next(new exceptions_1.httpException(400, message));
             }

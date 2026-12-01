@@ -18,9 +18,9 @@ const validationMiddleware = ( type: any,skipMissingProperties = false): Request
 
                // KIỂM TRA CÓ LỖI VALIDATION KHÔNG
                 if (errors.length > 0) {
-                    Logger.error(errors);
+
                     const message = errors.map((error: ValidationError) => {
-                        return Object.values(error.constraints!);
+                        return Object.values(error.constraints || {}).concat(error.children?.map(child => Object.values(child.constraints || {}).join(', ')) || []);
                     }).join(', ');
                     next(new httpException(400, message));
                 } else {

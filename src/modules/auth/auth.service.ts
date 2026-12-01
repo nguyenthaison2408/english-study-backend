@@ -16,12 +16,13 @@ import { UserSchema } from '../users';
     public async login(model: LoginDto) : Promise<TokenData> {  
         
         //kiểm tra rỗng
+        if (!model || typeof model.email !== 'string' || typeof model.password !== 'string') throw new httpException(400, 'Thông tin đăng nhập không hợp lệ');
         if(isEmptyObj(model)){
             throw new httpException(400,'Dữ liệu đăng nhập không được để trống');
         }
 
         //kiểm tra email tồn tại chưa
-        const user = await  this.userSchema.findOne({email: model.email});
+        const user = await  this.userSchema.findOne({email: model.email}).select('+password');
         if( !user) {
             throw new httpException(404, `Email không tồn tại trong hệ thống: ${model.email}`)
         }

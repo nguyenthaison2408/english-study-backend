@@ -6,6 +6,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 // core/services/socket.service.ts
 const socket_io_1 = require("socket.io");
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
+const user_model_1 = __importDefault(require("../../modules/users/user.model"));
+const origins_1 = require("../config/origins");
 const utils_1 = require("../utils");
 class SocketService {
     constructor() {
@@ -16,78 +18,59 @@ class SocketService {
     initialize(server) {
         this.io = new socket_io_1.Server(server, {
             cors: {
-                origin: true,
+                origin: (0, origins_1.allowedOrigins)(),
                 credentials: true,
                 methods: ['GET', 'POST']
             },
             transports: ['websocket', 'polling']
         });
+        this.io.use(async (socket, next) => {
+            try {
+                const token = socket.handshake.auth?.token;
+                if (typeof token !== 'string')
+                    throw new Error('Authentication required');
+                const payload = jsonwebtoken_1.default.verify(token, process.env.JWT_TOKEN_SECRET, { algorithms: ['HS256'] });
+                const user = await user_model_1.default.findOne({ userId: payload.id }).select('userId');
+                if (!user)
+                    throw new Error('User not found');
+                socket.data.userId = user.userId;
+                next();
+            }
+            catch {
+                next(new Error('Authentication required'));
+            }
+        });
         this.io.on('connection', (socket) => {
-            utils_1.Logger.info(`Socket connected: ${socket.id}`);
-            // Xử lý khi user kết nối và gửi thông tin xác thực
-            socket.on('user:connect', ({ userId, token }) => {
+            const userId = socket.data.userId;
+            const oldId = this.userSockets.get(userId);
+            this.userSockets.set(userId, socket.id);
+            this.socketUsers.set(socket.id, userId);
+            if (oldId && oldId !== socket.id) {
+                this.socketUsers.delete(oldId);
+                this.io?.sockets.sockets.get(oldId)?.disconnect(true);
+            }
+            this.broadcastOnlineUsers();
+            // Realtime message notifications are emitted only after the REST API saves a message.
+            const typing = (active) => async (data) => {
+                if (!data || typeof data.to !== 'string' || !this.socketUsers.has(socket.id))
+                    return;
                 try {
-                    // Xác thực token
-                    const verified = jsonwebtoken_1.default.verify(token, process.env.JWT_TOKEN_SECRET);
-                    if (verified.id === userId) {
-                        // Xóa socket cũ nếu user đã kết nối từ device khác
-                        const oldSocketId = this.userSockets.get(userId);
-                        if (oldSocketId && oldSocketId !== socket.id) {
-                            this.socketUsers.delete(oldSocketId);
-                            utils_1.Logger.info(` User ${userId} reconnected. Removed old socket ${oldSocketId}`);
-                        }
-                        // Lưu mapping mới
-                        this.userSockets.set(userId, socket.id);
-                        this.socketUsers.set(socket.id, userId);
-                        utils_1.Logger.info(` User authenticated: ${userId} with socket ${socket.id}`);
-                        // Gửi danh sách users online cho tất cả clients
-                        this.broadcastOnlineUsers();
-                    }
+                    const sender = await user_model_1.default.findOne({ userId, friends: data.to }).select('userId');
+                    if (sender)
+                        this.emitToUser(data.to, 'typing:receive', { from: userId, isTyping: active });
                 }
                 catch (error) {
-                    utils_1.Logger.error(` Socket authentication failed: ${error}`);
-                    socket.emit('auth:error', { message: 'Invalid token' });
-                    socket.disconnect();
+                    utils_1.Logger.error(error);
                 }
-            });
-            // Xử lý khi gửi tin nhắn
-            socket.on('message:send', (data) => {
-                const recipientSocketId = this.userSockets.get(data.to);
-                if (recipientSocketId) {
-                    // Gửi tin nhắn real-time cho người nhận
-                    this.io?.to(recipientSocketId).emit('message:receive', {
-                        from: data.from,
-                        message: data.message,
-                        chatId: data.chatId,
-                        timestamp: new Date()
-                    });
-                    utils_1.Logger.info(` Message sent from ${data.from} to ${data.to}`);
-                }
-            });
-            // Xử lý khi user typing
-            socket.on('typing:start', (data) => {
-                const recipientSocketId = this.userSockets.get(data.to);
-                if (recipientSocketId) {
-                    this.io?.to(recipientSocketId).emit('typing:receive', {
-                        from: data.from,
-                        isTyping: true
-                    });
-                }
-            });
-            socket.on('typing:stop', (data) => {
-                const recipientSocketId = this.userSockets.get(data.to);
-                if (recipientSocketId) {
-                    this.io?.to(recipientSocketId).emit('typing:receive', {
-                        from: data.from,
-                        isTyping: false
-                    });
-                }
-            });
+            };
+            socket.on('typing:start', typing(true));
+            socket.on('typing:stop', typing(false));
             // Xử lý khi socket disconnect
             socket.on('disconnect', () => {
                 const userId = this.socketUsers.get(socket.id);
                 if (userId) {
-                    this.userSockets.delete(userId);
+                    if (this.userSockets.get(userId) === socket.id)
+                        this.userSockets.delete(userId);
                     this.socketUsers.delete(socket.id);
                     utils_1.Logger.info(` User ${userId} disconnected (socket ${socket.id})`);
                     // Broadcast lại danh sách online users

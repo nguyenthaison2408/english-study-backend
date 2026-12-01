@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const route_param_1 = require("../../core/utils/route-param");
 const post_service_1 = __importDefault(require("./post.service"));
 class PostsController {
     constructor() {
@@ -20,9 +21,9 @@ class PostsController {
         };
         this.updatePost = async (req, res, next) => {
             try {
-                const postId = req.params.id;
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const model = req.body;
-                const result = await this.postService.updatePost(postId, model);
+                const result = await this.postService.updatePost(postId, model, req.user.id);
                 res.status(200).json(result);
             }
             catch (error) {
@@ -40,7 +41,7 @@ class PostsController {
         };
         this.getPostById = async (req, res, next) => {
             try {
-                const postId = req.params.id;
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const post = await this.postService.getPostById(postId);
                 res.status(200).json(post);
             }
@@ -51,7 +52,7 @@ class PostsController {
         this.getAllPostPaging = async (req, res, next) => {
             try {
                 const keyword = req.query.keyword || '';
-                const page = Number(req.query.page);
+                const page = Number(req.query.page || 1);
                 const pagination = await this.postService.getAllPostPaging(keyword, page);
                 res.status(200).json(pagination);
             }
@@ -62,7 +63,7 @@ class PostsController {
         this.deletePost = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const postId = req.params.id;
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const resultr = await this.postService.deletePost(userId, postId);
                 res.status(200).json(resultr);
             }
@@ -73,7 +74,7 @@ class PostsController {
         this.likePost = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const postId = req.params.id;
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const likes = await this.postService.likePost(userId, postId);
                 res.status(200).json(likes);
             }
@@ -84,7 +85,7 @@ class PostsController {
         this.unlikePost = async (req, res, next) => {
             try {
                 const userId = req.user.id;
-                const postId = req.params.id;
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const likes = await this.postService.unlikePost(userId, postId);
                 res.status(200).json(likes);
             }
@@ -96,7 +97,7 @@ class PostsController {
             try {
                 const userId = req.user.id;
                 const content = req.body.content;
-                const postId = req.params.id;
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const comment = await this.postService.addComment({ userId: userId, content: content, postId: postId });
                 res.status(200).json(comment);
             }
@@ -106,8 +107,8 @@ class PostsController {
         };
         this.deleteComment = async (req, res, next) => {
             try {
-                const commentId = req.params.commentId;
-                const postId = req.params.id;
+                const commentId = (0, route_param_1.routeParam)(req, 'commentId');
+                const postId = (0, route_param_1.routeParam)(req, 'id');
                 const userId = req.user.id;
                 const deleteComment = await this.postService.deleteComment(commentId, postId, userId);
                 res.status(200).json(deleteComment);

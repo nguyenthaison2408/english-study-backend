@@ -29,6 +29,7 @@ const QuizResultSchema = new Schema<IQuizResult>(
             required: true 
         },
         answers: [UserAnswerSchema],
+        quizSnapshot: { type: Schema.Types.Mixed },
         score: { type: Number, required: true },
         timeSpent: { type: Number, required: true },
         completedAt: { type: Date, default: Date.now }

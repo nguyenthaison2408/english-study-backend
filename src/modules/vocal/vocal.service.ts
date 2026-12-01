@@ -1,4 +1,5 @@
  
+import User from '../users/user.model';
 import { email } from 'envalid';
 import { httpException } from '../../core/exceptions';
 import { isEmptyObj } from '../../core/utils';
@@ -14,6 +15,40 @@ import mongoose from 'mongoose';
 import { IPagination } from '../../core/interface';
  class VocalService {
     public vocalSchema = VocalSchema;
+
+    public async learn(id: string, userId: string, answer: unknown) {
+        if (!mongoose.isValidObjectId(id) || typeof answer !== 'string') throw new httpException(400, 'Dữ liệu không hợp lệ');
+        const word = await VocalSchema.findById(id);
+        if (!word) throw new httpException(404, 'Không tìm thấy từ vựng');
+        if (answer.trim().toLowerCase() !== word.word.toLowerCase()) throw new httpException(400, 'Đáp án chưa chính xác');
+        const session = await mongoose.startSession();
+        let awardedXP = 0;
+        try {
+            await session.withTransaction(async () => {
+                awardedXP = 0;
+                const updated = await VocalSchema.findOneAndUpdate(
+                    {_id: id, user_learned: {$ne: userId}}, {$addToSet: {user_learned: userId}}, {new: true, session}
+                );
+                if (updated) {
+                    const user = await User.findOneAndUpdate({userId, vocabularyRewards: {$ne: id}}, [
+                        {$set: {xpPoints: {$add: [{$ifNull: ['$xpPoints', 0]}, 1]}, vocabularyRewards: {$setUnion: [{$ifNull: ['$vocabularyRewards', []]}, [id]]}}},
+                        {$set: {level: {$add: [{$floor: {$divide: ['$xpPoints', 100]}}, 1]}}}
+                    ], {session, new: true});
+                    if (!user && !await User.exists({userId}).session(session)) throw new httpException(401, 'Tài khoản không tồn tại');
+                    awardedXP = user ? 1 : 0;
+                }
+            });
+        } finally { await session.endSession(); }
+        return {isLearned: true, awardedXP};
+    }
+
+    public async resetLearned(id: string, userId: string) {
+        if (!mongoose.isValidObjectId(id)) throw new httpException(400, 'ID không hợp lệ');
+        const word = await VocalSchema.findByIdAndUpdate(id, {$pull: {user_learned: userId}}, {new: true});
+        if (!word) throw new httpException(404, 'Không tìm thấy từ vựng');
+        return {isLearned: false};
+    }
+
 
     public async createVocal(vocalDto: CreateVocalDto) : Promise<IVocal> {
         

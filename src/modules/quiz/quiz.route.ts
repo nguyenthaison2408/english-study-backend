@@ -1,7 +1,9 @@
 import { Router } from "express";
 import { Route } from "../../core/interface";
 import QuizController from "./quiz.controller";
-import { authMiddleware } from "../../core/middleware"; // Middleware kiểm tra đăng nhập
+import { adminMiddleware, authMiddleware } from "../../core/middleware"; // Middleware kiểm tra đăng nhập
+
+import { optionalAuth } from '../../core/middleware/auth.middleware';
 
 export default class QuizRoute implements Route {
     public path = "/api/quizzes";
@@ -23,16 +25,16 @@ export default class QuizRoute implements Route {
         this.router.get(`${this.path}/submit/:id`, authMiddleware, this.quizController.getQuizResultById);
 
       
-        this.router.post( this.path, authMiddleware,this.quizController.createQuiz);
+        this.router.post( this.path, authMiddleware, adminMiddleware, this.quizController.createQuiz);
 
-        this.router.get(this.path, this.quizController.getAllQuiz);
+        this.router.get(this.path, optionalAuth, this.quizController.getAllQuiz);
 
         
-        this.router.get(`${this.path}/:id`, this.quizController.getQuizById);
+        this.router.get(`${this.path}/:id`, authMiddleware, this.quizController.getQuizById);
 
-        this.router.put(`${this.path}/:id`, authMiddleware,  this.quizController.updateQuiz);
+        this.router.put(`${this.path}/:id`, authMiddleware, adminMiddleware, this.quizController.updateQuiz);
 
     
-        this.router.delete( `${this.path}/:id`,  authMiddleware,  this.quizController.deleteQuiz);
+        this.router.delete( `${this.path}/:id`,  authMiddleware, adminMiddleware, this.quizController.deleteQuiz);
     }
 }

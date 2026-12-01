@@ -1,3 +1,4 @@
+import SocketService from '../../core/socket/socket';
 import { httpException } from "../../core/exceptions";
 import { UserSchema } from "../users";
 import { IChat, IMessages } from "./chat.interface";
@@ -7,7 +8,7 @@ import ChatSchema from "./chat.model";
 export default class ChatService {
   public async sendMessage(userId: string, dto: SendMessageDto): Promise<IChat> {
     
-    if (!dto.to || !dto.text) {
+    if (typeof dto.to !== 'string' || typeof dto.text !== 'string' || !dto.text.trim() || dto.text.length > 10000) {
       throw new httpException(400, "Thiếu dữ liệu gửi tin nhắn");
     }
 
@@ -24,13 +25,12 @@ export default class ChatService {
     const toUser = await UserSchema.findOne({ userId: dto.to }).select("-password").exec();
     if (!toUser) throw new httpException(400, "Không có user để gửi");
 
+    if (!user.friends?.includes(dto.to)) throw new httpException(403, 'Chỉ có thể nhắn tin với bạn bè');
+
     // gộp cặp user
     const ids = [userId, dto.to].sort();
     const user1 = ids[0];
     const user2 = ids[1];
-
-    // Tìm chat duy nhất
-    let chat = await ChatSchema.findOne({ user1, user2 }).exec();
 
     //ạo message
     const message: IMessages = {
@@ -43,22 +43,20 @@ export default class ChatService {
       show_on_to: true,
     };
 
-    //Tạo mới hoặc cập nhật chat
-    if (!chat) {
-      chat = new ChatSchema({
-        user1,
-        user2,
-        messages: [message],
-        start_date: new Date(),
-        recent_date: new Date(),
-      });
-    } else {
-      chat.messages.unshift(message);
-      chat.recent_date = new Date();
+    const update = {
+      $setOnInsert: {user1, user2, start_date: new Date()},
+      $set: {recent_date: new Date()},
+      $push: {messages: {$each: [message], $position: 0}},
+    };
+    let chat;
+    try {
+      chat = await ChatSchema.findOneAndUpdate({user1, user2}, update, {new: true, upsert: true, runValidators: true});
+    } catch (error: any) {
+      if (error.code !== 11000) throw error;
+      chat = await ChatSchema.findOneAndUpdate({user1, user2}, update, {new: true, runValidators: true});
     }
-
-    
-    await chat.save();
+    if (!chat) throw new httpException(500, 'Không thể lưu tin nhắn');
+    SocketService.emitToUser(dto.to, 'message:receive', {from: userId, message: dto.text, chatId: chat._id, timestamp: message.date});
     return chat;
   }
 

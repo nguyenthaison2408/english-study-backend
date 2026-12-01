@@ -1,5 +1,7 @@
 import { Router } from "express";
 import { Route } from "../../core/interface"; 
+import authMiddleware from '../../core/middleware/auth.middleware';
+import rateLimit from '../../core/middleware/rate-limit.middleware';
 import { GeminiController } from "./gemini.controller";
 
 export default class GeminiRoute implements Route {
@@ -13,6 +15,6 @@ export default class GeminiRoute implements Route {
 
     private initializeRoutes() {
         // POST http://localhost:PORT/api/gemini/explain
-        this.router.post(`${this.path}/explain`, this.geminiController.explainQuestion);
+        this.router.post(`${this.path}/explain`, authMiddleware, rateLimit(5), this.geminiController.explainQuestion);
     }
 }

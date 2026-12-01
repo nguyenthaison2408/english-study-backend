@@ -3,6 +3,7 @@ import UserModel from "../users/user.model";
 import QuizModel from "../quiz/quiz.model";
 import QuizResultModel from "../quiz/quiz_result.model";
 import PostModel from "../posts/post.model";
+import TransactionModel from '../vnpay/transaction.model';
 import VocalModel from "../vocal/vocal.model";
 
 export default class DashboardController {
@@ -16,7 +17,8 @@ export default class DashboardController {
         totalPosts,
         totalVocabularies,
         quizzes,
-        recentResults
+        recentResults,
+        payments
       ] = await Promise.all([
         UserModel.countDocuments(),
         UserModel.countDocuments({ role: "admin" }),
@@ -28,8 +30,8 @@ export default class DashboardController {
         QuizResultModel.find({})
           .sort({ completedAt: -1 })
           .limit(6)
-          .populate("userId", "name email avatar")
-          .populate("quizId", "title part")
+          .populate("quizId", "title part"),
+        TransactionModel.find({status: 'success'}).select('userId amount txnRef').lean()
       ]);
 
       // Thống kê đề theo từng Part
@@ -44,8 +46,13 @@ export default class DashboardController {
         "Full Test": 0
       };
 
-      let totalBuyers = 0;
-      let totalRevenue = 0;
+      const uniquePayments = [...new Map(payments.map(p => [p.txnRef, p])).values()];
+      const totalBuyers = new Set(uniquePayments.map(p => p.userId)).size;
+      const totalRevenue = uniquePayments.reduce((sum, p) => sum + p.amount, 0);
+      const ids = recentResults.map(r => String(r.userId));
+      const students = await UserModel.find({$or: [{userId: {$in: ids}}, {_id: {$in: ids}}]}).select('userId name email avatar');
+      const studentMap = new Map<string, any>();
+      students.forEach(u => {studentMap.set(String(u._id), u); studentMap.set(u.userId, u);});
 
       quizzes.forEach((q) => {
         const partKey = q.part === 0 ? "Full Test" : `Part ${q.part}`;
@@ -53,11 +60,7 @@ export default class DashboardController {
           partCounts[partKey]++;
         }
 
-        if (Array.isArray(q.userPay)) {
-          totalBuyers += q.userPay.length;
-          const price = q.price || 50000;
-          totalRevenue += q.userPay.length * price;
-        }
+
       });
 
       const partDistribution = Object.keys(partCounts).map((key) => ({
@@ -68,10 +71,10 @@ export default class DashboardController {
       // Format recent activities
       const formattedRecent = recentResults.map((r: any) => ({
         id: r._id,
-        userName: r.userId?.name || r.userId?.email || "Học viên",
-        userEmail: r.userId?.email || "",
-        quizTitle: r.quizId?.title || "Bài kiểm tra",
-        part: r.quizId?.part === 0 ? "Full Test" : `Part ${r.quizId?.part || ""}`,
+        userName: studentMap.get(String(r.userId))?.name || studentMap.get(String(r.userId))?.email || "Học viên",
+        userEmail: studentMap.get(String(r.userId))?.email || "",
+        quizTitle: r.quizSnapshot?.title || r.quizId?.title || "Bài kiểm tra",
+        part: (r.quizSnapshot?.part ?? r.quizId?.part) === 0 ? "Full Test" : `Part ${r.quizSnapshot?.part ?? r.quizId?.part ?? ""}`,
         score: r.score,
         timeSpent: r.timeSpent,
         completedAt: r.completedAt

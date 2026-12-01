@@ -1,3 +1,4 @@
+import { routeParam } from '../../core/utils/route-param';
 import { NextFunction, Request, Response } from "express";
 
 import { TokenData } from "../auth";
@@ -22,9 +23,9 @@ export default class PostsController {
 
     public updatePost = async (req: Request, res: Response, next: NextFunction) =>{
         try {
-          const  postId = req.params.id;
+          const  postId = routeParam(req, 'id');
           const model: CreatePostDto = req.body;
-        const result =   await this.postService.updatePost(postId, model);
+        const result =   await this.postService.updatePost(postId, model, req.user.id);
         res.status(200).json(result);
         } catch (error) {
             next(error); 
@@ -42,7 +43,7 @@ export default class PostsController {
 
       public getPostById = async (req: Request, res: Response, next: NextFunction) =>{
         try {
-        const  postId = req.params.id;
+        const  postId = routeParam(req, 'id');
             const post: IPost = await this.postService.getPostById(postId);
               res.status(200).json(post);
       } catch (error) {
@@ -54,7 +55,7 @@ export default class PostsController {
         try {
     
             const keyword: string = (req.query.keyword as string) || '';
-            const page: number = Number(req.query.page);
+            const page: number = Number(req.query.page || 1);
             const pagination =  await this.postService.getAllPostPaging(keyword, page);
         res.status(200).json(pagination);
         } catch (error) {
@@ -67,7 +68,7 @@ export default class PostsController {
         try {
          
                   const  userId = req.user.id; 
-                  const postId = req.params.id;
+                  const postId = routeParam(req, 'id');
             const resultr = await this.postService.deletePost(userId,postId)      
         res.status(200).json(resultr);
         } catch (error) {
@@ -81,7 +82,7 @@ export default class PostsController {
         try {
          
                   const  userId = req.user.id; 
-                  const postId = req.params.id;
+                  const postId = routeParam(req, 'id');
             const likes = await this.postService.likePost(userId,postId)      
         res.status(200).json(likes);
         } catch (error) {
@@ -94,7 +95,7 @@ export default class PostsController {
         try {
              
                   const  userId = req.user.id; 
-                  const postId = req.params.id;
+                  const postId = routeParam(req, 'id');
             const likes = await this.postService.unlikePost(userId,postId)      
         res.status(200).json(likes);
         } catch (error) {
@@ -109,7 +110,7 @@ export default class PostsController {
              
                   const  userId = req.user.id; 
                   const  content = req.body.content; 
-                  const postId = req.params.id;
+                  const postId = routeParam(req, 'id');
             const comment = await this.postService.addComment({userId: userId,content:content,postId: postId})      
         res.status(200).json(comment);
         } catch (error) {
@@ -121,8 +122,8 @@ export default class PostsController {
        public deleteComment = async (req: Request, res: Response, next: NextFunction) =>{
         try {
            
-             const commentId = req.params.commentId;    
-             const postId = req.params.id;
+             const commentId = routeParam(req, 'commentId');
+             const postId = routeParam(req, 'id');
                   const  userId = req.user.id; 
                   
                

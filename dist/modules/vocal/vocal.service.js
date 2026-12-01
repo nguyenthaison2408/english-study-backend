@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const user_model_1 = __importDefault(require("../users/user.model"));
 const exceptions_1 = require("../../core/exceptions");
 const vocal_model_1 = __importDefault(require("./vocal.model"));
 const mongoose_1 = __importDefault(require("mongoose"));
@@ -41,6 +42,44 @@ class VocalService {
         //          token: jwt.sign(dataInToken,secret, {expiresIn:expiresIn}),
         //     }
         // }
+    }
+    async learn(id, userId, answer) {
+        if (!mongoose_1.default.isValidObjectId(id) || typeof answer !== 'string')
+            throw new exceptions_1.httpException(400, 'Dữ liệu không hợp lệ');
+        const word = await vocal_model_1.default.findById(id);
+        if (!word)
+            throw new exceptions_1.httpException(404, 'Không tìm thấy từ vựng');
+        if (answer.trim().toLowerCase() !== word.word.toLowerCase())
+            throw new exceptions_1.httpException(400, 'Đáp án chưa chính xác');
+        const session = await mongoose_1.default.startSession();
+        let awardedXP = 0;
+        try {
+            await session.withTransaction(async () => {
+                awardedXP = 0;
+                const updated = await vocal_model_1.default.findOneAndUpdate({ _id: id, user_learned: { $ne: userId } }, { $addToSet: { user_learned: userId } }, { new: true, session });
+                if (updated) {
+                    const user = await user_model_1.default.findOneAndUpdate({ userId, vocabularyRewards: { $ne: id } }, [
+                        { $set: { xpPoints: { $add: [{ $ifNull: ['$xpPoints', 0] }, 1] }, vocabularyRewards: { $setUnion: [{ $ifNull: ['$vocabularyRewards', []] }, [id]] } } },
+                        { $set: { level: { $add: [{ $floor: { $divide: ['$xpPoints', 100] } }, 1] } } }
+                    ], { session, new: true });
+                    if (!user && !await user_model_1.default.exists({ userId }).session(session))
+                        throw new exceptions_1.httpException(401, 'Tài khoản không tồn tại');
+                    awardedXP = user ? 1 : 0;
+                }
+            });
+        }
+        finally {
+            await session.endSession();
+        }
+        return { isLearned: true, awardedXP };
+    }
+    async resetLearned(id, userId) {
+        if (!mongoose_1.default.isValidObjectId(id))
+            throw new exceptions_1.httpException(400, 'ID không hợp lệ');
+        const word = await vocal_model_1.default.findByIdAndUpdate(id, { $pull: { user_learned: userId } }, { new: true });
+        if (!word)
+            throw new exceptions_1.httpException(404, 'Không tìm thấy từ vựng');
+        return { isLearned: false };
     }
     async createVocal(vocalDto) {
         // Kiểm tra từ đã tồn tại chưa

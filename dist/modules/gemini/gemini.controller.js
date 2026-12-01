@@ -10,6 +10,9 @@ class GeminiController {
         this.explainQuestion = async (req, res) => {
             try {
                 const { questionText, options, userAnswer, correctAnswer } = req.body;
+                if (typeof questionText !== 'string' || !questionText.trim() || questionText.length > 20000 || !Array.isArray(options) || options.length > 10) {
+                    return res.status(400).json({ message: 'Nội dung câu hỏi không hợp lệ' });
+                }
                 // // Log để kiểm tra
                 // console.log("\n====== [GỌI AI GIẢI THÍCH ĐA NĂNG] ======");
                 // console.log("👉 Câu hỏi:", questionText ? questionText.substring(0, 50) + "..." : "Rỗng");
@@ -54,7 +57,7 @@ class GeminiController {
                 }
                 return res.status(500).json({
                     message: "Lỗi Server khi gọi AI",
-                    error: error.message
+                    error: 'Không thể tạo lời giải lúc này'
                 });
             }
         };

@@ -4,6 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
+const middleware_1 = require("../../core/middleware");
 const dashboard_controller_1 = __importDefault(require("./dashboard.controller"));
 class DashboardRoute {
     constructor() {
@@ -14,7 +15,7 @@ class DashboardRoute {
     }
     initializeRoutes() {
         // GET /api/dashboard/stats
-        this.router.get(`${this.path}/stats`, this.dashboardController.getStats);
+        this.router.get(`${this.path}/stats`, middleware_1.authMiddleware, middleware_1.adminMiddleware, this.dashboardController.getStats);
     }
 }
 exports.default = DashboardRoute;

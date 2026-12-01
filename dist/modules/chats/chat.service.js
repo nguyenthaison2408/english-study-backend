@@ -3,12 +3,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const socket_1 = __importDefault(require("../../core/socket/socket"));
 const exceptions_1 = require("../../core/exceptions");
 const users_1 = require("../users");
 const chat_model_1 = __importDefault(require("./chat.model"));
 class ChatService {
     async sendMessage(userId, dto) {
-        if (!dto.to || !dto.text) {
+        if (typeof dto.to !== 'string' || typeof dto.text !== 'string' || !dto.text.trim() || dto.text.length > 10000) {
             throw new exceptions_1.httpException(400, "Thiếu dữ liệu gửi tin nhắn");
         }
         // Không cho gửi cho chính mình
@@ -23,12 +24,12 @@ class ChatService {
         const toUser = await users_1.UserSchema.findOne({ userId: dto.to }).select("-password").exec();
         if (!toUser)
             throw new exceptions_1.httpException(400, "Không có user để gửi");
+        if (!user.friends?.includes(dto.to))
+            throw new exceptions_1.httpException(403, 'Chỉ có thể nhắn tin với bạn bè');
         // gộp cặp user
         const ids = [userId, dto.to].sort();
         const user1 = ids[0];
         const user2 = ids[1];
-        // Tìm chat duy nhất
-        let chat = await chat_model_1.default.findOne({ user1, user2 }).exec();
         //ạo message
         const message = {
             from: userId,
@@ -39,21 +40,23 @@ class ChatService {
             show_on_from: true,
             show_on_to: true,
         };
-        //Tạo mới hoặc cập nhật chat
-        if (!chat) {
-            chat = new chat_model_1.default({
-                user1,
-                user2,
-                messages: [message],
-                start_date: new Date(),
-                recent_date: new Date(),
-            });
+        const update = {
+            $setOnInsert: { user1, user2, start_date: new Date() },
+            $set: { recent_date: new Date() },
+            $push: { messages: { $each: [message], $position: 0 } },
+        };
+        let chat;
+        try {
+            chat = await chat_model_1.default.findOneAndUpdate({ user1, user2 }, update, { new: true, upsert: true, runValidators: true });
         }
-        else {
-            chat.messages.unshift(message);
-            chat.recent_date = new Date();
+        catch (error) {
+            if (error.code !== 11000)
+                throw error;
+            chat = await chat_model_1.default.findOneAndUpdate({ user1, user2 }, update, { new: true, runValidators: true });
         }
-        await chat.save();
+        if (!chat)
+            throw new exceptions_1.httpException(500, 'Không thể lưu tin nhắn');
+        socket_1.default.emitToUser(dto.to, 'message:receive', { from: userId, message: dto.text, chatId: chat._id, timestamp: message.date });
         return chat;
     }
     async getChat(userId) {

@@ -14,11 +14,13 @@ class AuthService {
     }
     async login(model) {
         //kiểm tra rỗng
+        if (!model || typeof model.email !== 'string' || typeof model.password !== 'string')
+            throw new exceptions_1.httpException(400, 'Thông tin đăng nhập không hợp lệ');
         if ((0, utils_1.isEmptyObj)(model)) {
             throw new exceptions_1.httpException(400, 'Dữ liệu đăng nhập không được để trống');
         }
         //kiểm tra email tồn tại chưa
-        const user = await this.userSchema.findOne({ email: model.email });
+        const user = await this.userSchema.findOne({ email: model.email }).select('+password');
         if (!user) {
             throw new exceptions_1.httpException(404, `Email không tồn tại trong hệ thống: ${model.email}`);
         }

@@ -1,4 +1,5 @@
 import express from 'express';
+import { allowedOrigins } from './core/config/origins';
 import mongoose from 'mongoose';
 import { Route } from './core/interface';
 import hpp from 'hpp';
@@ -21,7 +22,7 @@ class App {
     this.port = process.env.PORT || 5000;
     this.production = process.env.NODE_ENV == "production" ? true : false;
 
-    this.connectToDatabase();
+
     this.initializeMiddleware();
     this.initializeRoutes(routes);
     this.initializeErrorMiddleware();
@@ -30,7 +31,8 @@ class App {
   
 
  
-  public listen() {
+  public async listen() {
+    await this.connectToDatabase();
     this.server = createServer(this.app);
     
     // Khởi tạo Socket.IO
@@ -55,10 +57,10 @@ class App {
       this.app.use(hpp());
       this.app.use(helmet());
       this.app.use(morgan('combined'));
-      this.app.use(cors({ origin: 'your.domain.com', credentials: true }));
+      this.app.use(cors({ origin: allowedOrigins(), credentials: true }));
     } else {
       this.app.use(morgan('dev'));
-      this.app.use(cors({ origin: true, credentials: true }));
+      this.app.use(cors({ origin: allowedOrigins(), credentials: true }));
     }
 
     this.app.use(express.json());
@@ -73,12 +75,9 @@ class App {
   private async connectToDatabase() {
     const connectString = process.env.MONGODB_URI;
     if (!connectString) {
-      Logger.error("connectString invalid");
-      return;
+      throw new Error('MONGODB_URI is required');
     }
-    await mongoose.connect(connectString).catch((reason) => {
-      Logger.error(reason);
-    });
+    await mongoose.connect(connectString);
     Logger.info(" Kết nối MongoDB Atlas thành công!");
   }
   

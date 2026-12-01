@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { Route } from "../../core/interface";
 import { authMiddleware } from "../../core/middleware";
+import { adminMiddleware } from '../../core/middleware';
 import VnPayController from "./vnpay.controller";
 
 export default class VnPayRoute implements Route {
@@ -27,6 +28,9 @@ export default class VnPayRoute implements Route {
       this.vnPayController.handlePaymentCallback
     );
 
+    this.router.get(`${this.path}/verify`, authMiddleware, this.vnPayController.verifyPayment);
+    this.router.get(`${this.path}/ipn`, this.vnPayController.handleIpn);
+
     // Kiểm tra trạng thái thanh toán
     this.router.get(
       `${this.path}/check/:quizId`,
@@ -36,7 +40,7 @@ export default class VnPayRoute implements Route {
 
     // Lấy toàn bộ lịch sử giao dịch (Admin)
     this.router.get(
-      `${this.path}/transactions`,
+      `${this.path}/transactions`, authMiddleware, adminMiddleware,
       this.vnPayController.getAllTransactions
     );
   }

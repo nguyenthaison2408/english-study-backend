@@ -49,6 +49,7 @@ export interface IUserAnswer {
 export interface IQuizResult extends Document {
     userId: Types.ObjectId; 
     quizId: Types.ObjectId; 
+    quizSnapshot?: any;
     answers: IUserAnswer[];
     score: number;
     timeSpent: number; 

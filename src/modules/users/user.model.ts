@@ -8,9 +8,10 @@ const UserSchema = new mongoose.Schema(
     userId: { type: String, required: true, unique: true, index: true }, 
     email: { type: String, required: true, unique: true, index: true},
     name: { type: String },
-    password: { type: String, required: true },
+    password: { type: String, required: true, select: false },
     avatar: { type: String },
     xpPoints: { type: Number, default: 0 },
+    vocabularyRewards: {type: [String], select: false},
     level: { type: Number, default: 1 },
     createdAt: { type: Date, default: Date.now },
     role: { type: String, enum: ["user", "admin"], default: "user" },
@@ -19,7 +20,8 @@ const UserSchema = new mongoose.Schema(
     sentRequests: [{ type: String }], 
   },
   {
-    collection: "users", 
+    collection: "users",
+    toJSON: { transform: (_doc: any, ret: any) => { delete ret.password; delete ret.vocabularyRewards; return ret; } },
   }
 );
 

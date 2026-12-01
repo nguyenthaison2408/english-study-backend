@@ -3,6 +3,8 @@ import { Route } from "../../core/interface";
 import UsersController from "./user.controller";
 import RegisterDto from "./dtos/register.dtos";
 import { adminMiddleware, authMiddleware, validationMiddleware } from "../../core/middleware";
+import ownerMiddleware from '../../core/middleware/owner.middleware';
+import rateLimit from '../../core/middleware/rate-limit.middleware';
 import SendFriendRequestDto from "./dtos/sendFriendRequest.dto";
 
 export default class UserRoute implements Route {
@@ -18,19 +20,21 @@ export default class UserRoute implements Route {
        
         this.router.post(
             this.path, 
-            validationMiddleware(RegisterDto, true), 
+            rateLimit(10), validationMiddleware(RegisterDto),
             this.usersController.register
         );
 
         // Đăng ký Admin: POST /api/users/admin/register
         this.router.post(
-            `${this.path}/admin/register`, 
-            validationMiddleware(RegisterDto, true), 
+            `${this.path}/admin/register`, authMiddleware, adminMiddleware,
+            rateLimit(10), validationMiddleware(RegisterDto),
             this.usersController.registerAdmin
         );
 
+        this.router.get(`${this.path}/friend-status/:userId`, authMiddleware, this.usersController.getFriendStatus);
+
         // Đăng nhập: POST /api/users/login
-        this.router.post(`${this.path}/login`, this.usersController.login);
+        this.router.post(`${this.path}/login`, rateLimit(15), this.usersController.login);
 
         // Lấy danh sách bạn bè: GET /api/users/my-friends
         this.router.get(
@@ -48,10 +52,10 @@ export default class UserRoute implements Route {
 
        
         // Phân trang: GET /api/users/paging
-        this.router.get(`${this.path}/paging`, this.usersController.getAllUserPaging);
+        this.router.get(`${this.path}/paging`, authMiddleware, adminMiddleware, this.usersController.getAllUserPaging);
 
         // Lấy tất cả user: GET /api/users
-        this.router.get(this.path, this.usersController.getAllUser);
+        this.router.get(this.path, authMiddleware, this.usersController.getAllUser);
 
         // Gửi yêu cầu kết bạn: POST /api/users/friend-request
         this.router.post(
@@ -94,25 +98,25 @@ export default class UserRoute implements Route {
         // Thêm XP cho user
         this.router.post(
             `${this.path}/:id/xp`, 
-            authMiddleware, 
+            authMiddleware, adminMiddleware,
             this.usersController.addXP
         );
         
         // Lấy tiến trình học tập
         this.router.get(
             `${this.path}/:id/progress`, 
-            authMiddleware, 
+            authMiddleware, ownerMiddleware,
             this.usersController.getUserProgress
         );
 
        
         // Lấy user theo ID
-        this.router.get(`${this.path}/:id`, this.usersController.getUserById);
+        this.router.get(`${this.path}/:id`, authMiddleware, this.usersController.getUserById);
 
         // Cập nhật User
         this.router.put(
             `${this.path}/:id`, 
-            authMiddleware, 
+            authMiddleware, ownerMiddleware,
             validationMiddleware(RegisterDto, true), 
             this.usersController.updateUser
         );
