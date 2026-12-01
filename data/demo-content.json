@@ -1,0 +1,1178 @@
+{
+  "datasetId": "ths-original-practice-01",
+  "version": 1,
+  "license": "CC BY 4.0",
+  "notice": "Nội dung luyện tập minh họa tự biên soạn cho THS English; không phải đề thi TOEIC chính thức. Hình SVG tự vẽ bằng mã; audio tổng hợp từ kịch bản gốc. Không quy đổi sang điểm TOEIC.",
+  "quizzes": [
+    {
+      "title": "[MINH HỌA] Part 1 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 1,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 8,
+      "contentVersion": 1,
+      "audio": "{{ASSET_BASE_URL}}/part-1.wav",
+      "questions": [
+        {
+          "questionText": [
+            "Look at the illustration."
+          ],
+          "options": [
+            {
+              "text": "A woman is reading a book."
+            },
+            {
+              "text": "A woman is riding a bicycle."
+            },
+            {
+              "text": "A man is washing a car."
+            },
+            {
+              "text": "Two people are cooking."
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Người phụ nữ ngồi cạnh bàn, tay cầm một cuốn sách.",
+          "point": 1,
+          "questionImage": "{{ASSET_BASE_URL}}/scene-1.svg"
+        },
+        {
+          "questionText": [
+            "Look at the illustration."
+          ],
+          "options": [
+            {
+              "text": "A man is sleeping on a sofa."
+            },
+            {
+              "text": "A man is carrying a box."
+            },
+            {
+              "text": "A woman is planting a tree."
+            },
+            {
+              "text": "A man is swimming."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Người đàn ông đang giữ một thùng hàng trước người.",
+          "point": 1,
+          "questionImage": "{{ASSET_BASE_URL}}/scene-2.svg"
+        },
+        {
+          "questionText": [
+            "Look at the illustration."
+          ],
+          "options": [
+            {
+              "text": "A car is being repaired."
+            },
+            {
+              "text": "A train is leaving a station."
+            },
+            {
+              "text": "A bicycle is parked beside a tree."
+            },
+            {
+              "text": "A boat is crossing a lake."
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Xe đạp đứng yên cạnh cây; không có xe hơi, tàu hỏa hay thuyền.",
+          "point": 1,
+          "questionImage": "{{ASSET_BASE_URL}}/scene-3.svg"
+        },
+        {
+          "questionText": [
+            "Look at the illustration."
+          ],
+          "options": [
+            {
+              "text": "Two people are climbing a ladder."
+            },
+            {
+              "text": "One person is standing on a bus."
+            },
+            {
+              "text": "The room is completely empty."
+            },
+            {
+              "text": "Two people are sitting at a table."
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Hai người đang ngồi ở hai bên một chiếc bàn.",
+          "point": 1,
+          "questionImage": "{{ASSET_BASE_URL}}/scene-4.svg"
+        },
+        {
+          "questionText": [
+            "Look at the illustration."
+          ],
+          "options": [
+            {
+              "text": "A cat is sitting under a chair."
+            },
+            {
+              "text": "A dog is running through a field."
+            },
+            {
+              "text": "A cat is standing on a roof."
+            },
+            {
+              "text": "A bird is flying over a house."
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Con mèo ở phía dưới chiếc ghế.",
+          "point": 1,
+          "questionImage": "{{ASSET_BASE_URL}}/scene-5.svg"
+        },
+        {
+          "questionText": [
+            "Look at the illustration."
+          ],
+          "options": [
+            {
+              "text": "Books are scattered on the floor."
+            },
+            {
+              "text": "Several cups are arranged on a shelf."
+            },
+            {
+              "text": "A window is being cleaned."
+            },
+            {
+              "text": "A worker is painting a door."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Các chiếc cốc nằm trên cùng một kệ.",
+          "point": 1,
+          "questionImage": "{{ASSET_BASE_URL}}/scene-6.svg"
+        }
+      ],
+      "totalQuestions": 6,
+      "maxScore": 6
+    },
+    {
+      "title": "[MINH HỌA] Part 2 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 2,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 7,
+      "contentVersion": 1,
+      "audio": "{{ASSET_BASE_URL}}/part-2.wav",
+      "questions": [
+        {
+          "questionText": [
+            "Listen and choose the best response."
+          ],
+          "options": [
+            {
+              "text": "By Friday afternoon."
+            },
+            {
+              "text": "On the third floor."
+            },
+            {
+              "text": "It prints in color."
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "When hỏi thời gian: By Friday afternoon = muộn nhất chiều thứ Sáu.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Listen and choose the best response."
+          ],
+          "options": [
+            {
+              "text": "I moved here last year."
+            },
+            {
+              "text": "Of course. Where should I put them?"
+            },
+            {
+              "text": "The meeting starts at nine."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Lời nhờ giúp cần được chấp nhận hoặc từ chối phù hợp; B đồng ý và hỏi vị trí đặt ghế.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Listen and choose the best response."
+          ],
+          "options": [
+            {
+              "text": "For about two hours."
+            },
+            {
+              "text": "In the small meeting room."
+            },
+            {
+              "text": "Ms. Chen from the sales team."
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Who hỏi người; chỉ C nêu một người.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Listen and choose the best response."
+          ],
+          "options": [
+            {
+              "text": "Not yet; I will send it this afternoon."
+            },
+            {
+              "text": "The train is expensive."
+            },
+            {
+              "text": "At the reception desk."
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Câu hỏi đã hoàn thành việc nộp báo cáo chưa; A trả lời chưa và nêu kế hoạch.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Listen and choose the best response."
+          ],
+          "options": [
+            {
+              "text": "The tickets cost twenty dollars."
+            },
+            {
+              "text": "Because heavy rain was expected."
+            },
+            {
+              "text": "The music was excellent."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Why hỏi lý do; B đưa ra nguyên nhân thời tiết.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Listen and choose the best response."
+          ],
+          "options": [
+            {
+              "text": "Twice a week."
+            },
+            {
+              "text": "The boxes are heavy."
+            },
+            {
+              "text": "The road along the river is faster."
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Which route hỏi đường đi; C đề xuất đường ven sông.",
+          "point": 1
+        }
+      ],
+      "totalQuestions": 6,
+      "maxScore": 6
+    },
+    {
+      "title": "[MINH HỌA] Part 3 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 3,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 10,
+      "contentVersion": 1,
+      "audio": "{{ASSET_BASE_URL}}/part-3.wav",
+      "questions": [
+        {
+          "questionText": [
+            "What problem does Maya report?"
+          ],
+          "options": [
+            {
+              "text": "An incorrect address"
+            },
+            {
+              "text": "Two missing lamps"
+            },
+            {
+              "text": "A broken coffee machine"
+            },
+            {
+              "text": "An unpaid invoice"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Maya nói two lamps are missing: thiếu hai chiếc đèn.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Where can Leo find the order number?"
+          ],
+          "options": [
+            {
+              "text": "On the invoice"
+            },
+            {
+              "text": "On the café door"
+            },
+            {
+              "text": "In a newspaper"
+            },
+            {
+              "text": "On a calendar"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Maya nói mã đơn hàng nằm trên hóa đơn này.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "When does the café open?"
+          ],
+          "options": [
+            {
+              "text": "Monday"
+            },
+            {
+              "text": "Tuesday"
+            },
+            {
+              "text": "Wednesday"
+            },
+            {
+              "text": "Thursday"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Maya cần đèn trước ngày khai trương thứ Năm.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Why will the team use a different room?"
+          ],
+          "options": [
+            {
+              "text": "The team has grown"
+            },
+            {
+              "text": "The projector is broken"
+            },
+            {
+              "text": "Their usual room is being painted"
+            },
+            {
+              "text": "A guest requested it"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Nina cho biết phòng thường dùng đang được sơn vào thứ Hai.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "How many people will attend?"
+          ],
+          "options": [
+            {
+              "text": "Four"
+            },
+            {
+              "text": "Eight"
+            },
+            {
+              "text": "Twelve"
+            },
+            {
+              "text": "Twenty"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Phòng có 12 chỗ nhưng nhóm chỉ có 8 người.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "What will Omar do this afternoon?"
+          ],
+          "options": [
+            {
+              "text": "Buy paint"
+            },
+            {
+              "text": "Order lunch"
+            },
+            {
+              "text": "Print a map"
+            },
+            {
+              "text": "Update an invitation"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Omar sẽ cập nhật lời mời trong lịch.",
+          "point": 1
+        }
+      ],
+      "totalQuestions": 6,
+      "maxScore": 6
+    },
+    {
+      "title": "[MINH HỌA] Part 4 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 4,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 10,
+      "contentVersion": 1,
+      "audio": "{{ASSET_BASE_URL}}/part-4.wav",
+      "questions": [
+        {
+          "questionText": [
+            "Where is the announcement being made?"
+          ],
+          "options": [
+            {
+              "text": "At a museum"
+            },
+            {
+              "text": "At a railway station"
+            },
+            {
+              "text": "At a hospital"
+            },
+            {
+              "text": "At a bookshop"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Lời chào museum visitors và các gallery cho biết địa điểm là bảo tàng.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Why will the history gallery close early?"
+          ],
+          "options": [
+            {
+              "text": "A private party"
+            },
+            {
+              "text": "A staff meeting"
+            },
+            {
+              "text": "Maintenance work"
+            },
+            {
+              "text": "A ticket sale"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Bài nói nêu rõ for maintenance.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "What can visitors exchange at the front desk?"
+          ],
+          "options": [
+            {
+              "text": "Maps"
+            },
+            {
+              "text": "Tour tickets"
+            },
+            {
+              "text": "Lunch vouchers"
+            },
+            {
+              "text": "Parking passes"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Khách đã đặt tour lịch sử lúc 4 giờ có thể đổi vé sang ngày mai miễn phí.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "What event is planned for Saturday?"
+          ],
+          "options": [
+            {
+              "text": "A book signing"
+            },
+            {
+              "text": "A safety course"
+            },
+            {
+              "text": "A furniture delivery"
+            },
+            {
+              "text": "An annual stock count"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Our annual stock count = đợt kiểm kê hàng năm.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Which entrance should employees use?"
+          ],
+          "options": [
+            {
+              "text": "The front door"
+            },
+            {
+              "text": "The back door"
+            },
+            {
+              "text": "The garage gate"
+            },
+            {
+              "text": "The customer lift"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Nhân viên được yêu cầu đi cửa sau vì cửa trước đang được vệ sinh.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "What should employees bring?"
+          ],
+          "options": [
+            {
+              "text": "A staff ID card"
+            },
+            {
+              "text": "A packed breakfast"
+            },
+            {
+              "text": "A new uniform"
+            },
+            {
+              "text": "A personal laptop"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Bài nói yêu cầu bring your staff identification card.",
+          "point": 1
+        }
+      ],
+      "totalQuestions": 6,
+      "maxScore": 6
+    },
+    {
+      "title": "[MINH HỌA] Part 5 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 5,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 12,
+      "contentVersion": 1,
+      "audio": "",
+      "questions": [
+        {
+          "questionText": [
+            "Please send the signed contract _____ noon."
+          ],
+          "options": [
+            {
+              "text": "by"
+            },
+            {
+              "text": "during"
+            },
+            {
+              "text": "among"
+            },
+            {
+              "text": "since"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "By + mốc thời gian chỉ hạn chót: trước hoặc vào lúc trưa.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "The new assistant speaks English very _____."
+          ],
+          "options": [
+            {
+              "text": "fluent"
+            },
+            {
+              "text": "fluency"
+            },
+            {
+              "text": "fluently"
+            },
+            {
+              "text": "fluentness"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Trạng từ fluently bổ nghĩa cho động từ speaks.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Each of the applicants _____ a confirmation email."
+          ],
+          "options": [
+            {
+              "text": "receive"
+            },
+            {
+              "text": "receives"
+            },
+            {
+              "text": "receiving"
+            },
+            {
+              "text": "to receive"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Each là chủ ngữ số ít nên động từ hiện tại thêm -s.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "We have used this scheduling system _____ 2022."
+          ],
+          "options": [
+            {
+              "text": "for"
+            },
+            {
+              "text": "while"
+            },
+            {
+              "text": "until"
+            },
+            {
+              "text": "since"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Since + mốc bắt đầu; for + khoảng thời gian.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "The report is ready, _____ it still needs the manager’s signature."
+          ],
+          "options": [
+            {
+              "text": "but"
+            },
+            {
+              "text": "because"
+            },
+            {
+              "text": "unless"
+            },
+            {
+              "text": "if"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "But nối hai ý tương phản: đã sẵn sàng nhưng vẫn cần chữ ký.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "You must wear a badge before _____ the laboratory."
+          ],
+          "options": [
+            {
+              "text": "enter"
+            },
+            {
+              "text": "entered"
+            },
+            {
+              "text": "entering"
+            },
+            {
+              "text": "enters"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Before là giới từ ở đây, theo sau bằng danh động từ entering.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "The blue folder belongs to Ana. It is _____."
+          ],
+          "options": [
+            {
+              "text": "her"
+            },
+            {
+              "text": "hers"
+            },
+            {
+              "text": "she"
+            },
+            {
+              "text": "herself"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Hers là đại từ sở hữu đứng độc lập; her cần danh từ theo sau.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "The equipment _____ every month by a qualified technician."
+          ],
+          "options": [
+            {
+              "text": "inspects"
+            },
+            {
+              "text": "inspecting"
+            },
+            {
+              "text": "has inspect"
+            },
+            {
+              "text": "is inspected"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Câu bị động hiện tại: is inspected, với tác nhân by a technician.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "This route is _____ than the road through the city center."
+          ],
+          "options": [
+            {
+              "text": "shorter"
+            },
+            {
+              "text": "shortest"
+            },
+            {
+              "text": "short"
+            },
+            {
+              "text": "shortly"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Than là dấu hiệu so sánh hơn: shorter.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "If the shipment arrives today, we _____ the client immediately."
+          ],
+          "options": [
+            {
+              "text": "notified"
+            },
+            {
+              "text": "had notified"
+            },
+            {
+              "text": "will notify"
+            },
+            {
+              "text": "notifying"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Điều kiện loại 1: If + hiện tại đơn, mệnh đề chính will + động từ.",
+          "point": 1
+        }
+      ],
+      "totalQuestions": 10,
+      "maxScore": 10
+    },
+    {
+      "title": "[MINH HỌA] Part 6 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 6,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 12,
+      "contentVersion": 1,
+      "audio": "",
+      "questions": [
+        {
+          "questionText": [
+            "To: All staff\nSubject: New bicycle parking\nStarting next Monday, employees can park their bicycles in the covered area behind the office. The area will be open (1) _____ 6 a.m. to 10 p.m. Please use your staff card to open the gate. This (2) _____ helps keep the parking area secure. (3) _____, bicycles must not block the emergency exit. If you lose your card, please (4) _____ reception for a replacement.",
+            "Choose the best completion for blank (1)."
+          ],
+          "options": [
+            {
+              "text": "from"
+            },
+            {
+              "text": "since"
+            },
+            {
+              "text": "until"
+            },
+            {
+              "text": "among"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "From ... to ... = từ ... đến ...",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "To: All staff\nSubject: New bicycle parking\nStarting next Monday, employees can park their bicycles in the covered area behind the office. The area will be open (1) _____ 6 a.m. to 10 p.m. Please use your staff card to open the gate. This (2) _____ helps keep the parking area secure. (3) _____, bicycles must not block the emergency exit. If you lose your card, please (4) _____ reception for a replacement.",
+            "Choose the best completion for blank (2)."
+          ],
+          "options": [
+            {
+              "text": "measured"
+            },
+            {
+              "text": "measure"
+            },
+            {
+              "text": "measuring"
+            },
+            {
+              "text": "measurably"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "This cần một danh từ: measure = biện pháp.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "To: All staff\nSubject: New bicycle parking\nStarting next Monday, employees can park their bicycles in the covered area behind the office. The area will be open (1) _____ 6 a.m. to 10 p.m. Please use your staff card to open the gate. This (2) _____ helps keep the parking area secure. (3) _____, bicycles must not block the emergency exit. If you lose your card, please (4) _____ reception for a replacement.",
+            "Choose the best completion for blank (3)."
+          ],
+          "options": [
+            {
+              "text": "For example"
+            },
+            {
+              "text": "Instead"
+            },
+            {
+              "text": "However"
+            },
+            {
+              "text": "Previously"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "However chuyển sang hạn chế: tuy nhiên không được chắn lối thoát.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "To: All staff\nSubject: New bicycle parking\nStarting next Monday, employees can park their bicycles in the covered area behind the office. The area will be open (1) _____ 6 a.m. to 10 p.m. Please use your staff card to open the gate. This (2) _____ helps keep the parking area secure. (3) _____, bicycles must not block the emergency exit. If you lose your card, please (4) _____ reception for a replacement.",
+            "Choose the best completion for blank (4)."
+          ],
+          "options": [
+            {
+              "text": "contacting"
+            },
+            {
+              "text": "contacts"
+            },
+            {
+              "text": "contacted"
+            },
+            {
+              "text": "contact"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Please + động từ nguyên thể không to: contact.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Dear Ms. Rivera,\nThank you for choosing our workshop space. We are pleased to (5) _____ your booking for June 12. The room includes a projector and seating for twenty participants. (6) _____ . Our team will arrange the chairs before you arrive. Please send us your preferred layout by Friday so that we can prepare (7) _____. We look forward to (8) _____ you and your colleagues.",
+            "Choose the best completion for blank (5)."
+          ],
+          "options": [
+            {
+              "text": "confirm"
+            },
+            {
+              "text": "compare"
+            },
+            {
+              "text": "cancel"
+            },
+            {
+              "text": "collect"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Confirm your booking = xác nhận đặt chỗ.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Dear Ms. Rivera,\nThank you for choosing our workshop space. We are pleased to (5) _____ your booking for June 12. The room includes a projector and seating for twenty participants. (6) _____ . Our team will arrange the chairs before you arrive. Please send us your preferred layout by Friday so that we can prepare (7) _____. We look forward to (8) _____ you and your colleagues.",
+            "Choose the best completion for blank (6)."
+          ],
+          "options": [
+            {
+              "text": "Our office closed permanently last year."
+            },
+            {
+              "text": "The projector is included at no extra cost."
+            },
+            {
+              "text": "Please ignore all room reservations."
+            },
+            {
+              "text": "No participants are allowed inside."
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Câu A bổ sung thông tin hợp lý về thiết bị được cung cấp; các câu còn lại mâu thuẫn ngữ cảnh.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Dear Ms. Rivera,\nThank you for choosing our workshop space. We are pleased to (5) _____ your booking for June 12. The room includes a projector and seating for twenty participants. (6) _____ . Our team will arrange the chairs before you arrive. Please send us your preferred layout by Friday so that we can prepare (7) _____. We look forward to (8) _____ you and your colleagues.",
+            "Choose the best completion for blank (7)."
+          ],
+          "options": [
+            {
+              "text": "accordingly"
+            },
+            {
+              "text": "accordance"
+            },
+            {
+              "text": "according"
+            },
+            {
+              "text": "accord"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Trạng từ accordingly = một cách phù hợp với yêu cầu bố trí.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "Dear Ms. Rivera,\nThank you for choosing our workshop space. We are pleased to (5) _____ your booking for June 12. The room includes a projector and seating for twenty participants. (6) _____ . Our team will arrange the chairs before you arrive. Please send us your preferred layout by Friday so that we can prepare (7) _____. We look forward to (8) _____ you and your colleagues.",
+            "Choose the best completion for blank (8)."
+          ],
+          "options": [
+            {
+              "text": "welcomed"
+            },
+            {
+              "text": "welcoming"
+            },
+            {
+              "text": "welcomes"
+            },
+            {
+              "text": "welcome"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Look forward to + danh động từ: welcoming.",
+          "point": 1
+        }
+      ],
+      "totalQuestions": 8,
+      "maxScore": 8
+    },
+    {
+      "title": "[MINH HỌA] Part 7 — Bộ luyện tập THS 01",
+      "description": "Đề luyện tập minh họa tự biên soạn. Không phải đề thi chính thức; không dùng để quy đổi điểm TOEIC. Audio là giọng đọc tổng hợp.",
+      "part": 7,
+      "type": "PART_TEST",
+      "level": "Easy",
+      "vip": "0",
+      "price": 50000,
+      "timeLimit": 12,
+      "contentVersion": 1,
+      "audio": "",
+      "questions": [
+        {
+          "questionText": [
+            "NOTICE — Riverside Community Garden\nA free composting workshop will take place on April 18, from 10 a.m. to noon. Local gardener Elena Park will demonstrate how to turn kitchen scraps into compost. Participants should bring gardening gloves. Tools and materials will be supplied. Space is limited to 15 people. Register by email before April 15.",
+            "What is the main purpose of the notice?"
+          ],
+          "options": [
+            {
+              "text": "To sell gardening tools"
+            },
+            {
+              "text": "To announce a composting workshop"
+            },
+            {
+              "text": "To recruit office staff"
+            },
+            {
+              "text": "To change opening hours"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Thông báo giới thiệu hội thảo ủ phân miễn phí ngày 18/4.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "NOTICE — Riverside Community Garden\nA free composting workshop will take place on April 18, from 10 a.m. to noon. Local gardener Elena Park will demonstrate how to turn kitchen scraps into compost. Participants should bring gardening gloves. Tools and materials will be supplied. Space is limited to 15 people. Register by email before April 15.",
+            "What should participants bring?"
+          ],
+          "options": [
+            {
+              "text": "Their own tools"
+            },
+            {
+              "text": "Kitchen furniture"
+            },
+            {
+              "text": "Gardening gloves"
+            },
+            {
+              "text": "A registration fee"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "Participants should bring gardening gloves; dụng cụ và vật liệu được cung cấp.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "NOTICE — Riverside Community Garden\nA free composting workshop will take place on April 18, from 10 a.m. to noon. Local gardener Elena Park will demonstrate how to turn kitchen scraps into compost. Participants should bring gardening gloves. Tools and materials will be supplied. Space is limited to 15 people. Register by email before April 15.",
+            "How many places are available?"
+          ],
+          "options": [
+            {
+              "text": "Ten"
+            },
+            {
+              "text": "Twelve"
+            },
+            {
+              "text": "Eighteen"
+            },
+            {
+              "text": "Fifteen"
+            }
+          ],
+          "correctAnswer": "D",
+          "explanation": "Space is limited to 15 people: giới hạn 15 người.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "From: Alex Morgan, Purchasing\nTo: Bright Desk Supplies\nSubject: Order BD-482\nOur order of 30 desk lamps arrived this morning. All lamps work correctly, but five have silver bases instead of the black bases we requested. Could you arrange an exchange for those five? We can keep the other 25. Please send a prepaid shipping label so we can return the incorrect items. We would appreciate receiving the replacements before our new office opens on May 8.",
+            "Why is Alex writing?"
+          ],
+          "options": [
+            {
+              "text": "To exchange some incorrectly supplied items"
+            },
+            {
+              "text": "To cancel the entire order"
+            },
+            {
+              "text": "To request thirty more lamps"
+            },
+            {
+              "text": "To report that every lamp is broken"
+            }
+          ],
+          "correctAnswer": "A",
+          "explanation": "Năm đèn có đế màu bạc thay vì đen nên Alex đề nghị đổi riêng năm chiếc.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "From: Alex Morgan, Purchasing\nTo: Bright Desk Supplies\nSubject: Order BD-482\nOur order of 30 desk lamps arrived this morning. All lamps work correctly, but five have silver bases instead of the black bases we requested. Could you arrange an exchange for those five? We can keep the other 25. Please send a prepaid shipping label so we can return the incorrect items. We would appreciate receiving the replacements before our new office opens on May 8.",
+            "How many lamps will the company keep?"
+          ],
+          "options": [
+            {
+              "text": "Five"
+            },
+            {
+              "text": "Twenty"
+            },
+            {
+              "text": "Twenty-five"
+            },
+            {
+              "text": "Thirty"
+            }
+          ],
+          "correctAnswer": "C",
+          "explanation": "We can keep the other 25: giữ 25 đèn đúng yêu cầu.",
+          "point": 1
+        },
+        {
+          "questionText": [
+            "From: Alex Morgan, Purchasing\nTo: Bright Desk Supplies\nSubject: Order BD-482\nOur order of 30 desk lamps arrived this morning. All lamps work correctly, but five have silver bases instead of the black bases we requested. Could you arrange an exchange for those five? We can keep the other 25. Please send a prepaid shipping label so we can return the incorrect items. We would appreciate receiving the replacements before our new office opens on May 8.",
+            "What does Alex ask the supplier to send?"
+          ],
+          "options": [
+            {
+              "text": "A new invoice"
+            },
+            {
+              "text": "A prepaid shipping label"
+            },
+            {
+              "text": "An office floor plan"
+            },
+            {
+              "text": "A repair manual"
+            }
+          ],
+          "correctAnswer": "B",
+          "explanation": "Alex yêu cầu nhãn vận chuyển đã trả phí để hoàn trả hàng giao sai.",
+          "point": 1
+        }
+      ],
+      "totalQuestions": 6,
+      "maxScore": 6
+    }
+  ]
+}

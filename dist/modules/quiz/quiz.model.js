@@ -19,6 +19,7 @@ const QuestionSchema = new mongoose_1.default.Schema({
 });
 const QuizSchema = new mongoose_1.default.Schema({
     title: { type: String, required: true },
+    contentVersion: { type: Number, default: 1 },
     description: String,
     audio: { type: String, default: "" },
     part: {

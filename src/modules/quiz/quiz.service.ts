@@ -76,6 +76,7 @@ export default class QuizService {
     if (!['0', '1'].includes(vip) || !Number.isSafeInteger(price) || price < 1000 || price > 100000000) throw new httpException(400, 'Giá hoặc trạng thái VIP không hợp lệ');
     return {
       title: input.title.trim(), description: input.description, audio: input.audio,
+      contentVersion: (previous?.contentVersion || 0) + 1,
       part: input.part, type: input.part === 0 ? 'FULL_TEST' : 'PART_TEST',
       level: input.level, timeLimit: input.timeLimit, vip, price, questions,
       totalQuestions: questions.length, maxScore: questions.reduce((sum, q) => sum + q.point, 0),
@@ -139,12 +140,22 @@ export default class QuizService {
   }
 
   public async submitQuiz(userId: string, data: SubmitQuizDto): Promise<any> {
+    if (data.attemptKey != null && (typeof data.attemptKey !== 'string' || !/^[a-zA-Z0-9-]{12,80}$/.test(data.attemptKey))) {
+      throw new httpException(400, 'Mã lượt làm bài không hợp lệ');
+    }
     if (!mongoose.isValidObjectId(data.quizId) || !Array.isArray(data.answers) || data.answers.length > 300 ||
         !Number.isFinite(data.timeSpent) || data.timeSpent < 0 || data.answers.some(a => !a || typeof a.questionId !== 'string' ||
           (a.selectedOption != null && typeof a.selectedOption !== 'string'))) throw new httpException(400, 'Dữ liệu nộp bài không hợp lệ');
     const [quiz, user] = await Promise.all([this.quizSchema.findById(data.quizId), this.userSchema.findOne({userId})]);
-    if (!quiz) throw new httpException(404, 'Quiz không tồn tại');
     if (!user) throw new httpException(401, 'Tài khoản không tồn tại');
+    if (data.attemptKey) {
+      const previous = await this.quizResultSchema.findOne({userId: user._id, attemptKey: data.attemptKey});
+      if (previous) {
+        if (String(previous.quizId) !== data.quizId) throw new httpException(409, 'Mã lượt làm bài đã được dùng cho đề khác');
+        return previous;
+      }
+    }
+    if (!quiz) throw new httpException(404, 'Quiz không tồn tại');
     this.assertAccess(quiz, {id: userId, role: user.role});
     const questionIds = new Set(quiz.questions.map(q => String(q._id)));
     const answerIds = new Set(data.answers.map(a => a.questionId));
@@ -155,8 +166,17 @@ export default class QuizService {
       const isCorrect = !!selected && !!expected && answerLabel(selected, question.options) === expected;
       return {questionId: String(question._id), selectedOption: selected, isCorrect, point: isCorrect ? question.point || 1 : 0};
     });
-    return new this.quizResultSchema({userId: user._id, quizId: quiz._id, quizSnapshot: snapshot(quiz),
-      answers, score: answers.reduce((sum, a) => sum + a.point, 0), timeSpent: Math.min(data.timeSpent, quiz.timeLimit * 60)}).save();
+    try {
+      return await new this.quizResultSchema({userId: user._id, quizId: quiz._id, quizSnapshot: snapshot(quiz),
+        ...(data.attemptKey ? {attemptKey: data.attemptKey} : {}),
+        answers, score: answers.reduce((sum, a) => sum + a.point, 0), timeSpent: Math.min(data.timeSpent, quiz.timeLimit * 60)}).save();
+    } catch (error: any) {
+      if (error.code === 11000 && data.attemptKey) {
+        const previous = await this.quizResultSchema.findOne({userId: user._id, quizId: quiz._id, attemptKey: data.attemptKey});
+        if (previous) return previous;
+      }
+      throw error;
+    }
   }
 
   public async getQuizResultById(id: string, actor: Actor): Promise<any> {

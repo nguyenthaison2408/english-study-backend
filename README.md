@@ -44,3 +44,8 @@ Các kiểm tra tự động dùng dữ liệu giả lập và socket/HTTP cục
 - npm start chạy backend đã build từ dist/server.js.
 - Đã gỡ các gói type stub và react-dotenv không dùng; không còn cần nodemon.
 - Khi nâng Express/types, tham số route được kiểm tra là chuỗi trước khi truyền vào service.
+
+
+## Chức năng học tập và demo
+
+Xem [chức năng học tập bổ sung](docs/LEARNING_FEATURES.md) và [triển khai Render](docs/RENDER.md). Bộ luyện tập minh họa có 7 Part/48 câu gốc; chạy `npm run content:audit` để kiểm định và `npm run demo:seed` để nạp vào database demo riêng.

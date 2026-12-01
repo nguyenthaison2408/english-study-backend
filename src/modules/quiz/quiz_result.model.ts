@@ -29,6 +29,7 @@ const QuizResultSchema = new Schema<IQuizResult>(
             required: true 
         },
         answers: [UserAnswerSchema],
+        attemptKey: {type: String},
         quizSnapshot: { type: Schema.Types.Mixed },
         score: { type: Number, required: true },
         timeSpent: { type: Number, required: true },
@@ -40,4 +41,5 @@ const QuizResultSchema = new Schema<IQuizResult>(
     }
 );
 
+QuizResultSchema.index({userId: 1, attemptKey: 1}, {unique: true, partialFilterExpression: {attemptKey: {$type: 'string'}}});
 export default mongoose.model<IQuizResult>("QuizResult", QuizResultSchema);

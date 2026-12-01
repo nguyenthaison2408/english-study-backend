@@ -16,5 +16,6 @@ export default class GeminiRoute implements Route {
     private initializeRoutes() {
         // POST http://localhost:PORT/api/gemini/explain
         this.router.post(`${this.path}/explain`, authMiddleware, rateLimit(5), this.geminiController.explainQuestion);
+        this.router.post(`${this.path}/chat`, authMiddleware, rateLimit(10), this.geminiController.chat);
     }
 }

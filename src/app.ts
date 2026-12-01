@@ -24,6 +24,10 @@ class App {
 
 
     this.initializeMiddleware();
+    this.app.get('/healthz', (_req, res) => {
+      const connected = mongoose.connection.readyState === 1;
+      res.status(connected ? 200 : 503).json({status: connected ? 'ok' : 'starting'});
+    });
     this.initializeRoutes(routes);
     this.initializeErrorMiddleware();
   }
@@ -53,9 +57,10 @@ class App {
 
   // Bảo mật
   private initializeMiddleware() {
+    if (process.env.TRUST_PROXY === '1') this.app.set('trust proxy', 1);
     if (this.production) {
       this.app.use(hpp());
-      this.app.use(helmet());
+      this.app.use(helmet({crossOriginResourcePolicy: {policy: 'cross-origin'}}));
       this.app.use(morgan('combined'));
       this.app.use(cors({ origin: allowedOrigins(), credentials: true }));
     } else {
@@ -63,8 +68,9 @@ class App {
       this.app.use(cors({ origin: allowedOrigins(), credentials: true }));
     }
 
-    this.app.use(express.json());
-    this.app.use(express.urlencoded({ extended: true }));
+    this.app.use(express.json({limit: '256kb'}));
+    this.app.use(express.urlencoded({ extended: true, limit: '256kb' }));
+    this.app.use('/demo-assets', express.static(require('path').join(__dirname, '../public/demo-assets'), {maxAge: '7d'}));
   }
 
   private initializeErrorMiddleware() {
@@ -78,7 +84,7 @@ class App {
       throw new Error('MONGODB_URI is required');
     }
     await mongoose.connect(connectString);
-    Logger.info(" Kết nối MongoDB Atlas thành công!");
+    Logger.info(" Kết nối MongoDB thành công!");
   }
   
 }

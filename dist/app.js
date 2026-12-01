@@ -20,6 +20,10 @@ class App {
         this.port = process.env.PORT || 5000;
         this.production = process.env.NODE_ENV == "production" ? true : false;
         this.initializeMiddleware();
+        this.app.get('/healthz', (_req, res) => {
+            const connected = mongoose_1.default.connection.readyState === 1;
+            res.status(connected ? 200 : 503).json({ status: connected ? 'ok' : 'starting' });
+        });
         this.initializeRoutes(routes);
         this.initializeErrorMiddleware();
     }
@@ -41,9 +45,11 @@ class App {
     }
     // Bảo mật
     initializeMiddleware() {
+        if (process.env.TRUST_PROXY === '1')
+            this.app.set('trust proxy', 1);
         if (this.production) {
             this.app.use((0, hpp_1.default)());
-            this.app.use((0, helmet_1.default)());
+            this.app.use((0, helmet_1.default)({ crossOriginResourcePolicy: { policy: 'cross-origin' } }));
             this.app.use((0, morgan_1.default)('combined'));
             this.app.use((0, cors_1.default)({ origin: (0, origins_1.allowedOrigins)(), credentials: true }));
         }
@@ -51,8 +57,9 @@ class App {
             this.app.use((0, morgan_1.default)('dev'));
             this.app.use((0, cors_1.default)({ origin: (0, origins_1.allowedOrigins)(), credentials: true }));
         }
-        this.app.use(express_1.default.json());
-        this.app.use(express_1.default.urlencoded({ extended: true }));
+        this.app.use(express_1.default.json({ limit: '256kb' }));
+        this.app.use(express_1.default.urlencoded({ extended: true, limit: '256kb' }));
+        this.app.use('/demo-assets', express_1.default.static(require('path').join(__dirname, '../public/demo-assets'), { maxAge: '7d' }));
     }
     initializeErrorMiddleware() {
         this.app.use(middleware_1.errorMiddleware);
@@ -64,7 +71,7 @@ class App {
             throw new Error('MONGODB_URI is required');
         }
         await mongoose_1.default.connect(connectString);
-        utils_1.Logger.info(" Kết nối MongoDB Atlas thành công!");
+        utils_1.Logger.info(" Kết nối MongoDB thành công!");
     }
 }
 exports.default = App;

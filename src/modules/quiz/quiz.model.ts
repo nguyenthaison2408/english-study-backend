@@ -19,6 +19,7 @@ const QuestionSchema = new mongoose.Schema({
 const QuizSchema = new mongoose.Schema<IQuiz>(
     {
         title: { type: String, required: true },
+        contentVersion: {type: Number, default: 1},
         description: String,
         audio: { type: String, default: "" }, 
         

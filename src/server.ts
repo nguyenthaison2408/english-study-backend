@@ -13,6 +13,7 @@ import GeminiRoute from "./modules/gemini/gemini.route";
 import "dotenv";
 import { VnPayRoute } from "./modules/vnpay";
 import { DashboardRoute } from "./modules/dashboard";
+import ContactRoute from './modules/contact/contact.route';
 
 validateEnv(); 
 
@@ -27,6 +28,7 @@ const routes = [
   new VnPayRoute(),
   new GeminiRoute(),
   new DashboardRoute(),
+  new ContactRoute(),
 ];
 
 const app = new App(routes);

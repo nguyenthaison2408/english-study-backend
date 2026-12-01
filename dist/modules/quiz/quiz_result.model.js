@@ -56,6 +56,7 @@ const QuizResultSchema = new mongoose_1.Schema({
         required: true
     },
     answers: [UserAnswerSchema],
+    attemptKey: { type: String },
     quizSnapshot: { type: mongoose_1.Schema.Types.Mixed },
     score: { type: Number, required: true },
     timeSpent: { type: Number, required: true },
@@ -64,4 +65,5 @@ const QuizResultSchema = new mongoose_1.Schema({
     collection: "quiz_results",
     timestamps: true
 });
+QuizResultSchema.index({ userId: 1, attemptKey: 1 }, { unique: true, partialFilterExpression: { attemptKey: { $type: 'string' } } });
 exports.default = mongoose_1.default.model("QuizResult", QuizResultSchema);

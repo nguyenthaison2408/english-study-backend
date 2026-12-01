@@ -12,6 +12,9 @@ export class UserAnswerDto {
 }
 
 export default class SubmitQuizDto {
+    @IsOptional()
+    @IsString()
+    attemptKey?: string;
     @IsString()
     @IsNotEmpty()
     quizId!: string;

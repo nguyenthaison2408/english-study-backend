@@ -17,6 +17,7 @@ export interface IQuestion {
 }
 
 export interface IQuiz extends Document {
+    contentVersion?: number;
     title: string;
     description?: string;
     image?: string;
@@ -47,6 +48,7 @@ export interface IUserAnswer {
 }
 
 export interface IQuizResult extends Document {
+    attemptKey?: string;
     userId: Types.ObjectId; 
     quizId: Types.ObjectId; 
     quizSnapshot?: any;
