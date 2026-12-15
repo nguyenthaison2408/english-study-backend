@@ -1,5 +1,7 @@
+import { Types } from 'mongoose';
+
 export interface IVocal{
-    _id: string;
+    _id: Types.ObjectId;
     word: string;  //từ vựng
     phonetic: IPhonetic[];  //phiên âm
     image: string;

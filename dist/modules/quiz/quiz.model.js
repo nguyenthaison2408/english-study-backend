@@ -54,7 +54,7 @@ const QuizSchema = new mongoose_1.default.Schema({
     collection: "quizzes"
 });
 // Middleware tự động tính toán số câu hỏi và điểm tối đa trước khi lưu
-QuizSchema.pre("save", function (next) {
+QuizSchema.pre("save", function () {
     const quiz = this;
     if (quiz.questions && Array.isArray(quiz.questions)) {
         quiz.totalQuestions = quiz.questions.length;
@@ -66,6 +66,5 @@ QuizSchema.pre("save", function (next) {
         quiz.totalQuestions = 0;
         quiz.maxScore = 0;
     }
-    next();
 });
 exports.default = mongoose_1.default.model("Quiz", QuizSchema);

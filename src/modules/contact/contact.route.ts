@@ -30,7 +30,7 @@ export default class ContactRoute {
       if (!Number.isSafeInteger(page) || page < 1) throw new httpException(400, 'Trang không hợp lệ');
       const status = req.query.status;
       if (status !== undefined && (typeof status !== 'string' || !['new', 'read', 'resolved'].includes(status))) throw new httpException(400, 'Trạng thái không hợp lệ');
-      const filter = status ? {status} : {};
+      const filter: {status?: 'new' | 'read' | 'resolved'} = status ? {status: status as 'new' | 'read' | 'resolved'} : {};
       const [items, total] = await Promise.all([Contact.find(filter).sort({createdAt: -1}).skip((page - 1) * 20).limit(20).lean(), Contact.countDocuments(filter)]);
       res.json({items, total, page, pageSize: 20});
     } catch (error) { next(error); }

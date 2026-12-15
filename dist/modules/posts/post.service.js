@@ -1,5 +1,9 @@
 "use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
+const mongoose_1 = __importDefault(require("mongoose"));
 const _1 = require(".");
 const exceptions_1 = require("../../core/exceptions");
 const users_1 = require("../users");
@@ -20,12 +24,14 @@ class PostService {
         return post;
     }
     async updatePost(postId, postDto, userId) {
+        if (!mongoose_1.default.isValidObjectId(postId))
+            throw new exceptions_1.httpException(400, 'ID bài viết không hợp lệ');
         const allowed = {};
         for (const key of ['content', 'title', 'image']) {
             if (postDto[key] !== undefined)
                 allowed[key] = postDto[key];
         }
-        const updatePostById = await _1.PostSchema.findOneAndUpdate({ _id: postId, user: userId }, { $set: allowed }, { new: true, runValidators: true }).exec();
+        const updatePostById = await _1.PostSchema.findOneAndUpdate({ _id: new mongoose_1.default.Types.ObjectId(postId), user: userId }, { $set: allowed }, { returnDocument: 'after', runValidators: true }).exec();
         if (!updatePostById)
             throw new exceptions_1.httpException(400, " lỗi update post");
         return updatePostById;

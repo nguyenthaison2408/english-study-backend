@@ -36,7 +36,7 @@ class ContactRoute {
                 const status = req.query.status;
                 if (status !== undefined && (typeof status !== 'string' || !['new', 'read', 'resolved'].includes(status)))
                     throw new exceptions_1.httpException(400, 'Trạng thái không hợp lệ');
-                const filter = status ? { status } : {};
+                const filter = status ? { status: status } : {};
                 const [items, total] = await Promise.all([contact_model_1.default.find(filter).sort({ createdAt: -1 }).skip((page - 1) * 20).limit(20).lean(), contact_model_1.default.countDocuments(filter)]);
                 res.json({ items, total, page, pageSize: 20 });
             }

@@ -27,13 +27,13 @@ import { IPagination } from '../../core/interface';
             await session.withTransaction(async () => {
                 awardedXP = 0;
                 const updated = await VocalSchema.findOneAndUpdate(
-                    {_id: id, user_learned: {$ne: userId}}, {$addToSet: {user_learned: userId}}, {new: true, session}
+                    {_id: new mongoose.Types.ObjectId(id), user_learned: {$ne: userId}}, {$addToSet: {user_learned: userId}}, {returnDocument: 'after', session}
                 );
                 if (updated) {
                     const user = await User.findOneAndUpdate({userId, vocabularyRewards: {$ne: id}}, [
                         {$set: {xpPoints: {$add: [{$ifNull: ['$xpPoints', 0]}, 1]}, vocabularyRewards: {$setUnion: [{$ifNull: ['$vocabularyRewards', []]}, [id]]}}},
                         {$set: {level: {$add: [{$floor: {$divide: ['$xpPoints', 100]}}, 1]}}}
-                    ], {session, new: true});
+                    ], {session, returnDocument: 'after', updatePipeline: true});
                     if (!user && !await User.exists({userId}).session(session)) throw new httpException(401, 'Tài khoản không tồn tại');
                     awardedXP = user ? 1 : 0;
                 }

@@ -1,5 +1,7 @@
+import { Types } from 'mongoose';
+
 export interface IPost{
-    _id: string;
+    _id: Types.ObjectId;
     user: string;
     name: string;
     content: string;

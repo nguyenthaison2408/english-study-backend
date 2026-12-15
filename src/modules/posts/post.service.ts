@@ -1,4 +1,5 @@
 import { text } from "stream/consumers";
+import mongoose from 'mongoose';
 import { PostSchema } from ".";
 import { httpException } from "../../core/exceptions";
 import { IPagination } from "../../core/interface";
@@ -26,12 +27,13 @@ export default class PostService {
     }
 
  public async updatePost(postId: string, postDto: CreatePostDto, userId: string) : Promise<IPost> {
+    if (!mongoose.isValidObjectId(postId)) throw new httpException(400, 'ID bài viết không hợp lệ');
     const allowed: any = {};
     for (const key of ['content', 'title', 'image'] as const) {
       if (postDto[key] !== undefined) allowed[key] = postDto[key];
     }
     const updatePostById = await PostSchema.findOneAndUpdate(
-      { _id: postId, user: userId }, { $set: allowed }, { new: true, runValidators: true }
+      { _id: new mongoose.Types.ObjectId(postId), user: userId }, { $set: allowed }, { returnDocument: 'after', runValidators: true }
     ).exec();
 
     if(!updatePostById) throw new httpException(400, " lỗi update post") 

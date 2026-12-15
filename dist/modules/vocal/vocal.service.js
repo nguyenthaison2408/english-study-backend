@@ -56,12 +56,12 @@ class VocalService {
         try {
             await session.withTransaction(async () => {
                 awardedXP = 0;
-                const updated = await vocal_model_1.default.findOneAndUpdate({ _id: id, user_learned: { $ne: userId } }, { $addToSet: { user_learned: userId } }, { new: true, session });
+                const updated = await vocal_model_1.default.findOneAndUpdate({ _id: new mongoose_1.default.Types.ObjectId(id), user_learned: { $ne: userId } }, { $addToSet: { user_learned: userId } }, { returnDocument: 'after', session });
                 if (updated) {
                     const user = await user_model_1.default.findOneAndUpdate({ userId, vocabularyRewards: { $ne: id } }, [
                         { $set: { xpPoints: { $add: [{ $ifNull: ['$xpPoints', 0] }, 1] }, vocabularyRewards: { $setUnion: [{ $ifNull: ['$vocabularyRewards', []] }, [id]] } } },
                         { $set: { level: { $add: [{ $floor: { $divide: ['$xpPoints', 100] } }, 1] } } }
-                    ], { session, new: true });
+                    ], { session, returnDocument: 'after', updatePipeline: true });
                     if (!user && !await user_model_1.default.exists({ userId }).session(session))
                         throw new exceptions_1.httpException(401, 'Tài khoản không tồn tại');
                     awardedXP = user ? 1 : 0;
