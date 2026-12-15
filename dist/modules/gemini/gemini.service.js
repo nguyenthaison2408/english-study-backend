@@ -48,6 +48,12 @@ class GeminiService {
             throw new exceptions_1.httpException(422, 'AI chưa tạo được câu trả lời phù hợp. Hãy đổi cách hỏi.');
         return { text, model };
     }
+    async support(body) {
+        if (!Array.isArray(body?.messages) || body.messages.length < 1 || body.messages.length > 8 || body.messages.some((m, i) => !m || m.role !== (i % 2 === 0 ? 'user' : 'model') || typeof m.text !== 'string' || !m.text.trim() || m.text.length > 1000) || body.messages.at(-1).role !== 'user')
+            throw new exceptions_1.httpException(400, 'Câu hỏi hỗ trợ không hợp lệ. Hãy bắt đầu hội thoại mới.');
+        const result = await this.generate(body.messages, 'Bạn là trợ lý hỗ trợ website THS English, một website luyện TOEIC Listening & Reading cho người Việt. Chỉ hướng dẫn sử dụng website và học TOEIC, trả lời ngắn bằng tiếng Việt dưới 150 từ, văn bản thuần. Các trang: /exams kho đề và lịch sử, /vocab và /vocab2 từ vựng có phát âm, /forum cộng đồng và kết bạn, /chatapp chat riêng với bạn bè và gửi tệp tối đa 5 MB, /chatpage luyện tiếng Anh cùng AI, /userprofile hồ sơ và ví. Ví hiện chỉ MÔ PHỎNG, không chuyển tiền thật; tạo mã nạp trong ví, xác nhận mô phỏng rồi mua đề có nhãn minh họa trả phí. Giá phải xem trên kho đề, không tự đoán. 100 XP mỗi cấp, tối đa 200; huy hiệu ở cấp 20,40,...200. Học một từ đúng lần đầu được 1 XP; nộp đề có câu đúng lần đầu được 5 XP/câu đúng, tối đa 100 XP/đề; không cộng lại khi nộp lặp. Bạn không có quyền xem thông tin tài khoản, số dư hoặc thay người dùng thực hiện giao dịch. Không giả vờ đã thao tác, không yêu cầu mật khẩu, không bịa dữ liệu hoặc điểm TOEIC chính thức. Nếu câu hỏi ngoài phạm vi, mời người dùng hỏi về website hoặc TOEIC.');
+        return { reply: result.text, model: result.model };
+    }
     async explain(body) {
         if (!body || typeof body.questionText !== 'string' || !body.questionText.trim() || body.questionText.length > 20000 ||
             !Array.isArray(body.options) || body.options.length < 2 || body.options.length > 10 ||

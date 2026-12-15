@@ -1,3 +1,4 @@
+import {growthAnalytics} from "./analytics";
 import { Request, Response, NextFunction } from "express";
 import UserModel from "../users/user.model";
 import QuizModel from "../quiz/quiz.model";
@@ -50,7 +51,7 @@ export default class DashboardController {
       const totalBuyers = new Set(uniquePayments.map(p => p.userId)).size;
       const totalRevenue = uniquePayments.reduce((sum, p) => sum + p.amount, 0);
       const ids = recentResults.map(r => String(r.userId));
-      const students = await UserModel.find({$or: [{userId: {$in: ids}}, {_id: {$in: ids}}]}).select('userId name email avatar');
+      const students = await UserModel.find({$or: [{userId: {$in: ids}}, {_id: {$in: ids}}]}).select('userId name email avatar level');
       const studentMap = new Map<string, any>();
       students.forEach(u => {studentMap.set(String(u._id), u); studentMap.set(u.userId, u);});
 
@@ -71,6 +72,8 @@ export default class DashboardController {
       // Format recent activities
       const formattedRecent = recentResults.map((r: any) => ({
         id: r._id,
+        userId: studentMap.get(String(r.userId))?.userId || String(r.userId),
+        userLevel: studentMap.get(String(r.userId))?.level || 1,
         userName: studentMap.get(String(r.userId))?.name || studentMap.get(String(r.userId))?.email || "Học viên",
         userEmail: studentMap.get(String(r.userId))?.email || "",
         quizTitle: r.quizSnapshot?.title || r.quizId?.title || "Bài kiểm tra",
@@ -83,6 +86,7 @@ export default class DashboardController {
       res.status(200).json({
         success: true,
         data: {
+          growth: await growthAnalytics(Number(req.query.days)||14),
           overview: {
             totalUsers,
             totalStudents: totalUsers - totalAdmins,

@@ -12,6 +12,11 @@ const sender = {_id:'111111111111111111111111',userId:'sender',friends:[]};
 const receiver = {_id:'222222222222222222222222',userId:'receiver',friends:[]};
 
 test('legacy quizzes with answer text grade letter selections correctly',async()=>{
+const mongoose=require('mongoose'),progress=require('../src/modules/progress/progress.ts');
+ const originals=[mongoose.startSession,progress.awardXP,progress.notifyProgress];
+ mongoose.startSession=async()=>({withTransaction:async fn=>fn(),endSession:async()=>{}});
+ progress.awardXP=async()=>0;progress.notifyProgress=async()=>{};
+ try {
  const service = new QuizService(); let saved;
  service.quizSchema = {findById:async()=>({_id:quizId,title:'Legacy',vip:'0',timeLimit:10,questions:[question]})};
  service.userSchema = {findOne:async()=>sender};
@@ -22,6 +27,7 @@ test('legacy quizzes with answer text grade letter selections correctly',async()
  }
  await service.submitQuiz(sender.userId,{quizId,answers:[{questionId,selectedOption:'B'}],timeSpent:12});
  assert.equal(saved.score,0);
+ } finally {[mongoose.startSession,progress.awardXP,progress.notifyProgress]=originals;}
 });
 
 function friendship(status='rejected') {

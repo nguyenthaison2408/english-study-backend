@@ -56,6 +56,7 @@ const QuizResultSchema = new mongoose_1.Schema({
         required: true
     },
     answers: [UserAnswerSchema],
+    awardedXP: { type: Number, default: 0 },
     attemptKey: { type: String },
     quizSnapshot: { type: mongoose_1.Schema.Types.Mixed },
     score: { type: Number, required: true },

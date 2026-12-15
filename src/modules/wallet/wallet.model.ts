@@ -1,0 +1,11 @@
+import mongoose from 'mongoose';
+const account = new mongoose.Schema({userId: {type: String, required: true, unique: true}, balance: {type: Number, required: true, default: 0, min: 0}, mode: {type: String, enum: ['demo'], default: 'demo'}}, {timestamps: true, collection: 'wallet_accounts'});
+const deposit = new mongoose.Schema({userId: {type: String, required: true}, requestKey: {type: String, required: true}, amount: {type: Number, required: true}, status: {type: String, enum: ['pending','credited'], default: 'pending'}, expiresAt: {type: Date, required: true}}, {timestamps: true, collection: 'wallet_deposits'});
+deposit.index({userId: 1, requestKey: 1}, {unique: true});
+const entry = new mongoose.Schema({userId: {type: String, required: true}, kind: {type: String, enum: ['deposit','purchase'], required: true}, reference: {type: String, required: true}, requestKey: {type: String, required: true}, amount: {type: Number, required: true}, balanceAfter: {type: Number, required: true}, quizId: String, title: String, mode: {type: String, enum: ['demo'], default: 'demo'}}, {timestamps: true, collection: 'wallet_entries'});
+entry.index({kind: 1, reference: 1}, {unique: true});
+entry.index({userId: 1, requestKey: 1}, {unique: true});
+entry.index({userId: 1, createdAt: -1});
+export const WalletAccount = mongoose.model('WalletAccount', account);
+export const WalletDeposit = mongoose.model('WalletDeposit', deposit);
+export const WalletEntry = mongoose.model('WalletEntry', entry);

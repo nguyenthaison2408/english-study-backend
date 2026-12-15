@@ -12,7 +12,8 @@ const UserSchema = new mongoose_1.default.Schema({
     avatar: { type: String },
     xpPoints: { type: Number, default: 0 },
     vocabularyRewards: { type: [String], select: false },
-    level: { type: Number, default: 1 },
+    quizRewards: { type: [String], select: false },
+    level: { type: Number, default: 1, min: 1, max: 200 },
     createdAt: { type: Date, default: Date.now },
     role: { type: String, enum: ["user", "admin"], default: "user" },
     friends: [{ type: String }],
@@ -20,6 +21,6 @@ const UserSchema = new mongoose_1.default.Schema({
     sentRequests: [{ type: String }],
 }, {
     collection: "users",
-    toJSON: { transform: (_doc, ret) => { delete ret.password; delete ret.vocabularyRewards; return ret; } },
+    toJSON: { transform: (_doc, ret) => { delete ret.password; delete ret.vocabularyRewards; delete ret.quizRewards; return ret; } },
 });
 exports.default = mongoose_1.default.model("User", UserSchema);

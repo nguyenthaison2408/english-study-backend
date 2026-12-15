@@ -1,3 +1,4 @@
+import { awardXP, notifyProgress } from "../progress/progress";
  
 import User from '../users/user.model';
 import { email } from 'envalid';
@@ -30,15 +31,11 @@ import { IPagination } from '../../core/interface';
                     {_id: new mongoose.Types.ObjectId(id), user_learned: {$ne: userId}}, {$addToSet: {user_learned: userId}}, {returnDocument: 'after', session}
                 );
                 if (updated) {
-                    const user = await User.findOneAndUpdate({userId, vocabularyRewards: {$ne: id}}, [
-                        {$set: {xpPoints: {$add: [{$ifNull: ['$xpPoints', 0]}, 1]}, vocabularyRewards: {$setUnion: [{$ifNull: ['$vocabularyRewards', []]}, [id]]}}},
-                        {$set: {level: {$add: [{$floor: {$divide: ['$xpPoints', 100]}}, 1]}}}
-                    ], {session, returnDocument: 'after', updatePipeline: true});
-                    if (!user && !await User.exists({userId}).session(session)) throw new httpException(401, 'Tài khoản không tồn tại');
-                    awardedXP = user ? 1 : 0;
+                    awardedXP = await awardXP(userId, 'vocabularyRewards', id, 1, session);
                 }
             });
         } finally { await session.endSession(); }
+        if(awardedXP>0)await notifyProgress(userId);
         return {isLearned: true, awardedXP};
     }
 

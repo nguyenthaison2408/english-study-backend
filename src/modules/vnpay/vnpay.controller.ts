@@ -20,6 +20,7 @@ export default class VnPayController {
       if (typeof quizId !== 'string' || !mongoose.isValidObjectId(quizId)) throw new httpException(400, 'Quiz ID không hợp lệ');
       const quiz = await QuizModel.findById(quizId);
       if (!quiz) throw new httpException(404, 'Không tìm thấy bài thi');
+      if (quiz.walletOnly) throw new httpException(403, 'Đề minh họa này chỉ mua bằng ví mô phỏng.');
       if (quiz.vip !== '1') throw new httpException(400, 'Bài thi này không cần thanh toán');
       if (quiz.userPay?.includes(req.user.id)) throw new httpException(409, 'Bạn đã mua bài thi này');
       const amount = quiz.price ?? 50000;

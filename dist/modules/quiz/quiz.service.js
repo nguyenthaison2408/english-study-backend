@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const progress_1 = require("../progress/progress");
 const mongoose_1 = __importDefault(require("mongoose"));
 const exceptions_1 = require("../../core/exceptions");
 const quiz_model_1 = __importDefault(require("./quiz.model"));
@@ -180,10 +181,28 @@ class QuizService {
             const isCorrect = !!selected && !!expected && answerLabel(selected, question.options) === expected;
             return { questionId: String(question._id), selectedOption: selected, isCorrect, point: isCorrect ? question.point || 1 : 0 };
         });
+        const session = await mongoose_1.default.startSession();
         try {
-            return await new this.quizResultSchema({ userId: user._id, quizId: quiz._id, quizSnapshot: snapshot(quiz),
-                ...(data.attemptKey ? { attemptKey: data.attemptKey } : {}),
-                answers, score: answers.reduce((sum, a) => sum + a.point, 0), timeSpent: Math.min(data.timeSpent, quiz.timeLimit * 60) }).save();
+            let saved;
+            await session.withTransaction(async () => {
+                if (data.attemptKey) {
+                    const previous = await this.quizResultSchema.findOne({ userId: user._id, attemptKey: data.attemptKey }).session(session);
+                    if (previous) {
+                        if (String(previous.quizId) !== data.quizId)
+                            throw new exceptions_1.httpException(409, 'Mã lượt làm bài đã dùng cho đề khác');
+                        saved = previous;
+                        return;
+                    }
+                }
+                const points = Math.min(100, answers.filter(answer => answer.isCorrect).length * 5);
+                const awardedXP = await (0, progress_1.awardXP)(userId, 'quizRewards', String(quiz._id), points, session);
+                saved = await new this.quizResultSchema({ userId: user._id, quizId: quiz._id, quizSnapshot: snapshot(quiz),
+                    ...(data.attemptKey ? { attemptKey: data.attemptKey } : {}), awardedXP,
+                    answers, score: answers.reduce((sum, a) => sum + a.point, 0), timeSpent: Math.min(data.timeSpent, quiz.timeLimit * 60) }).save({ session });
+            });
+            if (saved.awardedXP > 0)
+                await (0, progress_1.notifyProgress)(userId);
+            return saved;
         }
         catch (error) {
             if (error.code === 11000 && data.attemptKey) {
@@ -192,6 +211,9 @@ class QuizService {
                     return previous;
             }
             throw error;
+        }
+        finally {
+            await session.endSession();
         }
     }
     async getQuizResultById(id, actor) {

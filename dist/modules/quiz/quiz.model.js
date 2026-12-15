@@ -18,6 +18,7 @@ const QuestionSchema = new mongoose_1.default.Schema({
     point: { type: Number, required: true, default: 1 }
 });
 const QuizSchema = new mongoose_1.default.Schema({
+    walletOnly: { type: Boolean, default: false },
     demoPayment: { type: Boolean, default: false },
     title: { type: String, required: true },
     contentVersion: { type: Number, default: 1 },

@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const progress_1 = require("../progress/progress");
 const exceptions_1 = require("../../core/exceptions");
 const utils_1 = require("../../core/utils");
 const user_model_1 = __importDefault(require("./user.model"));
@@ -137,24 +138,16 @@ class UserService {
             throw new exceptions_1.httpException(404, 'User not found');
         if (!Number.isSafeInteger(xp) || xp < 1 || xp > 1000)
             throw new exceptions_1.httpException(400, 'XP không hợp lệ');
-        user.xpPoints += xp;
-        // Tăng level: 100 XP cho mỗi level 
-        const newLevel = Math.floor(user.xpPoints / 100 + 1);
-        if (newLevel > user.level) {
-            user.level = newLevel;
-            // Có thể thêm logic thông báo lên level ở đây
-        }
-        return await user.save();
+        const updated = await this.userSchema.findByIdAndUpdate(userId, (0, progress_1.levelPipeline)(xp), { new: true, updatePipeline: true });
+        if (updated)
+            await (0, progress_1.notifyProgress)(updated.userId);
+        return updated;
     }
     async getUserProgress(userId) {
         const user = await this.userSchema.findById(userId);
         if (!user)
             throw new exceptions_1.httpException(404, 'User not found');
-        return {
-            xpPoints: user.xpPoints,
-            level: user.level,
-            xpToNextLevel: (user.level * 100) - user.xpPoints // XP cần để lên level tiếp theo
-        };
+        return (0, progress_1.progressOf)(user.xpPoints);
     }
     async sendFriendRequest(senderId, receiverId) {
         // Kiểm tra xem có phải tự gửi cho mình không

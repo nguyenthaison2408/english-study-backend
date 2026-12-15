@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const analytics_1 = require("./analytics");
 const user_model_1 = __importDefault(require("../users/user.model"));
 const quiz_model_1 = __importDefault(require("../quiz/quiz.model"));
 const quiz_result_model_1 = __importDefault(require("../quiz/quiz_result.model"));
@@ -42,7 +43,7 @@ class DashboardController {
                 const totalBuyers = new Set(uniquePayments.map(p => p.userId)).size;
                 const totalRevenue = uniquePayments.reduce((sum, p) => sum + p.amount, 0);
                 const ids = recentResults.map(r => String(r.userId));
-                const students = await user_model_1.default.find({ $or: [{ userId: { $in: ids } }, { _id: { $in: ids } }] }).select('userId name email avatar');
+                const students = await user_model_1.default.find({ $or: [{ userId: { $in: ids } }, { _id: { $in: ids } }] }).select('userId name email avatar level');
                 const studentMap = new Map();
                 students.forEach(u => { studentMap.set(String(u._id), u); studentMap.set(u.userId, u); });
                 quizzes.forEach((q) => {
@@ -58,6 +59,8 @@ class DashboardController {
                 // Format recent activities
                 const formattedRecent = recentResults.map((r) => ({
                     id: r._id,
+                    userId: studentMap.get(String(r.userId))?.userId || String(r.userId),
+                    userLevel: studentMap.get(String(r.userId))?.level || 1,
                     userName: studentMap.get(String(r.userId))?.name || studentMap.get(String(r.userId))?.email || "Học viên",
                     userEmail: studentMap.get(String(r.userId))?.email || "",
                     quizTitle: r.quizSnapshot?.title || r.quizId?.title || "Bài kiểm tra",
@@ -69,6 +72,7 @@ class DashboardController {
                 res.status(200).json({
                     success: true,
                     data: {
+                        growth: await (0, analytics_1.growthAnalytics)(Number(req.query.days) || 14),
                         overview: {
                             totalUsers,
                             totalStudents: totalUsers - totalAdmins,

@@ -3,6 +3,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const wallet_model_1 = require("./modules/wallet/wallet.model");
+const wallet_route_1 = __importDefault(require("./modules/wallet/wallet.route"));
 const seed_community_demo_1 = require("./core/utils/seed-community-demo");
 const demo_checkout_route_1 = __importDefault(require("./modules/vnpay/demo-checkout.route"));
 const attachment_route_1 = __importDefault(require("./modules/attachments/attachment.route"));
@@ -28,11 +30,13 @@ class App {
             res.status(connected ? 200 : 503).json({ status: connected ? 'ok' : 'starting' });
         });
         this.app.use(demo_checkout_route_1.default);
+        this.app.use(wallet_route_1.default);
         this.initializeRoutes(routes);
         this.initializeErrorMiddleware();
     }
     async listen() {
         await this.connectToDatabase();
+        await Promise.all([wallet_model_1.WalletAccount.init(), wallet_model_1.WalletDeposit.init(), wallet_model_1.WalletEntry.init()]);
         try {
             await (0, seed_community_demo_1.seedCommunityDemo)();
         }

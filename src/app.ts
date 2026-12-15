@@ -1,3 +1,5 @@
+import {WalletAccount, WalletDeposit, WalletEntry} from "./modules/wallet/wallet.model";
+import walletRouter from "./modules/wallet/wallet.route";
 import { seedCommunityDemo } from './core/utils/seed-community-demo';
 import demoCheckoutRouter from './modules/vnpay/demo-checkout.route';
 import attachmentsRouter from './modules/attachments/attachment.route';
@@ -32,6 +34,7 @@ class App {
       res.status(connected ? 200 : 503).json({status: connected ? 'ok' : 'starting'});
     });
     this.app.use(demoCheckoutRouter);
+    this.app.use(walletRouter);
     this.initializeRoutes(routes);
     this.initializeErrorMiddleware();
   }
@@ -41,6 +44,7 @@ class App {
  
   public async listen() {
     await this.connectToDatabase();
+    await Promise.all([WalletAccount.init(),WalletDeposit.init(),WalletEntry.init()]);
     try { await seedCommunityDemo(); } catch { Logger.error('Không thể chuẩn bị nội dung cộng đồng minh họa; dịch vụ vẫn tiếp tục khởi động.'); }
     this.server = createServer(this.app);
     

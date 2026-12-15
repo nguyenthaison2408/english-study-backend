@@ -101,6 +101,11 @@ test('result access enforces ownership and returns immutable exam snapshot',asyn
   assert.equal((await service.getQuizResultById(qid,{id:student.userId,_id:student._id})).quizId.title,'Original');
 });
 test('submission saves canonical Mongo user ID and normalizes answer labels',async()=>{
+const mongoose=require('mongoose'),progress=require('../src/modules/progress/progress.ts');
+ const originals=[mongoose.startSession,progress.awardXP,progress.notifyProgress];
+ mongoose.startSession=async()=>({withTransaction:async fn=>fn(),endSession:async()=>{}});
+ progress.awardXP=async()=>0;progress.notifyProgress=async()=>{};
+ try {
   const service=new QuizService();let saved;
   service.quizSchema={findById:()=>query({_id:qid,title:'Exam',vip:'0',timeLimit:10,questions:[{_id:questionId,correctAnswer:'(A)',point:1}]})};
   service.userSchema={findOne:()=>query(student)};
@@ -108,6 +113,7 @@ test('submission saves canonical Mongo user ID and normalizes answer labels',asy
   await service.submitQuiz(student.userId,{quizId:qid,timeSpent:3,answers:[{questionId,selectedOption:'A'}]});
   assert.equal(saved.userId,student._id);assert.equal(saved.score,1);assert.equal(saved.quizSnapshot.title,'Exam');
   await assert.rejects(service.submitQuiz(student.userId,{quizId:qid,timeSpent:-1,answers:[]}),e=>e.status===400);
+} finally {[mongoose.startSession,progress.awardXP,progress.notifyProgress]=originals;}
 });
 test('post updates whitelist fields and restrict by author in database query',async()=>{
   const Post=load('modules/posts/post.model.ts');const original=Post.findOneAndUpdate;let filter,update;
@@ -154,11 +160,12 @@ test('callback replay unlocks and records only once and Full Test uses correct r
 });
 test('learning updates one user atomically and does not award XP repeatedly',async()=>{
   const Vocal=load('modules/vocal/vocal.model.ts');const Service=load('modules/vocal/vocal.service.ts');
-  const originals=[Vocal.findById,Vocal.findOneAndUpdate,User.findOneAndUpdate,User.exists,mongoose.startSession];
+  const originals=[Vocal.findById,Vocal.findOneAndUpdate,User.findOneAndUpdate,User.exists,mongoose.startSession,User.findOne];
+  User.findOne=()=>query({...student,xpPoints:0});
   let learned=false, rewarded=false,awards=0,learnFilter,rewardFilter;
   Vocal.findById=()=>query({word:'apple'});
   Vocal.findOneAndUpdate=async(filter,update)=>{learnFilter=filter;assert.deepEqual(update,{$addToSet:{user_learned:student.userId}});if(learned)return null;learned=true;return {};};
-  User.findOneAndUpdate=async(filter)=>{rewardFilter=filter;if(rewarded)return null;rewarded=true;awards++;return student;};
+  User.findOneAndUpdate=async(filter)=>{rewardFilter=filter;if(rewarded)return null;rewarded=true;awards++;return {...student,xpPoints:1};};
   User.exists=()=>query(student);
   mongoose.startSession=async()=>({withTransaction:async fn=>fn(),endSession:async()=>{}});
   try {
@@ -167,7 +174,7 @@ test('learning updates one user atomically and does not award XP repeatedly',asy
     learned=false;assert.equal((await service.learn(qid,student.userId,'apple')).awardedXP,0);
     assert.equal(awards,1);assert.equal(learnFilter.user_learned.$ne,student.userId);assert.equal(rewardFilter.vocabularyRewards.$ne,qid);
     await assert.rejects(service.learn(qid,student.userId,'wrong'),e=>e.status===400);
-  }finally{[Vocal.findById,Vocal.findOneAndUpdate,User.findOneAndUpdate,User.exists,mongoose.startSession]=originals;}
+  }finally{[Vocal.findById,Vocal.findOneAndUpdate,User.findOneAndUpdate,User.exists,mongoose.startSession,User.findOne]=originals;}
 });
 
 test('Socket.IO rejects anonymous transport and ignores forged message events',async()=>{

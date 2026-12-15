@@ -25,6 +25,8 @@ class VnPayController {
                 const quiz = await quiz_model_1.default.findById(quizId);
                 if (!quiz)
                     throw new exceptions_1.httpException(404, 'Không tìm thấy bài thi');
+                if (quiz.walletOnly)
+                    throw new exceptions_1.httpException(403, 'Đề minh họa này chỉ mua bằng ví mô phỏng.');
                 if (quiz.vip !== '1')
                     throw new exceptions_1.httpException(400, 'Bài thi này không cần thanh toán');
                 if (quiz.userPay?.includes(req.user.id))

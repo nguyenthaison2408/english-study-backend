@@ -1,3 +1,4 @@
+import { awardXP, notifyProgress } from "../progress/progress";
 import mongoose from 'mongoose';
 import { httpException } from '../../core/exceptions';
 import CreateQuizDto from './dtos/create_quiz.dtos';
@@ -166,17 +167,29 @@ export default class QuizService {
       const isCorrect = !!selected && !!expected && answerLabel(selected, question.options) === expected;
       return {questionId: String(question._id), selectedOption: selected, isCorrect, point: isCorrect ? question.point || 1 : 0};
     });
+    const session = await mongoose.startSession();
     try {
-      return await new this.quizResultSchema({userId: user._id, quizId: quiz._id, quizSnapshot: snapshot(quiz),
-        ...(data.attemptKey ? {attemptKey: data.attemptKey} : {}),
-        answers, score: answers.reduce((sum, a) => sum + a.point, 0), timeSpent: Math.min(data.timeSpent, quiz.timeLimit * 60)}).save();
+      let saved: any;
+      await session.withTransaction(async () => {
+        if (data.attemptKey) {
+          const previous = await this.quizResultSchema.findOne({userId: user._id, attemptKey: data.attemptKey}).session(session);
+          if (previous) {if(String(previous.quizId)!==data.quizId) throw new httpException(409, 'Mã lượt làm bài đã dùng cho đề khác');saved=previous;return;}
+        }
+        const points = Math.min(100, answers.filter(answer => answer.isCorrect).length * 5);
+        const awardedXP = await awardXP(userId, 'quizRewards', String(quiz._id), points, session);
+        saved = await new this.quizResultSchema({userId: user._id, quizId: quiz._id, quizSnapshot: snapshot(quiz),
+          ...(data.attemptKey ? {attemptKey: data.attemptKey} : {}), awardedXP,
+          answers, score: answers.reduce((sum, a) => sum + a.point, 0), timeSpent: Math.min(data.timeSpent, quiz.timeLimit * 60)}).save({session});
+      });
+      if(saved.awardedXP>0)await notifyProgress(userId);
+      return saved;
     } catch (error: any) {
       if (error.code === 11000 && data.attemptKey) {
         const previous = await this.quizResultSchema.findOne({userId: user._id, quizId: quiz._id, attemptKey: data.attemptKey});
         if (previous) return previous;
       }
       throw error;
-    }
+    } finally {await session.endSession();}
   }
 
   public async getQuizResultById(id: string, actor: Actor): Promise<any> {

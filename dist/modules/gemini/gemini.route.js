@@ -15,6 +15,7 @@ class GeminiRoute {
         this.initializeRoutes();
     }
     initializeRoutes() {
+        this.router.post(`${this.path}/support`, (0, rate_limit_middleware_1.default)(5), this.geminiController.support);
         // POST http://localhost:PORT/api/gemini/explain
         this.router.post(`${this.path}/explain`, auth_middleware_1.default, (0, rate_limit_middleware_1.default)(5), this.geminiController.explainQuestion);
         this.router.post(`${this.path}/chat`, auth_middleware_1.default, (0, rate_limit_middleware_1.default)(10), this.geminiController.chat);

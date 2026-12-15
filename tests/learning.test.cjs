@@ -43,3 +43,14 @@ test('retrying the same exam returns its saved result without inserting a second
   assert.deepEqual(lookup,{userId,attemptKey:data.attemptKey});
   await assert.rejects(service.submitQuiz('learner',{...data,quizId:'666666666666666666666666'}),e=>e.status===409);
 });
+
+test('website support validates alternating bounded history before calling AI',async()=>{
+ const service=new Gemini(()=>{throw Error('must not call');});
+ for(const messages of [[],[{role:'model',text:'Hi'}],[{role:'user',text:'Hi'},{role:'user',text:'Again'}],[{role:'user',text:'a'.repeat(1001)}],Array.from({length:9},(_,i)=>({role:i%2?'model':'user',text:'Hi'}))])
+  await assert.rejects(service.support({messages}),e=>e.status===400);
+});
+test('website support uses a separate grounded prompt and returns provider reply',async()=>{
+ const old=process.env.GEMINI_API_KEY;process.env.GEMINI_API_KEY='unit-support-key';
+ try {const service=new Gemini(async(url,options)=>{const body=JSON.parse(options.body);assert.match(body.systemInstruction.parts[0].text,/MÔ PHỎNG/);assert.match(body.systemInstruction.parts[0].text,/100 XP/);assert.match(body.systemInstruction.parts[0].text,/200/);assert.equal(body.contents.length,3);assert.equal(options.headers['x-goog-api-key'],'unit-support-key');return new Response(JSON.stringify({candidates:[{content:{parts:[{text:'Vào kho đề để luyện TOEIC.'}]}}]}));});assert.equal((await service.support({messages:[{role:'user',text:'Xin chào'},{role:'model',text:'Chào bạn'},{role:'user',text:'Làm bài ở đâu?'}]})).reply,'Vào kho đề để luyện TOEIC.');}
+ finally {if(old===undefined)delete process.env.GEMINI_API_KEY;else process.env.GEMINI_API_KEY=old;}
+});

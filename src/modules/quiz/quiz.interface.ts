@@ -18,6 +18,7 @@ export interface IQuestion {
 
 export interface IQuiz extends Document {
     demoPayment?: boolean;
+    walletOnly?: boolean;
     contentVersion?: number;
     title: string;
     description?: string;
@@ -49,6 +50,7 @@ export interface IUserAnswer {
 }
 
 export interface IQuizResult extends Document {
+    awardedXP?: number;
     attemptKey?: string;
     userId: Types.ObjectId; 
     quizId: Types.ObjectId; 

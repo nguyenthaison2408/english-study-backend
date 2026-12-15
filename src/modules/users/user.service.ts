@@ -1,3 +1,4 @@
+import { levelPipeline, progressOf, notifyProgress } from "../progress/progress";
 import { httpException } from '../../core/exceptions';
 import { isEmptyObj } from '../../core/utils';
 import { DataStoredInToken, TokenData } from '../auth';
@@ -145,25 +146,15 @@ class UserService {
         if (!user) throw new httpException(404, 'User not found');
 
         if (!Number.isSafeInteger(xp) || xp < 1 || xp > 1000) throw new httpException(400, 'XP không hợp lệ');
-        user.xpPoints += xp;
-        // Tăng level: 100 XP cho mỗi level 
-        const newLevel = Math.floor(user.xpPoints / 100 + 1);
-        if (newLevel > user.level) {
-            user.level = newLevel;
-            // Có thể thêm logic thông báo lên level ở đây
-        }
-
-        return await user.save();
+        const updated = await this.userSchema.findByIdAndUpdate(userId, levelPipeline(xp), {new: true, updatePipeline: true});
+        if(updated)await notifyProgress(updated.userId);
+        return updated as IUser;
     }
 
     public async getUserProgress(userId: string): Promise<{ xpPoints: number, level: number, xpToNextLevel: number }> {
         const user = await this.userSchema.findById(userId);
         if (!user) throw new httpException(404, 'User not found');
-        return {
-            xpPoints: user.xpPoints,
-            level: user.level,
-            xpToNextLevel: (user.level * 100) - user.xpPoints // XP cần để lên level tiếp theo
-        };
+        return progressOf(user.xpPoints);
     }
 
   

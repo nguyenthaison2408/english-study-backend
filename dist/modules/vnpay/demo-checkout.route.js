@@ -17,7 +17,7 @@ router.post('/api/vnpay/demo', middleware_1.authMiddleware, async (req, res, nex
         if (!mongoose_1.default.isValidObjectId(req.body.quizId))
             throw new exceptions_1.httpException(400, 'Đề thi không hợp lệ.');
         const quiz = await quiz_model_1.default.findById(req.body.quizId);
-        if (!quiz || !quiz.demoPayment || quiz.vip !== '1')
+        if (!quiz || !quiz.demoPayment || quiz.walletOnly || quiz.vip !== '1')
             throw new exceptions_1.httpException(403, 'Chỉ mô phỏng với đề minh họa được chỉ định.');
         const order = await payment_order_model_1.default.create({ txnRef: 'DEMO' + (0, crypto_1.randomUUID)().replace(/-/g, ''), userId: req.user.id, quizId: String(quiz._id), amount: quiz.price || 50000, mode: 'demo', expiresAt: new Date(Date.now() + 15 * 60000) });
         res.status(201).json({ id: order.txnRef, mode: 'demo', amount: order.amount, expiresAt: order.expiresAt, qrPayload: 'THS ENGLISH - DEMO ONLY - NO TRANSFER - ' + order.txnRef });
@@ -35,7 +35,7 @@ router.post('/api/vnpay/demo/:id/confirm', middleware_1.authMiddleware, async (r
             if (!order)
                 throw new exceptions_1.httpException(404, 'Không tìm thấy đơn mô phỏng của bạn.');
             const quiz = await quiz_model_1.default.findById(order.quizId).session(session);
-            if (!quiz?.demoPayment || quiz.vip !== '1')
+            if (!quiz?.demoPayment || quiz.walletOnly || quiz.vip !== '1')
                 throw new exceptions_1.httpException(403, 'Đề này không hỗ trợ mô phỏng.');
             if (order.status !== 'success' && order.expiresAt.getTime() < Date.now())
                 throw new exceptions_1.httpException(410, 'Mã QR đã hết hạn, hãy tạo lại.');

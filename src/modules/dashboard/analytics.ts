@@ -1,0 +1,18 @@
+import User from '../users/user.model';
+import Result from '../quiz/quiz_result.model';
+import {WalletAccount,WalletEntry} from '../wallet/wallet.model';
+export async function growthAnalytics(days: number) {
+ const count=[7,14,30].includes(days)?days:14,offset=7*3600000,now=new Date(),local=new Date(now.getTime()+offset);
+ const midnight=Date.UTC(local.getUTCFullYear(),local.getUTCMonth(),local.getUTCDate())-offset,start=new Date(midnight-(count-1)*86400000);
+ const groupDate={$dateToString:{format:'%Y-%m-%d',date:'$createdAt',timezone:'Asia/Ho_Chi_Minh'}};
+ const [results,registrations,wallet,balances,leaders]=await Promise.all([
+  Result.aggregate([{$match:{createdAt:{$gte:start,$lte:now}}},{$group:{_id:groupDate,attempts:{$sum:1},accuracy:{$avg:{$cond:[{$gt:[{$size:{$ifNull:['$answers',[]]}},0]},{$multiply:[100,{$divide:[{$size:{$filter:{input:'$answers',as:'answer',cond:'$$answer.isCorrect'}}},{$size:'$answers'}]}]},null]}}}}]),
+  User.aggregate([{$match:{role:'user',createdAt:{$gte:start,$lte:now}}},{$group:{_id:groupDate,registrations:{$sum:1}}}]),
+  WalletEntry.aggregate([{$match:{mode:'demo',createdAt:{$gte:start,$lte:now}}},{$group:{_id:null,topups:{$sum:{$cond:[{$eq:['$kind','deposit']},'$amount',0]}},spending:{$sum:{$cond:[{$eq:['$kind','purchase']},{$multiply:['$amount',-1]},0]}},topupCount:{$sum:{$cond:[{$eq:['$kind','deposit']},1,0]}},purchaseCount:{$sum:{$cond:[{$eq:['$kind','purchase']},1,0]}}}}]),
+  WalletAccount.aggregate([{$group:{_id:null,balance:{$sum:'$balance'},accounts:{$sum:1}}}]),
+  User.find({role:'user'}).sort({xpPoints:-1,createdAt:1}).limit(5).select('userId name avatar level xpPoints').lean()
+ ]);
+ const byDay=new Map(results.map(row=>[row._id,row])),byRegistration=new Map(registrations.map(row=>[row._id,row]));
+ const series=Array.from({length:count},(_,i)=>{const date=new Date(start.getTime()+i*86400000+offset).toISOString().slice(0,10),result=byDay.get(date);return {date,attempts:result?.attempts||0,registrations:byRegistration.get(date)?.registrations||0,accuracy:result?.accuracy==null?null:Math.round(result.accuracy)};});
+ return {days:count,timezone:'Asia/Ho_Chi_Minh',series,totals:{attempts:series.reduce((n,r)=>n+r.attempts,0),registrations:series.reduce((n,r)=>n+r.registrations,0)},walletDemo:{topups:wallet[0]?.topups||0,spending:wallet[0]?.spending||0,topupCount:wallet[0]?.topupCount||0,purchaseCount:wallet[0]?.purchaseCount||0,currentBalance:balances[0]?.balance||0,accounts:balances[0]?.accounts||0},leaders};
+}

@@ -16,6 +16,12 @@ class GeminiController {
                 next(error);
             }
         };
+        this.support = async (req, res, next) => { try {
+            res.json({ status: 'success', ...await this.ai.support(req.body) });
+        }
+        catch (error) {
+            next(error);
+        } };
         this.chat = async (req, res, next) => {
             try {
                 res.json({ status: 'success', ...await this.ai.chat(req.body) });

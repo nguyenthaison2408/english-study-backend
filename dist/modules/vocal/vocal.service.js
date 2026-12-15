@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const user_model_1 = __importDefault(require("../users/user.model"));
+const progress_1 = require("../progress/progress");
 const exceptions_1 = require("../../core/exceptions");
 const vocal_model_1 = __importDefault(require("./vocal.model"));
 const mongoose_1 = __importDefault(require("mongoose"));
@@ -58,19 +58,15 @@ class VocalService {
                 awardedXP = 0;
                 const updated = await vocal_model_1.default.findOneAndUpdate({ _id: new mongoose_1.default.Types.ObjectId(id), user_learned: { $ne: userId } }, { $addToSet: { user_learned: userId } }, { returnDocument: 'after', session });
                 if (updated) {
-                    const user = await user_model_1.default.findOneAndUpdate({ userId, vocabularyRewards: { $ne: id } }, [
-                        { $set: { xpPoints: { $add: [{ $ifNull: ['$xpPoints', 0] }, 1] }, vocabularyRewards: { $setUnion: [{ $ifNull: ['$vocabularyRewards', []] }, [id]] } } },
-                        { $set: { level: { $add: [{ $floor: { $divide: ['$xpPoints', 100] } }, 1] } } }
-                    ], { session, returnDocument: 'after', updatePipeline: true });
-                    if (!user && !await user_model_1.default.exists({ userId }).session(session))
-                        throw new exceptions_1.httpException(401, 'Tài khoản không tồn tại');
-                    awardedXP = user ? 1 : 0;
+                    awardedXP = await (0, progress_1.awardXP)(userId, 'vocabularyRewards', id, 1, session);
                 }
             });
         }
         finally {
             await session.endSession();
         }
+        if (awardedXP > 0)
+            await (0, progress_1.notifyProgress)(userId);
         return { isLearned: true, awardedXP };
     }
     async resetLearned(id, userId) {

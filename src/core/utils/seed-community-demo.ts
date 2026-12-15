@@ -16,6 +16,14 @@ export async function seedCommunityDemo() {
     const quiz: any = { ...original, _id: id('qr-quiz'), title: '[MINH HỌA] Part 5 — Trải nghiệm thanh toán QR', description: 'Đề minh họa cho luồng QR mô phỏng. Không chuyển tiền thật.', vip: '1', price: 50000, demoPayment: true, userPay: [], createdAt: now, updatedAt: now };
     await db.collection('quizzes').updateOne({ _id: quiz._id }, { $setOnInsert: quiz }, { upsert: true });
   }
+  // Versioned, insert-only paid fixtures. Original free content stays unchanged.
+  for (const [index,price] of [10000,25000,50000].entries()) {
+    const part = [5,6,7][index];
+    const source = await db.collection('quizzes').findOne({part,demoPayment:{$ne:true}});
+    if (!source) continue;
+    const quiz = {...source,_id:id('wallet-quiz-'+price),title:'[MINH HỌA TRẢ PHÍ] Part '+part+' — Luyện với ví',description:'Đề luyện tập minh họa để kiểm thử mua bằng ví mô phỏng. Không phải đề thi chính thức; không chuyển tiền thật.',vip:'1',price,demoPayment:true,walletOnly:true,userPay:[],createdAt:now,updatedAt:now};
+    await db.collection('quizzes').updateOne({_id:quiz._id},{$setOnInsert:quiz},{upsert:true});
+  }
   const note = Buffer.from('THS English - Original practice notes\nSINCE + starting point: since Monday, since 2022.\nFOR + duration: for two hours, for three years.\nPractice: We have studied English for six months.\n', 'utf8');
   const file = { _id: id('since-for-file'), owner, scope: 'post', name: 'Ghi chú since-for.txt', mime: 'text/plain', size: note.length, data: note, createdAt: now, updatedAt: now };
   await db.collection('attachments').updateOne({ _id: file._id }, { $setOnInsert: file }, { upsert: true });

@@ -18,6 +18,7 @@ const QuestionSchema = new mongoose.Schema({
 
 const QuizSchema = new mongoose.Schema<IQuiz>(
     {
+        walletOnly: {type: Boolean, default: false},
         demoPayment: { type: Boolean, default: false },
         title: { type: String, required: true },
         contentVersion: {type: Number, default: 1},
