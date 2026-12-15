@@ -1,3 +1,4 @@
+import { attachmentFields } from '../attachments/attachment.model';
 import mongoose, { Document, model } from "mongoose";
 import { IChat } from "./chat.interface";
 
@@ -21,6 +22,7 @@ import { IChat } from "./chat.interface";
             default: Date.now
         },
         messages: [{
+            attachments: {type: [new mongoose.Schema(attachmentFields, {_id:false})], default: []},
             from: {
             type: mongoose.Schema.Types.ObjectId,
             required: true,

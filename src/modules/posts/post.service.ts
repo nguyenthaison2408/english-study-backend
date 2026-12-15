@@ -1,3 +1,4 @@
+import { ownedAttachments, retainAttachments } from '../attachments/attachment.service';
 import { text } from "stream/consumers";
 import mongoose from 'mongoose';
 import { PostSchema } from ".";
@@ -14,7 +15,9 @@ export default class PostService {
 
       if(!user) throw new httpException(400, " không có user")
         
+      const attachments = await ownedAttachments(postDto.attachments, userId, 'post');
       const newPost = new PostSchema({
+         attachments,
          content: postDto.content,
          name: user.name,
          title: postDto.title,
@@ -23,6 +26,7 @@ export default class PostService {
          user: userId
       });
       const post = await newPost.save();
+      await retainAttachments(attachments);
       return post;
     }
 
@@ -32,12 +36,14 @@ export default class PostService {
     for (const key of ['content', 'title', 'image'] as const) {
       if (postDto[key] !== undefined) allowed[key] = postDto[key];
     }
+    if (postDto.attachments !== undefined) allowed.attachments = await ownedAttachments(postDto.attachments, userId, 'post');
     const updatePostById = await PostSchema.findOneAndUpdate(
       { _id: new mongoose.Types.ObjectId(postId), user: userId }, { $set: allowed }, { returnDocument: 'after', runValidators: true }
     ).exec();
 
     if(!updatePostById) throw new httpException(400, " lỗi update post") 
 
+        if (allowed.attachments) await retainAttachments(allowed.attachments);
         return updatePostById;
  }
 

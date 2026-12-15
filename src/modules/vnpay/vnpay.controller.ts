@@ -39,6 +39,7 @@ export default class VnPayController {
     if (!verified.isVerified) throw Object.assign(new httpException(400, 'Chữ ký thanh toán không hợp lệ'), {ipn: IpnFailChecksum});
     if (typeof params.vnp_TxnRef !== 'string' || !/^\d+$/.test(String(params.vnp_Amount))) throw new httpException(400, 'Dữ liệu thanh toán không hợp lệ');
     const order = await PaymentOrder.findOne({txnRef: params.vnp_TxnRef});
+    if (order?.mode === 'demo') throw new httpException(400, 'Đơn mô phỏng không thể xác nhận qua VNPay');
     if (!order) throw Object.assign(new httpException(404, 'Không tìm thấy đơn thanh toán'), {ipn: IpnOrderNotFound});
     if (Number(params.vnp_Amount) !== order.amount * 100) throw Object.assign(new httpException(400, 'Số tiền thanh toán không khớp'), {ipn: IpnInvalidAmount});
     if (!verified.isSuccess || params.vnp_TransactionStatus !== '00') {

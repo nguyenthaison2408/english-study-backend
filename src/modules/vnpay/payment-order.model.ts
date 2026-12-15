@@ -1,5 +1,6 @@
 import { Schema, model } from 'mongoose';
 const schema = new Schema({
+  mode: {type: String, enum: ['vnpay', 'demo'], default: 'vnpay'},
   txnRef: {type: String, required: true, unique: true},
   userId: {type: String, required: true},
   quizId: {type: String, required: true},

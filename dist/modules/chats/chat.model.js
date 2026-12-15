@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const attachment_model_1 = require("../attachments/attachment.model");
 const mongoose_1 = __importDefault(require("mongoose"));
 const ChatSchema = new mongoose_1.default.Schema({
     user1: {
@@ -22,6 +23,7 @@ const ChatSchema = new mongoose_1.default.Schema({
         default: Date.now
     },
     messages: [{
+            attachments: { type: [new mongoose_1.default.Schema(attachment_model_1.attachmentFields, { _id: false })], default: [] },
             from: {
                 type: mongoose_1.default.Schema.Types.ObjectId,
                 required: true,

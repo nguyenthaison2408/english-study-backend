@@ -14,6 +14,13 @@ class CreatePostDto {
 }
 exports.default = CreatePostDto;
 __decorate([
+    (0, class_validator_1.IsOptional)(),
+    (0, class_validator_1.IsArray)(),
+    (0, class_validator_1.ArrayMaxSize)(3),
+    (0, class_validator_1.IsMongoId)({ each: true }),
+    __metadata("design:type", Array)
+], CreatePostDto.prototype, "attachments", void 0);
+__decorate([
     (0, class_validator_1.IsString)(),
     __metadata("design:type", Object)
 ], CreatePostDto.prototype, "content", void 0);

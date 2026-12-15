@@ -3,6 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const attachment_service_1 = require("../attachments/attachment.service");
 const mongoose_1 = __importDefault(require("mongoose"));
 const _1 = require(".");
 const exceptions_1 = require("../../core/exceptions");
@@ -12,7 +13,9 @@ class PostService {
         const user = await users_1.UserSchema.findOne({ userId: userId }).select('-password').exec();
         if (!user)
             throw new exceptions_1.httpException(400, " không có user");
+        const attachments = await (0, attachment_service_1.ownedAttachments)(postDto.attachments, userId, 'post');
         const newPost = new _1.PostSchema({
+            attachments,
             content: postDto.content,
             name: user.name,
             title: postDto.title,
@@ -21,6 +24,7 @@ class PostService {
             user: userId
         });
         const post = await newPost.save();
+        await (0, attachment_service_1.retainAttachments)(attachments);
         return post;
     }
     async updatePost(postId, postDto, userId) {
@@ -31,9 +35,13 @@ class PostService {
             if (postDto[key] !== undefined)
                 allowed[key] = postDto[key];
         }
+        if (postDto.attachments !== undefined)
+            allowed.attachments = await (0, attachment_service_1.ownedAttachments)(postDto.attachments, userId, 'post');
         const updatePostById = await _1.PostSchema.findOneAndUpdate({ _id: new mongoose_1.default.Types.ObjectId(postId), user: userId }, { $set: allowed }, { returnDocument: 'after', runValidators: true }).exec();
         if (!updatePostById)
             throw new exceptions_1.httpException(400, " lỗi update post");
+        if (allowed.attachments)
+            await (0, attachment_service_1.retainAttachments)(allowed.attachments);
         return updatePostById;
     }
     async getAllPost() {

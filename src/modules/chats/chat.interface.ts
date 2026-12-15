@@ -1,3 +1,4 @@
+import { AttachmentMeta } from '../attachments/attachment.model';
 export interface IChat {
     user1: string;
     user2: string;
@@ -6,6 +7,7 @@ export interface IChat {
     messages: IMessages[];
 }
 export interface IMessages {
+    attachments?: AttachmentMeta[];
     from: string;
     to: string;
     read: boolean;

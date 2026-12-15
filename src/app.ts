@@ -1,3 +1,6 @@
+import { seedCommunityDemo } from './core/utils/seed-community-demo';
+import demoCheckoutRouter from './modules/vnpay/demo-checkout.route';
+import attachmentsRouter from './modules/attachments/attachment.route';
 import express from 'express';
 import { allowedOrigins } from './core/config/origins';
 import mongoose from 'mongoose';
@@ -28,6 +31,7 @@ class App {
       const connected = mongoose.connection.readyState === 1;
       res.status(connected ? 200 : 503).json({status: connected ? 'ok' : 'starting'});
     });
+    this.app.use(demoCheckoutRouter);
     this.initializeRoutes(routes);
     this.initializeErrorMiddleware();
   }
@@ -37,6 +41,7 @@ class App {
  
   public async listen() {
     await this.connectToDatabase();
+    try { await seedCommunityDemo(); } catch { Logger.error('Không thể chuẩn bị nội dung cộng đồng minh họa; dịch vụ vẫn tiếp tục khởi động.'); }
     this.server = createServer(this.app);
     
     // Khởi tạo Socket.IO
@@ -68,6 +73,7 @@ class App {
       this.app.use(cors({ origin: allowedOrigins(), credentials: true }));
     }
 
+    this.app.use('/api/attachments', attachmentsRouter);
     this.app.use(express.json({limit: '256kb'}));
     this.app.use(express.urlencoded({ extended: true, limit: '256kb' }));
     this.app.use('/demo-assets', express.static(require('path').join(__dirname, '../public/demo-assets'), {maxAge: '7d'}));
@@ -90,3 +96,4 @@ class App {
 }
 
 export default App;
+

@@ -144,6 +144,8 @@ class VnPayController {
         if (typeof params.vnp_TxnRef !== 'string' || !/^\d+$/.test(String(params.vnp_Amount)))
             throw new exceptions_1.httpException(400, 'Dữ liệu thanh toán không hợp lệ');
         const order = await payment_order_model_1.default.findOne({ txnRef: params.vnp_TxnRef });
+        if (order?.mode === 'demo')
+            throw new exceptions_1.httpException(400, 'Đơn mô phỏng không thể xác nhận qua VNPay');
         if (!order)
             throw Object.assign(new exceptions_1.httpException(404, 'Không tìm thấy đơn thanh toán'), { ipn: vnpay_1.IpnOrderNotFound });
         if (Number(params.vnp_Amount) !== order.amount * 100)

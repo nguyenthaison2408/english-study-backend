@@ -3,13 +3,14 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const attachment_service_1 = require("../attachments/attachment.service");
 const socket_1 = __importDefault(require("../../core/socket/socket"));
 const exceptions_1 = require("../../core/exceptions");
 const users_1 = require("../users");
 const chat_model_1 = __importDefault(require("./chat.model"));
 class ChatService {
     async sendMessage(userId, dto) {
-        if (typeof dto.to !== 'string' || typeof dto.text !== 'string' || !dto.text.trim() || dto.text.length > 10000) {
+        if (typeof dto.to !== 'string' || (dto.text !== undefined && typeof dto.text !== 'string') || (!dto.text?.trim() && !dto.attachments?.length) || (dto.text?.length || 0) > 10000) {
             throw new exceptions_1.httpException(400, "Thiếu dữ liệu gửi tin nhắn");
         }
         // Không cho gửi cho chính mình
@@ -26,6 +27,7 @@ class ChatService {
             throw new exceptions_1.httpException(400, "Không có user để gửi");
         if (!user.friends?.includes(dto.to))
             throw new exceptions_1.httpException(403, 'Chỉ có thể nhắn tin với bạn bè');
+        const attachments = await (0, attachment_service_1.ownedAttachments)(dto.attachments, userId, 'chat', dto.to);
         // gộp cặp user
         const ids = [userId, dto.to].sort();
         const user1 = ids[0];
@@ -34,7 +36,8 @@ class ChatService {
         const message = {
             from: userId,
             to: dto.to,
-            text: dto.text,
+            text: dto.text?.trim() || '',
+            attachments,
             read: false,
             date: new Date(),
             show_on_from: true,
@@ -56,6 +59,7 @@ class ChatService {
         }
         if (!chat)
             throw new exceptions_1.httpException(500, 'Không thể lưu tin nhắn');
+        await (0, attachment_service_1.retainAttachments)(attachments);
         socket_1.default.emitToUser(dto.to, 'message:receive', { from: userId, message: dto.text, chatId: chat._id, timestamp: message.date });
         return chat;
     }

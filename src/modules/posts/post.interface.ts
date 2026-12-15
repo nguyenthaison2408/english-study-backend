@@ -1,6 +1,8 @@
+import { AttachmentMeta } from '../attachments/attachment.model';
 import { Types } from 'mongoose';
 
 export interface IPost{
+    attachments?: AttachmentMeta[];
     _id: Types.ObjectId;
     user: string;
     name: string;

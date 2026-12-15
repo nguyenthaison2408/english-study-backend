@@ -17,6 +17,7 @@ export interface IQuestion {
 }
 
 export interface IQuiz extends Document {
+    demoPayment?: boolean;
     contentVersion?: number;
     title: string;
     description?: string;

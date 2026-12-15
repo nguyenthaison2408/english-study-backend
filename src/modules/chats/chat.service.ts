@@ -1,3 +1,4 @@
+import { ownedAttachments, retainAttachments } from '../attachments/attachment.service';
 import SocketService from '../../core/socket/socket';
 import { httpException } from "../../core/exceptions";
 import { UserSchema } from "../users";
@@ -8,7 +9,7 @@ import ChatSchema from "./chat.model";
 export default class ChatService {
   public async sendMessage(userId: string, dto: SendMessageDto): Promise<IChat> {
     
-    if (typeof dto.to !== 'string' || typeof dto.text !== 'string' || !dto.text.trim() || dto.text.length > 10000) {
+    if (typeof dto.to !== 'string' || (dto.text !== undefined && typeof dto.text !== 'string') || (!dto.text?.trim() && !dto.attachments?.length) || (dto.text?.length || 0) > 10000) {
       throw new httpException(400, "Thiếu dữ liệu gửi tin nhắn");
     }
 
@@ -27,6 +28,7 @@ export default class ChatService {
 
     if (!user.friends?.includes(dto.to)) throw new httpException(403, 'Chỉ có thể nhắn tin với bạn bè');
 
+    const attachments = await ownedAttachments(dto.attachments, userId, 'chat', dto.to);
     // gộp cặp user
     const ids = [userId, dto.to].sort();
     const user1 = ids[0];
@@ -36,7 +38,8 @@ export default class ChatService {
     const message: IMessages = {
       from: userId,
       to: dto.to,
-      text: dto.text,
+      text: dto.text?.trim() || '',
+      attachments,
       read: false,
       date: new Date(),
       show_on_from: true,
@@ -56,6 +59,7 @@ export default class ChatService {
       chat = await ChatSchema.findOneAndUpdate({user1, user2}, update, {new: true, runValidators: true});
     }
     if (!chat) throw new httpException(500, 'Không thể lưu tin nhắn');
+    await retainAttachments(attachments);
     SocketService.emitToUser(dto.to, 'message:receive', {from: userId, message: dto.text, chatId: chat._id, timestamp: message.date});
     return chat;
   }

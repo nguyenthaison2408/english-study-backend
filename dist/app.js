@@ -3,6 +3,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+const seed_community_demo_1 = require("./core/utils/seed-community-demo");
+const demo_checkout_route_1 = __importDefault(require("./modules/vnpay/demo-checkout.route"));
+const attachment_route_1 = __importDefault(require("./modules/attachments/attachment.route"));
 const express_1 = __importDefault(require("express"));
 const origins_1 = require("./core/config/origins");
 const mongoose_1 = __importDefault(require("mongoose"));
@@ -24,11 +27,18 @@ class App {
             const connected = mongoose_1.default.connection.readyState === 1;
             res.status(connected ? 200 : 503).json({ status: connected ? 'ok' : 'starting' });
         });
+        this.app.use(demo_checkout_route_1.default);
         this.initializeRoutes(routes);
         this.initializeErrorMiddleware();
     }
     async listen() {
         await this.connectToDatabase();
+        try {
+            await (0, seed_community_demo_1.seedCommunityDemo)();
+        }
+        catch {
+            utils_1.Logger.error('Không thể chuẩn bị nội dung cộng đồng minh họa; dịch vụ vẫn tiếp tục khởi động.');
+        }
         this.server = (0, http_1.createServer)(this.app);
         // Khởi tạo Socket.IO
         socket_1.default.initialize(this.server);
@@ -57,6 +67,7 @@ class App {
             this.app.use((0, morgan_1.default)('dev'));
             this.app.use((0, cors_1.default)({ origin: (0, origins_1.allowedOrigins)(), credentials: true }));
         }
+        this.app.use('/api/attachments', attachment_route_1.default);
         this.app.use(express_1.default.json({ limit: '256kb' }));
         this.app.use(express_1.default.urlencoded({ extended: true, limit: '256kb' }));
         this.app.use('/demo-assets', express_1.default.static(require('path').join(__dirname, '../public/demo-assets'), { maxAge: '7d' }));
