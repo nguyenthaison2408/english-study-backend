@@ -1835,19 +1835,19 @@
           ],
           "options": [
             {
+              "text": "A new office location"
+            },
+            {
               "text": "A delivery of paper"
             },
             {
               "text": "A change to a repair appointment"
             },
             {
-              "text": "A new office location"
-            },
-            {
               "text": "A report on annual sales"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Nhân viên kỹ thuật có thể đến lúc 9 giờ thay vì 11 giờ.\n\nTranscript: Speaker one: I booked a service appointment for the office printer at eleven, but the engineer can come at nine instead. Speaker two: That is better. We need to print the board reports before noon. Speaker one: Could you let reception know and clear the paper trays? Speaker two: Yes. I will put a notice on the printer so no one starts a large job.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-01.mp3"
@@ -1858,9 +1858,6 @@
           ],
           "options": [
             {
-              "text": "Reports must be printed before noon"
-            },
-            {
               "text": "The reception desk closes early"
             },
             {
@@ -1868,9 +1865,12 @@
             },
             {
               "text": "The engineer is moving away"
+            },
+            {
+              "text": "Reports must be printed before noon"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Họ cần in báo cáo hội đồng trước buổi trưa.\n\nTranscript: Speaker one: I booked a service appointment for the office printer at eleven, but the engineer can come at nine instead. Speaker two: That is better. We need to print the board reports before noon. Speaker one: Could you let reception know and clear the paper trays? Speaker two: Yes. I will put a notice on the printer so no one starts a large job.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-01.mp3"
@@ -1881,19 +1881,19 @@
           ],
           "options": [
             {
-              "text": "Order a replacement machine"
-            },
-            {
-              "text": "Write the board report"
-            },
-            {
               "text": "Contact all board members"
             },
             {
               "text": "Place a notice on the printer"
+            },
+            {
+              "text": "Order a replacement machine"
+            },
+            {
+              "text": "Write the board report"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Người thứ hai sẽ dán thông báo để tránh tác vụ in lớn.\n\nTranscript: Speaker one: I booked a service appointment for the office printer at eleven, but the engineer can come at nine instead. Speaker two: That is better. We need to print the board reports before noon. Speaker one: Could you let reception know and clear the paper trays? Speaker two: Yes. I will put a notice on the printer so no one starts a large job.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-01.mp3"
@@ -1904,6 +1904,9 @@
           ],
           "options": [
             {
+              "text": "Chairs were damaged in transit"
+            },
+            {
               "text": "The wrong invoice was enclosed"
             },
             {
@@ -1911,12 +1914,9 @@
             },
             {
               "text": "An incomplete furniture delivery"
-            },
-            {
-              "text": "Chairs were damaged in transit"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Khách đặt 6 ghế nhưng mới nhận 4.\n\nTranscript: Speaker one: Hello, I ordered six ergonomic chairs, but only four arrived this morning. Speaker two: I am sorry. The other two are coming from our western depot tomorrow. Speaker one: Our training session starts at eight. Can they arrive before then? Speaker two: I can arrange delivery at seven thirty, and there will be no extra charge.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-02.mp3"
@@ -1927,16 +1927,16 @@
           ],
           "options": [
             {
-              "text": "In a repair workshop"
+              "text": "In the training room"
             },
             {
               "text": "At another depot"
             },
             {
-              "text": "In the training room"
+              "text": "At the reception desk"
             },
             {
-              "text": "At the reception desk"
+              "text": "In a repair workshop"
             }
           ],
           "correctAnswer": "B",
@@ -1950,19 +1950,19 @@
           ],
           "options": [
             {
-              "text": "An early delivery at no additional cost"
-            },
-            {
               "text": "A discount on a future order"
             },
             {
-              "text": "A free training session"
+              "text": "An early delivery at no additional cost"
             },
             {
               "text": "A refund for all six chairs"
+            },
+            {
+              "text": "A free training session"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Giao 7:30 sáng không thu thêm phí.\n\nTranscript: Speaker one: Hello, I ordered six ergonomic chairs, but only four arrived this morning. Speaker two: I am sorry. The other two are coming from our western depot tomorrow. Speaker one: Our training session starts at eight. Can they arrive before then? Speaker two: I can arrange delivery at seven thirty, and there will be no extra charge.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-02.mp3"
@@ -1996,19 +1996,19 @@
           ],
           "options": [
             {
-              "text": "Additional menu items"
-            },
-            {
-              "text": "A different station location"
+              "text": "A new cafe name"
             },
             {
               "text": "A more prominent opening date"
             },
             {
-              "text": "A new cafe name"
+              "text": "A different station location"
+            },
+            {
+              "text": "Additional menu items"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Chủ quán muốn ngày khai trương lớn hơn.\n\nTranscript: Speaker one: The new cafe near the station wants us to design its opening poster. Speaker two: Do they already have photographs? Speaker one: Yes, but the owner asked for a simpler layout than our first draft. She wants the opening date much larger. Speaker two: I can revise it this afternoon. Please ask her to send the final menu prices before two.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-03.mp3"
@@ -2019,19 +2019,19 @@
           ],
           "options": [
             {
-              "text": "Staff uniform sizes"
+              "text": "The station timetable"
             },
             {
-              "text": "Final menu prices"
+              "text": "Staff uniform sizes"
             },
             {
               "text": "The photographer's address"
             },
             {
-              "text": "The station timetable"
+              "text": "Final menu prices"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Người thứ hai cần giá thực đơn cuối cùng trước 2 giờ.\n\nTranscript: Speaker one: The new cafe near the station wants us to design its opening poster. Speaker two: Do they already have photographs? Speaker one: Yes, but the owner asked for a simpler layout than our first draft. She wants the opening date much larger. Speaker two: I can revise it this afternoon. Please ask her to send the final menu prices before two.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-03.mp3"
@@ -2042,19 +2042,19 @@
           ],
           "options": [
             {
-              "text": "A lack of secure bicycle storage"
+              "text": "An expensive bicycle repair"
             },
             {
               "text": "A very long journey to work"
             },
             {
-              "text": "An expensive bicycle repair"
+              "text": "A ban on bicycles near the office"
             },
             {
-              "text": "A ban on bicycles near the office"
+              "text": "A lack of secure bicycle storage"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Người này lo không có nơi để xe an toàn.\n\nTranscript: Speaker one: Have you tried the employee bicycle program? Speaker two: Not yet. I live close enough to cycle, but I do not have a safe place to leave a bicycle. Speaker one: They installed secure racks behind the north building last week. You can request a locker key from facilities. Speaker two: In that case, I will sign up before Friday. The registration fee is reduced until then.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-04.mp3"
@@ -2065,19 +2065,19 @@
           ],
           "options": [
             {
-              "text": "A shorter bus route"
-            },
-            {
-              "text": "Free bicycle maintenance"
-            },
-            {
               "text": "A new staff cafeteria"
             },
             {
               "text": "New secure bicycle racks"
+            },
+            {
+              "text": "A shorter bus route"
+            },
+            {
+              "text": "Free bicycle maintenance"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Giá để xe an toàn được lắp sau tòa nhà phía bắc.\n\nTranscript: Speaker one: Have you tried the employee bicycle program? Speaker two: Not yet. I live close enough to cycle, but I do not have a safe place to leave a bicycle. Speaker one: They installed secure racks behind the north building last week. You can request a locker key from facilities. Speaker two: In that case, I will sign up before Friday. The registration fee is reduced until then.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-04.mp3"
@@ -2088,19 +2088,19 @@
           ],
           "options": [
             {
-              "text": "A cycling race starts then"
-            },
-            {
               "text": "The office is closing for repairs"
             },
             {
               "text": "A reduced fee is available"
             },
             {
+              "text": "A cycling race starts then"
+            },
+            {
               "text": "Lockers will be removed"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Phí đăng ký được giảm đến thứ Sáu.\n\nTranscript: Speaker one: Have you tried the employee bicycle program? Speaker two: Not yet. I live close enough to cycle, but I do not have a safe place to leave a bicycle. Speaker one: They installed secure racks behind the north building last week. You can request a locker key from facilities. Speaker two: In that case, I will sign up before Friday. The registration fee is reduced until then.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-04.mp3"
@@ -2111,19 +2111,19 @@
           ],
           "options": [
             {
-              "text": "Registration will be free"
-            },
-            {
-              "text": "Training will be delivered online"
+              "text": "Workbooks will no longer be offered"
             },
             {
               "text": "The course will be shortened"
             },
             {
-              "text": "Workbooks will no longer be offered"
+              "text": "Registration will be free"
+            },
+            {
+              "text": "Training will be delivered online"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Khóa đào tạo phần mềm chuyển sang học trực tuyến.\n\nTranscript: Speaker one: Our software training is moving online next month. Speaker two: Will we still receive the workbook? I find printed examples useful. Speaker one: Yes. We will mail it to the address on your registration form. The instructor will also offer a short practice session the day before the course. Speaker two: Great. I will attend that session to check my microphone.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-05.mp3"
@@ -2134,19 +2134,19 @@
           ],
           "options": [
             {
-              "text": "By mail"
+              "text": "From their supervisors only"
             },
             {
-              "text": "Through a library collection"
+              "text": "By mail"
             },
             {
               "text": "At the railway station"
             },
             {
-              "text": "From their supervisors only"
+              "text": "Through a library collection"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Sách được gửi đến địa chỉ trên đơn đăng ký.\n\nTranscript: Speaker one: Our software training is moving online next month. Speaker two: Will we still receive the workbook? I find printed examples useful. Speaker one: Yes. We will mail it to the address on your registration form. The instructor will also offer a short practice session the day before the course. Speaker two: Great. I will attend that session to check my microphone.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-05.mp3"
@@ -2157,13 +2157,13 @@
           ],
           "options": [
             {
-              "text": "To collect a certificate"
+              "text": "To change the course topic"
             },
             {
               "text": "To discuss a refund"
             },
             {
-              "text": "To change the course topic"
+              "text": "To collect a certificate"
             },
             {
               "text": "To test some equipment"
@@ -2180,19 +2180,19 @@
           ],
           "options": [
             {
-              "text": "A staff sports match"
+              "text": "A seminar"
             },
             {
               "text": "A product shipment"
             },
             {
-              "text": "A seminar"
+              "text": "A warehouse inspection"
             },
             {
-              "text": "A warehouse inspection"
+              "text": "A staff sports match"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Họ đang chọn phòng cho buổi hội thảo.\n\nTranscript: Speaker one: We have three rooms available for your seminar. The Cedar Room holds forty people, the Maple Room holds sixty, and the Willow Room holds ninety. Speaker two: We expect fifty five guests, and we do not want to pay for unused space. Speaker one: The Maple Room should suit you. It has a projector, but catering must be booked separately. Speaker two: Please reserve it and send me the catering menu.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-06.mp3"
@@ -2203,19 +2203,19 @@
           ],
           "options": [
             {
-              "text": "An outdoor courtyard"
+              "text": "The Cedar Room"
+            },
+            {
+              "text": "The Willow Room"
             },
             {
               "text": "The Maple Room"
             },
             {
-              "text": "The Cedar Room"
-            },
-            {
-              "text": "The Willow Room"
+              "text": "An outdoor courtyard"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "55 khách cần phòng 60 người; phòng 40 quá nhỏ, 90 dư không cần thiết.\n\nTranscript: Speaker one: We have three rooms available for your seminar. The Cedar Room holds forty people, the Maple Room holds sixty, and the Willow Room holds ninety. Speaker two: We expect fifty five guests, and we do not want to pay for unused space. Speaker one: The Maple Room should suit you. It has a projector, but catering must be booked separately. Speaker two: Please reserve it and send me the catering menu.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-06.mp3"
@@ -2229,10 +2229,10 @@
               "text": "A catering menu"
             },
             {
-              "text": "A guest attendance list"
+              "text": "A projector manual"
             },
             {
-              "text": "A projector manual"
+              "text": "A guest attendance list"
             },
             {
               "text": "A map of the warehouse"
@@ -2249,19 +2249,19 @@
           ],
           "options": [
             {
-              "text": "The factory has relocated"
-            },
-            {
-              "text": "The flight has been canceled"
+              "text": "An additional demonstration has been scheduled"
             },
             {
               "text": "The traveler lost a passport"
             },
             {
-              "text": "An additional demonstration has been scheduled"
+              "text": "The factory has relocated"
+            },
+            {
+              "text": "The flight has been canceled"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "A",
           "explanation": "Nhà cung cấp thêm buổi trình diễn sáng thứ Sáu.\n\nTranscript: Speaker one: I see your flight to the supplier's factory is on Tuesday. Have you booked a hotel? Speaker two: Yes, but I booked only two nights. The supplier has added a demonstration on Friday morning. Speaker one: Then you will need another night. I can contact the travel desk. Speaker two: Thank you. Please keep the same hotel; it is within walking distance of the factory.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-07.mp3"
@@ -2275,16 +2275,16 @@
               "text": "A factory repair"
             },
             {
-              "text": "A different supplier"
-            },
-            {
               "text": "An extra hotel night"
             },
             {
               "text": "A new passport"
+            },
+            {
+              "text": "A different supplier"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Cần gia hạn thêm một đêm khách sạn.\n\nTranscript: Speaker one: I see your flight to the supplier's factory is on Tuesday. Have you booked a hotel? Speaker two: Yes, but I booked only two nights. The supplier has added a demonstration on Friday morning. Speaker one: Then you will need another night. I can contact the travel desk. Speaker two: Thank you. Please keep the same hotel; it is within walking distance of the factory.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-07.mp3"
@@ -2295,19 +2295,19 @@
           ],
           "options": [
             {
-              "text": "It is near the airport only"
-            },
-            {
-              "text": "It is close to the factory"
+              "text": "It has a larger conference hall"
             },
             {
               "text": "It offers free flights"
             },
             {
-              "text": "It has a larger conference hall"
+              "text": "It is near the airport only"
+            },
+            {
+              "text": "It is close to the factory"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Khách sạn nằm trong khoảng cách đi bộ đến nhà máy.\n\nTranscript: Speaker one: I see your flight to the supplier's factory is on Tuesday. Have you booked a hotel? Speaker two: Yes, but I booked only two nights. The supplier has added a demonstration on Friday morning. Speaker one: Then you will need another night. I can contact the travel desk. Speaker two: Thank you. Please keep the same hotel; it is within walking distance of the factory.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-07.mp3"
@@ -2318,19 +2318,19 @@
           ],
           "options": [
             {
-              "text": "The recycled material"
+              "text": "The glossy coating"
             },
             {
               "text": "The blue lettering"
             },
             {
-              "text": "The glossy coating"
+              "text": "The recycled material"
             },
             {
               "text": "The plastic handle"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Khách hàng thích vật liệu tái chế.\n\nTranscript: Speaker one: The client liked the sample packaging, especially the recycled material. Speaker two: Good. Did she approve the blue lettering? Speaker one: She prefers dark green because the blue looks faint on the brown cardboard. Speaker two: That is an easy change. I will send an updated proof this morning. We can begin production once she signs it.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-08.mp3"
@@ -2344,16 +2344,16 @@
               "text": "Green ink is less expensive"
             },
             {
-              "text": "A product name has changed"
+              "text": "The current lettering is difficult to see"
             },
             {
               "text": "The cardboard is white"
             },
             {
-              "text": "The current lettering is difficult to see"
+              "text": "A product name has changed"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Màu xanh lam nhạt trên bìa nâu nên khó đọc.\n\nTranscript: Speaker one: The client liked the sample packaging, especially the recycled material. Speaker two: Good. Did she approve the blue lettering? Speaker one: She prefers dark green because the blue looks faint on the brown cardboard. Speaker two: That is an easy change. I will send an updated proof this morning. We can begin production once she signs it.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-08.mp3"
@@ -2364,19 +2364,19 @@
           ],
           "options": [
             {
-              "text": "The company must hire a designer"
-            },
-            {
-              "text": "The boxes must be delivered"
+              "text": "The factory must move"
             },
             {
               "text": "The client must approve the updated proof"
             },
             {
-              "text": "The factory must move"
+              "text": "The company must hire a designer"
+            },
+            {
+              "text": "The boxes must be delivered"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Bản thiết kế cuối cần chữ ký chấp thuận của khách.\n\nTranscript: Speaker one: The client liked the sample packaging, especially the recycled material. Speaker two: Good. Did she approve the blue lettering? Speaker one: She prefers dark green because the blue looks faint on the brown cardboard. Speaker two: That is an easy change. I will send an updated proof this morning. We can begin production once she signs it.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-08.mp3"
@@ -2410,19 +2410,19 @@
           ],
           "options": [
             {
-              "text": "Another participant has canceled"
-            },
-            {
               "text": "The instructor extended the class"
             },
             {
-              "text": "A second kitchen has opened"
+              "text": "Another participant has canceled"
             },
             {
               "text": "The original class was full"
+            },
+            {
+              "text": "A second kitchen has opened"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Có một chỗ trống do người khác hủy.\n\nTranscript: Speaker one: I cannot find my reservation for the six o'clock cooking class. Speaker two: Let me check your confirmation email. It says Wednesday the twelfth, but today is Tuesday. Speaker one: Oh, I put the wrong date in my calendar. Are there any spaces tonight? Speaker two: There is one cancellation. I can transfer your booking, but tonight's class focuses on baking rather than noodles. Speaker one: That sounds interesting. Please go ahead.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-09.mp3"
@@ -2436,16 +2436,16 @@
               "text": "Noodle making"
             },
             {
-              "text": "Restaurant accounting"
-            },
-            {
               "text": "Food photography"
             },
             {
               "text": "Baking"
+            },
+            {
+              "text": "Restaurant accounting"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Buổi tối hôm nay tập trung vào làm bánh.\n\nTranscript: Speaker one: I cannot find my reservation for the six o'clock cooking class. Speaker two: Let me check your confirmation email. It says Wednesday the twelfth, but today is Tuesday. Speaker one: Oh, I put the wrong date in my calendar. Are there any spaces tonight? Speaker two: There is one cancellation. I can transfer your booking, but tonight's class focuses on baking rather than noodles. Speaker one: That sounds interesting. Please go ahead.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-09.mp3"
@@ -2459,16 +2459,16 @@
               "text": "A book auction"
             },
             {
-              "text": "An equipment exhibition"
+              "text": "An employment fair"
             },
             {
-              "text": "An employment fair"
+              "text": "An equipment exhibition"
             },
             {
               "text": "A music festival"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Sự kiện được gọi là employment fair, ngày hội việc làm.\n\nTranscript: Speaker one: The community center asked us to sponsor its autumn employment fair. Speaker two: Could we send recruiters instead of just donating money? Speaker one: Yes. They have offered us a booth beside the main entrance. Speaker two: Excellent. Ask human resources to prepare a list of vacancies. We should also bring brochures about our apprenticeship program.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-10.mp3"
@@ -2479,19 +2479,19 @@
           ],
           "options": [
             {
-              "text": "On an upper floor"
+              "text": "Behind the stage"
+            },
+            {
+              "text": "Inside a school library"
             },
             {
               "text": "Near the main entrance"
             },
             {
-              "text": "Behind the stage"
-            },
-            {
-              "text": "Inside a school library"
+              "text": "On an upper floor"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Gian hàng ở cạnh lối vào chính.\n\nTranscript: Speaker one: The community center asked us to sponsor its autumn employment fair. Speaker two: Could we send recruiters instead of just donating money? Speaker one: Yes. They have offered us a booth beside the main entrance. Speaker two: Excellent. Ask human resources to prepare a list of vacancies. We should also bring brochures about our apprenticeship program.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-10.mp3"
@@ -2525,19 +2525,19 @@
           ],
           "options": [
             {
-              "text": "A rooftop garden opened to visitors"
-            },
-            {
-              "text": "A building was sold"
-            },
-            {
               "text": "A safety report was rejected"
             },
             {
               "text": "A proposal passed an initial review"
+            },
+            {
+              "text": "A rooftop garden opened to visitors"
+            },
+            {
+              "text": "A building was sold"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Đề xuất vườn trên mái đã vượt vòng xét duyệt đầu.\n\nTranscript: Speaker one: Our rooftop garden proposal passed the first review. Speaker two: That is encouraging. Do we still need approval from building management? Speaker one: Yes, and they want a report on the roof's weight limit. A structural engineer will visit on Thursday. Speaker two: I will join the visit and bring the planting plan. We may need lighter containers.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-11.mp3"
@@ -2548,19 +2548,19 @@
           ],
           "options": [
             {
-              "text": "The annual water bill"
+              "text": "The roof's weight limit"
             },
             {
               "text": "The staff parking schedule"
             },
             {
-              "text": "The roof's weight limit"
+              "text": "The number of office computers"
             },
             {
-              "text": "The number of office computers"
+              "text": "The annual water bill"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Ban quản lý cần báo cáo tải trọng mái.\n\nTranscript: Speaker one: Our rooftop garden proposal passed the first review. Speaker two: That is encouraging. Do we still need approval from building management? Speaker one: Yes, and they want a report on the roof's weight limit. A structural engineer will visit on Thursday. Speaker two: I will join the visit and bring the planting plan. We may need lighter containers.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-11.mp3"
@@ -2574,16 +2574,16 @@
               "text": "The building address"
             },
             {
-              "text": "The containers used for plants"
-            },
-            {
               "text": "The engineer's profession"
             },
             {
               "text": "The office opening hours"
+            },
+            {
+              "text": "The containers used for plants"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Họ có thể cần chậu/khay trồng nhẹ hơn.\n\nTranscript: Speaker one: Our rooftop garden proposal passed the first review. Speaker two: That is encouraging. Do we still need approval from building management? Speaker one: Yes, and they want a report on the roof's weight limit. A structural engineer will visit on Thursday. Speaker two: I will join the visit and bring the planting plan. We may need lighter containers.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-11.mp3"
@@ -2597,13 +2597,13 @@
               "text": "A battery inspection"
             },
             {
-              "text": "New advertising panels"
-            },
-            {
               "text": "A replacement windshield"
             },
             {
               "text": "A larger cargo area"
+            },
+            {
+              "text": "New advertising panels"
             }
           ],
           "correctAnswer": "A",
@@ -2617,19 +2617,19 @@
           ],
           "options": [
             {
-              "text": "Tuesday morning"
+              "text": "Wednesday evening"
             },
             {
               "text": "Tuesday afternoon"
             },
             {
-              "text": "Wednesday evening"
+              "text": "Thursday morning"
             },
             {
-              "text": "Thursday morning"
+              "text": "Tuesday morning"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Thứ Ba bận giao hàng nên họ chọn sáng thứ Năm.\n\nTranscript: Speaker one: Our delivery van is due for a battery inspection. Could you book it for Wednesday? Speaker two: The garage has no openings then. They can inspect it on Tuesday afternoon or Thursday morning. Speaker one: Tuesday is our busiest delivery day. Thursday is better. Speaker two: I will book the first appointment. Could you arrange a temporary van for the morning route? Speaker one: I will ask the rental agency.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-12.mp3"
@@ -2640,19 +2640,19 @@
           ],
           "options": [
             {
-              "text": "Replace the battery personally"
-            },
-            {
-              "text": "Visit a customer's office"
+              "text": "Cancel all deliveries"
             },
             {
               "text": "Contact a rental agency"
             },
             {
-              "text": "Cancel all deliveries"
+              "text": "Visit a customer's office"
+            },
+            {
+              "text": "Replace the battery personally"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Người thứ nhất sẽ hỏi thuê xe tạm.\n\nTranscript: Speaker one: Our delivery van is due for a battery inspection. Could you book it for Wednesday? Speaker two: The garage has no openings then. They can inspect it on Tuesday afternoon or Thursday morning. Speaker one: Tuesday is our busiest delivery day. Thursday is better. Speaker two: I will book the first appointment. Could you arrange a temporary van for the morning route? Speaker one: I will ask the rental agency.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-12.mp3"
@@ -2663,19 +2663,19 @@
           ],
           "options": [
             {
-              "text": "Twelve"
-            },
-            {
-              "text": "Eighteen"
-            },
-            {
               "text": "Two"
             },
             {
+              "text": "Twelve"
+            },
+            {
               "text": "Twenty"
+            },
+            {
+              "text": "Eighteen"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "20 ứng viên, còn 2 chưa hoàn thành, vậy đã có 18 bài.\n\nTranscript: Speaker one: We have received twenty applications for the translation internship. Speaker two: Have the candidates completed the language exercise? Speaker one: Eighteen have. The remaining two requested extra time because of technical problems. Speaker two: Give them until noon tomorrow. Then send the completed exercises to the evaluation team without the candidates' names. Speaker one: Understood. I will number each submission instead.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-13.mp3"
@@ -2686,19 +2686,19 @@
           ],
           "options": [
             {
-              "text": "There were technical problems"
-            },
-            {
               "text": "A job description changed"
             },
             {
-              "text": "The office was closed for a holiday"
+              "text": "There were technical problems"
             },
             {
               "text": "A supervisor was unavailable"
+            },
+            {
+              "text": "The office was closed for a holiday"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Hai ứng viên gặp sự cố kỹ thuật.\n\nTranscript: Speaker one: We have received twenty applications for the translation internship. Speaker two: Have the candidates completed the language exercise? Speaker one: Eighteen have. The remaining two requested extra time because of technical problems. Speaker two: Give them until noon tomorrow. Then send the completed exercises to the evaluation team without the candidates' names. Speaker one: Understood. I will number each submission instead.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-13.mp3"
@@ -2709,19 +2709,19 @@
           ],
           "options": [
             {
-              "text": "By home addresses"
-            },
-            {
               "text": "By university logos"
             },
             {
-              "text": "By handwritten signatures"
+              "text": "By numbers"
             },
             {
-              "text": "By numbers"
+              "text": "By home addresses"
+            },
+            {
+              "text": "By handwritten signatures"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Tên ứng viên được bỏ đi và thay bằng số.\n\nTranscript: Speaker one: We have received twenty applications for the translation internship. Speaker two: Have the candidates completed the language exercise? Speaker one: Eighteen have. The remaining two requested extra time because of technical problems. Speaker two: Give them until noon tomorrow. Then send the completed exercises to the evaluation team without the candidates' names. Speaker one: Understood. I will number each submission instead.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p3-13.mp3"
@@ -2732,16 +2732,16 @@
           ],
           "options": [
             {
-              "text": "At a medical clinic"
+              "text": "At a factory"
             },
             {
-              "text": "At a factory"
+              "text": "At a shopping mall"
             },
             {
               "text": "At a train station"
             },
             {
-              "text": "At a shopping mall"
+              "text": "At a medical clinic"
             }
           ],
           "correctAnswer": "C",
@@ -2778,9 +2778,6 @@
           ],
           "options": [
             {
-              "text": "Staff in orange jackets"
-            },
-            {
               "text": "Restaurant servers"
             },
             {
@@ -2788,9 +2785,12 @@
             },
             {
               "text": "Hotel receptionists"
+            },
+            {
+              "text": "Staff in orange jackets"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Nhân viên áo cam sẽ hỗ trợ hành lý.\n\nTranscript: Good morning, passengers. The eight fifteen service to Lakeford will depart from platform six instead of platform three because of track maintenance. The train will still leave on time. Please follow the yellow signs to the eastern walkway. Staff members wearing orange jackets are available to assist anyone with heavy luggage.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-01.mp3"
@@ -2804,16 +2804,16 @@
               "text": "A conference organizer"
             },
             {
+              "text": "A dental receptionist"
+            },
+            {
               "text": "A travel agent"
             },
             {
               "text": "A school nurse"
-            },
-            {
-              "text": "A dental receptionist"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Nora gọi từ phòng khám nha khoa để đổi lịch khám.\n\nTranscript: Hello, this is Nora from Bellview Dental. I am calling about your checkup on the twenty third. Dr. Lin will be attending a professional conference that morning. We can offer you an appointment at four in the afternoon on the same day or ten the following morning. Please call us by Wednesday to tell us which time you prefer. Your cleaning appointment remains unchanged.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-02.mp3"
@@ -2824,16 +2824,16 @@
           ],
           "options": [
             {
-              "text": "The clinic is moving"
+              "text": "The patient requested another doctor"
             },
             {
-              "text": "Some equipment has broken"
+              "text": "The clinic is moving"
             },
             {
               "text": "A dentist will attend a conference"
             },
             {
-              "text": "The patient requested another doctor"
+              "text": "Some equipment has broken"
             }
           ],
           "correctAnswer": "C",
@@ -2850,16 +2850,16 @@
               "text": "Cancel a cleaning appointment"
             },
             {
-              "text": "Choose a new appointment time"
+              "text": "Bring a conference brochure"
             },
             {
               "text": "Pay a registration fee"
             },
             {
-              "text": "Bring a conference brochure"
+              "text": "Choose a new appointment time"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Người nghe cần gọi lại chọn giờ hẹn mới.\n\nTranscript: Hello, this is Nora from Bellview Dental. I am calling about your checkup on the twenty third. Dr. Lin will be attending a professional conference that morning. We can offer you an appointment at four in the afternoon on the same day or ten the following morning. Please call us by Wednesday to tell us which time you prefer. Your cleaning appointment remains unchanged.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-02.mp3"
@@ -2870,7 +2870,7 @@
           ],
           "options": [
             {
-              "text": "A museum tour"
+              "text": "A staff recruitment drive"
             },
             {
               "text": "A book sale"
@@ -2879,10 +2879,10 @@
               "text": "A building purchase"
             },
             {
-              "text": "A staff recruitment drive"
+              "text": "A museum tour"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Thông báo hướng dẫn tham quan kiến trúc bảo tàng.\n\nTranscript: Welcome to the Harrington Museum. Today's guided architecture tour starts at eleven in the central courtyard. Normally, the tour includes the west wing, but that area is closed while lighting is replaced. Instead, visitors will see our newly restored reading room. The tour is included in your admission ticket, but places are limited. Please collect a numbered pass at the information desk.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-03.mp3"
@@ -2893,19 +2893,19 @@
           ],
           "options": [
             {
-              "text": "A private wedding is taking place"
+              "text": "The admission fee is higher there"
             },
             {
               "text": "It is outside the museum grounds"
             },
             {
-              "text": "The admission fee is higher there"
+              "text": "Lighting is being replaced"
             },
             {
-              "text": "Lighting is being replaced"
+              "text": "A private wedding is taking place"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Cánh tây đóng để thay hệ thống chiếu sáng.\n\nTranscript: Welcome to the Harrington Museum. Today's guided architecture tour starts at eleven in the central courtyard. Normally, the tour includes the west wing, but that area is closed while lighting is replaced. Instead, visitors will see our newly restored reading room. The tour is included in your admission ticket, but places are limited. Please collect a numbered pass at the information desk.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-03.mp3"
@@ -2916,19 +2916,19 @@
           ],
           "options": [
             {
-              "text": "A library card"
+              "text": "A numbered pass"
             },
             {
               "text": "A photography permit"
             },
             {
-              "text": "A numbered pass"
+              "text": "A library card"
             },
             {
               "text": "A separate annual membership"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Khách cần lấy thẻ số tại quầy thông tin do chỗ giới hạn.\n\nTranscript: Welcome to the Harrington Museum. Today's guided architecture tour starts at eleven in the central courtyard. Normally, the tour includes the west wing, but that area is closed while lighting is replaced. Instead, visitors will see our newly restored reading room. The tour is included in your admission ticket, but places are limited. Please collect a numbered pass at the information desk.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-03.mp3"
@@ -2939,19 +2939,19 @@
           ],
           "options": [
             {
-              "text": "A factory safety drill"
+              "text": "A new overtime payment system"
+            },
+            {
+              "text": "A change of office address"
             },
             {
               "text": "A remote-work policy"
             },
             {
-              "text": "A new overtime payment system"
-            },
-            {
-              "text": "A change of office address"
+              "text": "A factory safety drill"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Chính sách làm việc từ xa tối đa hai ngày mỗi tuần.\n\nTranscript: Thank you for attending this staff briefing. Starting next month, employees can work remotely up to two days a week after discussing their schedule with a supervisor. Teams must maintain coverage during core hours from ten until three. This policy does not apply to roles requiring on-site equipment. An updated handbook will be available on the intranet by Friday, and questions can be sent to the human resources mailbox.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-04.mp3"
@@ -2962,19 +2962,19 @@
           ],
           "options": [
             {
-              "text": "Coverage during core hours"
-            },
-            {
-              "text": "Daily travel to a client site"
+              "text": "Use of personal computers only"
             },
             {
               "text": "A reduction in lunch breaks"
             },
             {
-              "text": "Use of personal computers only"
+              "text": "Daily travel to a client site"
+            },
+            {
+              "text": "Coverage during core hours"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Các nhóm phải bảo đảm người làm việc trong khung 10–15 giờ.\n\nTranscript: Thank you for attending this staff briefing. Starting next month, employees can work remotely up to two days a week after discussing their schedule with a supervisor. Teams must maintain coverage during core hours from ten until three. This policy does not apply to roles requiring on-site equipment. An updated handbook will be available on the intranet by Friday, and questions can be sent to the human resources mailbox.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-04.mp3"
@@ -2985,13 +2985,13 @@
           ],
           "options": [
             {
-              "text": "In a newspaper advertisement"
-            },
-            {
               "text": "At a railway information desk"
             },
             {
               "text": "On a supplier's website"
+            },
+            {
+              "text": "In a newspaper advertisement"
             },
             {
               "text": "On the intranet"
@@ -3008,19 +3008,19 @@
           ],
           "options": [
             {
+              "text": "Furniture repairs"
+            },
+            {
               "text": "Home insurance"
             },
             {
               "text": "Computer installation"
             },
             {
-              "text": "Furniture repairs"
-            },
-            {
               "text": "Office cleaning"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Alder Works mở xưởng sửa bàn ghế cũ.\n\nTranscript: You are listening to the Green Streets business report. Local furniture maker Alder Works has opened a repair workshop next to its original showroom. Customers can bring in older Alder tables and chairs for assessment. Simple repairs will be completed within a week. The company hopes the service will reduce waste and create four skilled jobs. Appointments can be reserved online from tomorrow.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-05.mp3"
@@ -3034,16 +3034,16 @@
               "text": "To replace online sales"
             },
             {
-              "text": "To reduce waste"
+              "text": "To import cheaper materials"
             },
             {
               "text": "To close the original showroom"
             },
             {
-              "text": "To import cheaper materials"
+              "text": "To reduce waste"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Mục tiêu được nói rõ là giảm rác thải.\n\nTranscript: You are listening to the Green Streets business report. Local furniture maker Alder Works has opened a repair workshop next to its original showroom. Customers can bring in older Alder tables and chairs for assessment. Simple repairs will be completed within a week. The company hopes the service will reduce waste and create four skilled jobs. Appointments can be reserved online from tomorrow.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-05.mp3"
@@ -3054,19 +3054,19 @@
           ],
           "options": [
             {
-              "text": "By booking online"
+              "text": "By mailing a printed catalog"
             },
             {
-              "text": "By contacting the radio station"
+              "text": "By booking online"
             },
             {
               "text": "By visiting a job fair"
             },
             {
-              "text": "By mailing a printed catalog"
+              "text": "By contacting the radio station"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Có thể đặt lịch trực tuyến từ ngày mai.\n\nTranscript: You are listening to the Green Streets business report. Local furniture maker Alder Works has opened a repair workshop next to its original showroom. Customers can bring in older Alder tables and chairs for assessment. Simple repairs will be completed within a week. The company hopes the service will reduce waste and create four skilled jobs. Appointments can be reserved online from tomorrow.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-05.mp3"
@@ -3077,19 +3077,19 @@
           ],
           "options": [
             {
-              "text": "A cooking demonstration"
+              "text": "A vendor licensing exam"
             },
             {
-              "text": "A vendor licensing exam"
+              "text": "A photography workshop"
             },
             {
               "text": "A river conservation meeting"
             },
             {
-              "text": "A photography workshop"
+              "text": "A cooking demonstration"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Người nói nhắc pin máy ảnh, thẻ nhớ và chụp ảnh.\n\nTranscript: Hello everyone. Before we start the outdoor photography workshop, please check that you have a charged battery and an empty memory card. Rain is expected after two, so we will photograph the riverside market first and move indoors for editing later. Please do not photograph individual vendors without asking permission. At the end of the session, each participant will choose three images to discuss with the group.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-06.mp3"
@@ -3103,16 +3103,16 @@
               "text": "The market opens only at night"
             },
             {
+              "text": "The editing room is closed all day"
+            },
+            {
               "text": "The participants need to buy batteries"
             },
             {
               "text": "Rain is expected later"
-            },
-            {
-              "text": "The editing room is closed all day"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Dự báo mưa sau 2 giờ nên chụp ngoài trời trước.\n\nTranscript: Hello everyone. Before we start the outdoor photography workshop, please check that you have a charged battery and an empty memory card. Rain is expected after two, so we will photograph the riverside market first and move indoors for editing later. Please do not photograph individual vendors without asking permission. At the end of the session, each participant will choose three images to discuss with the group.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-06.mp3"
@@ -3123,19 +3123,19 @@
           ],
           "options": [
             {
-              "text": "Submit an editing assignment"
-            },
-            {
-              "text": "Ask for permission"
+              "text": "Replace a memory card"
             },
             {
               "text": "Buy three products"
             },
             {
-              "text": "Replace a memory card"
+              "text": "Ask for permission"
+            },
+            {
+              "text": "Submit an editing assignment"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Không chụp người bán hàng riêng lẻ nếu chưa xin phép.\n\nTranscript: Hello everyone. Before we start the outdoor photography workshop, please check that you have a charged battery and an empty memory card. Rain is expected after two, so we will photograph the riverside market first and move indoors for editing later. Please do not photograph individual vendors without asking permission. At the end of the session, each participant will choose three images to discuss with the group.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-06.mp3"
@@ -3146,19 +3146,19 @@
           ],
           "options": [
             {
-              "text": "Exhibitors at a technology fair"
+              "text": "University graduates"
             },
             {
-              "text": "Hotel guests"
+              "text": "Exhibitors at a technology fair"
             },
             {
               "text": "Airline passengers"
             },
             {
-              "text": "University graduates"
+              "text": "Hotel guests"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Lời nhắc dành cho đơn vị trưng bày hội chợ công nghệ.\n\nTranscript: This is a reminder for exhibitors at tomorrow's technology fair. Loading access at the north gate begins at seven. All delivery vehicles must leave by eight thirty so that pedestrian routes are clear before visitors arrive at nine. If you need a power outlet at your stand, contact the event office by six this evening. Requests made tomorrow may not be accommodated.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-07.mp3"
@@ -3169,13 +3169,13 @@
           ],
           "options": [
             {
+              "text": "Six in the evening"
+            },
+            {
               "text": "Seven o'clock"
             },
             {
               "text": "Nine o'clock"
-            },
-            {
-              "text": "Six in the evening"
             },
             {
               "text": "Eight thirty"
@@ -3192,19 +3192,19 @@
           ],
           "options": [
             {
-              "text": "To cancel a hotel room"
+              "text": "To collect visitor tickets"
             },
             {
               "text": "To reserve airport transportation"
             },
             {
-              "text": "To request electrical power"
+              "text": "To cancel a hotel room"
             },
             {
-              "text": "To collect visitor tickets"
+              "text": "To request electrical power"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Cần yêu cầu ổ điện trước 6 giờ tối nay.\n\nTranscript: This is a reminder for exhibitors at tomorrow's technology fair. Loading access at the north gate begins at seven. All delivery vehicles must leave by eight thirty so that pedestrian routes are clear before visitors arrive at nine. If you need a power outlet at your stand, contact the event office by six this evening. Requests made tomorrow may not be accommodated.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-07.mp3"
@@ -3215,19 +3215,19 @@
           ],
           "options": [
             {
-              "text": "The store has no parking"
-            },
-            {
-              "text": "The tracking page is confusing"
+              "text": "Product packaging is too large"
             },
             {
               "text": "Staff members are unhelpful"
             },
             {
-              "text": "Product packaging is too large"
+              "text": "The store has no parking"
+            },
+            {
+              "text": "The tracking page is confusing"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Khách thích nhân viên nhưng thấy trang theo dõi đơn khó hiểu.\n\nTranscript: Good afternoon, team. Our customer satisfaction survey shows that clients appreciate our helpful staff but find the order-tracking page confusing. This month, we will simplify the page and add clear delivery estimates. Please send examples of frequently asked questions to the web team by Thursday. We will test the revised page with a small group of customers before releasing it to everyone.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-08.mp3"
@@ -3238,19 +3238,19 @@
           ],
           "options": [
             {
-              "text": "Examples of common questions"
-            },
-            {
-              "text": "Their vacation schedules"
-            },
-            {
               "text": "Signed sales contracts"
             },
             {
               "text": "New product photographs"
+            },
+            {
+              "text": "Examples of common questions"
+            },
+            {
+              "text": "Their vacation schedules"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Gửi các câu hỏi thường gặp cho nhóm web trước thứ Năm.\n\nTranscript: Good afternoon, team. Our customer satisfaction survey shows that clients appreciate our helpful staff but find the order-tracking page confusing. This month, we will simplify the page and add clear delivery estimates. Please send examples of frequently asked questions to the web team by Thursday. We will test the revised page with a small group of customers before releasing it to everyone.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-08.mp3"
@@ -3261,19 +3261,19 @@
           ],
           "options": [
             {
-              "text": "All deliveries will stop"
+              "text": "A new store will open"
             },
             {
-              "text": "A new store will open"
+              "text": "Customers will test it"
             },
             {
               "text": "The company will close its website"
             },
             {
-              "text": "Customers will test it"
+              "text": "All deliveries will stop"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Một nhóm khách nhỏ sẽ dùng thử trang trước khi phát hành rộng.\n\nTranscript: Good afternoon, team. Our customer satisfaction survey shows that clients appreciate our helpful staff but find the order-tracking page confusing. This month, we will simplify the page and add clear delivery estimates. Please send examples of frequently asked questions to the web team by Thursday. We will test the revised page with a small group of customers before releasing it to everyone.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-08.mp3"
@@ -3287,16 +3287,16 @@
               "text": "All reservations were canceled"
             },
             {
-              "text": "A new owner has purchased it"
+              "text": "Its surface is being repaired"
             },
             {
-              "text": "Its surface is being repaired"
+              "text": "A new owner has purchased it"
             },
             {
               "text": "The chef has retired"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Nhà hàng đóng để làm lại bề mặt.\n\nTranscript: Thank you for calling Seabrook Hotel. Our rooftop restaurant is temporarily closed for resurfacing. Breakfast is being served in the ground-floor garden room from six thirty to ten, with the same menu and prices. Guests who have a dinner reservation will be contacted individually to discuss alternatives. Room service continues to operate until eleven each evening.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-09.mp3"
@@ -3307,19 +3307,19 @@
           ],
           "options": [
             {
-              "text": "In the hotel parking area"
+              "text": "In the ground-floor garden room"
             },
             {
-              "text": "In the ground-floor garden room"
+              "text": "At a neighboring cafe"
             },
             {
               "text": "In the rooftop lounge"
             },
             {
-              "text": "At a neighboring cafe"
+              "text": "In the hotel parking area"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "Bữa sáng được chuyển đến phòng vườn tầng trệt.\n\nTranscript: Thank you for calling Seabrook Hotel. Our rooftop restaurant is temporarily closed for resurfacing. Breakfast is being served in the ground-floor garden room from six thirty to ten, with the same menu and prices. Guests who have a dinner reservation will be contacted individually to discuss alternatives. Room service continues to operate until eleven each evening.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-09.mp3"
@@ -3330,9 +3330,6 @@
           ],
           "options": [
             {
-              "text": "Room service"
-            },
-            {
               "text": "The breakfast buffet"
             },
             {
@@ -3340,9 +3337,12 @@
             },
             {
               "text": "Swimming lessons"
+            },
+            {
+              "text": "Room service"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Dịch vụ ăn tại phòng hoạt động đến 11 giờ tối.\n\nTranscript: Thank you for calling Seabrook Hotel. Our rooftop restaurant is temporarily closed for resurfacing. Breakfast is being served in the ground-floor garden room from six thirty to ten, with the same menu and prices. Guests who have a dinner reservation will be contacted individually to discuss alternatives. Room service continues to operate until eleven each evening.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-09.mp3"
@@ -3353,19 +3353,19 @@
           ],
           "options": [
             {
-              "text": "Moving all branches into one building"
-            },
-            {
-              "text": "Hiring additional truck drivers"
+              "text": "Using reusable delivery crates"
             },
             {
               "text": "Reducing the number of deliveries"
             },
             {
-              "text": "Using reusable delivery crates"
+              "text": "Hiring additional truck drivers"
+            },
+            {
+              "text": "Moving all branches into one building"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "A",
           "explanation": "Sáng kiến là thùng luân chuyển tái sử dụng giữa các chi nhánh.\n\nTranscript: I am pleased to announce the winner of this year's staff improvement award. Our warehouse team suggested reusable crates for deliveries between branches. During a three-month trial, damaged items fell by a quarter, and spending on disposable packaging dropped substantially. Next month, the system will be introduced at all regional branches. Please join me in thanking the warehouse team for an idea that benefits both our business and the environment.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-10.mp3"
@@ -3376,19 +3376,19 @@
           ],
           "options": [
             {
+              "text": "Fewer items were damaged"
+            },
+            {
               "text": "Packaging spending increased"
             },
             {
               "text": "Several branches closed"
             },
             {
-              "text": "Fewer items were damaged"
-            },
-            {
               "text": "Delivery distances doubled"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Hàng hỏng giảm một phần tư trong thử nghiệm ba tháng.\n\nTranscript: I am pleased to announce the winner of this year's staff improvement award. Our warehouse team suggested reusable crates for deliveries between branches. During a three-month trial, damaged items fell by a quarter, and spending on disposable packaging dropped substantially. Next month, the system will be introduced at all regional branches. Please join me in thanking the warehouse team for an idea that benefits both our business and the environment.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-10.mp3"
@@ -3399,19 +3399,19 @@
           ],
           "options": [
             {
-              "text": "The company will stop using crates"
+              "text": "The system will expand to all regional branches"
             },
             {
-              "text": "The system will expand to all regional branches"
+              "text": "The trial will be canceled"
             },
             {
               "text": "An award committee will be dissolved"
             },
             {
-              "text": "The trial will be canceled"
+              "text": "The company will stop using crates"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "Mở rộng hệ thống tới toàn bộ chi nhánh khu vực.\n\nTranscript: I am pleased to announce the winner of this year's staff improvement award. Our warehouse team suggested reusable crates for deliveries between branches. During a three-month trial, damaged items fell by a quarter, and spending on disposable packaging dropped substantially. Next month, the system will be introduced at all regional branches. Please join me in thanking the warehouse team for an idea that benefits both our business and the environment.",
           "point": 1,
           "questionAudio": "{{ASSET_BASE_URL}}/full-01-p4-10.mp3"
@@ -3422,19 +3422,19 @@
           ],
           "options": [
             {
-              "text": "on"
+              "text": "of"
             },
             {
               "text": "at"
             },
             {
-              "text": "in"
+              "text": "on"
             },
             {
-              "text": "of"
+              "text": "in"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Dùng on trước ngày cụ thể; câu nói lịch bắt đầu có hiệu lực vào ngày 1 tháng 4, không phải hạn chót.",
           "point": 1
         },
@@ -3444,19 +3444,19 @@
           ],
           "options": [
             {
-              "text": "direct"
+              "text": "directness"
             },
             {
               "text": "direction"
             },
             {
-              "text": "directness"
+              "text": "directly"
             },
             {
-              "text": "directly"
+              "text": "direct"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Trạng từ directly bổ nghĩa cho động từ send.",
           "point": 1
         },
@@ -3466,10 +3466,10 @@
           ],
           "options": [
             {
-              "text": "have"
+              "text": "are"
             },
             {
-              "text": "are"
+              "text": "have"
             },
             {
               "text": "was"
@@ -3488,16 +3488,16 @@
           ],
           "options": [
             {
-              "text": "despite"
+              "text": "because of"
             },
             {
               "text": "while"
             },
             {
-              "text": "during"
+              "text": "despite"
             },
             {
-              "text": "because of"
+              "text": "during"
             }
           ],
           "correctAnswer": "B",
@@ -3510,9 +3510,6 @@
           ],
           "options": [
             {
-              "text": "responsible"
-            },
-            {
               "text": "responsibly"
             },
             {
@@ -3520,9 +3517,12 @@
             },
             {
               "text": "response"
+            },
+            {
+              "text": "responsible"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Cấu trúc be responsible for + V-ing: chịu trách nhiệm làm việc gì.",
           "point": 1
         },
@@ -3532,13 +3532,13 @@
           ],
           "options": [
             {
+              "text": "more early"
+            },
+            {
               "text": "early"
             },
             {
               "text": "earliest"
-            },
-            {
-              "text": "more early"
             },
             {
               "text": "earlier"
@@ -3554,16 +3554,16 @@
           ],
           "options": [
             {
-              "text": "submitted"
+              "text": "submission"
             },
             {
-              "text": "submission"
+              "text": "submitting"
             },
             {
               "text": "to submit"
             },
             {
-              "text": "submitting"
+              "text": "submitted"
             }
           ],
           "correctAnswer": "C",
@@ -3579,16 +3579,16 @@
               "text": "several"
             },
             {
-              "text": "less"
-            },
-            {
               "text": "fewer"
             },
             {
               "text": "many"
+            },
+            {
+              "text": "less"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Electricity không đếm được; so sánh lượng dùng less...than.",
           "point": 1
         },
@@ -3598,19 +3598,19 @@
           ],
           "options": [
             {
-              "text": "returns"
-            },
-            {
-              "text": "will return"
+              "text": "returned"
             },
             {
               "text": "returning"
             },
             {
-              "text": "returned"
+              "text": "returns"
+            },
+            {
+              "text": "will return"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Mệnh đề thời gian với as soon as dùng hiện tại đơn để nói tương lai.",
           "point": 1
         },
@@ -3620,10 +3620,10 @@
           ],
           "options": [
             {
-              "text": "although"
+              "text": "even though"
             },
             {
-              "text": "even though"
+              "text": "although"
             },
             {
               "text": "unless"
@@ -3642,16 +3642,16 @@
           ],
           "options": [
             {
-              "text": "theirs"
+              "text": "them"
             },
             {
-              "text": "they"
+              "text": "theirs"
             },
             {
               "text": "their"
             },
             {
-              "text": "them"
+              "text": "they"
             }
           ],
           "correctAnswer": "C",
@@ -3664,19 +3664,19 @@
           ],
           "options": [
             {
-              "text": "enthusiast"
+              "text": "enthusiastically"
+            },
+            {
+              "text": "enthusiasm"
             },
             {
               "text": "enthusiastic"
             },
             {
-              "text": "enthusiastically"
-            },
-            {
-              "text": "enthusiasm"
+              "text": "enthusiast"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Tính từ enthusiastic bổ nghĩa cho danh từ support.",
           "point": 1
         },
@@ -3686,19 +3686,19 @@
           ],
           "options": [
             {
-              "text": "whose"
+              "text": "whom"
+            },
+            {
+              "text": "which"
             },
             {
               "text": "who"
             },
             {
-              "text": "whom"
-            },
-            {
-              "text": "which"
+              "text": "whose"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Whose biểu thị sở hữu: applications của candidates.",
           "point": 1
         },
@@ -3708,19 +3708,19 @@
           ],
           "options": [
             {
-              "text": "inspects"
+              "text": "will inspect"
+            },
+            {
+              "text": "was inspecting"
             },
             {
               "text": "has inspected"
             },
             {
-              "text": "will inspect"
-            },
-            {
-              "text": "was inspecting"
+              "text": "inspects"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Quá khứ tiếp diễn diễn tả việc đang diễn ra khi alarm sounded xen vào.",
           "point": 1
         },
@@ -3730,19 +3730,19 @@
           ],
           "options": [
             {
-              "text": "but"
+              "text": "so"
             },
             {
               "text": "or"
             },
             {
-              "text": "if"
+              "text": "but"
             },
             {
-              "text": "so"
+              "text": "if"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "If tạo điều kiện: nếu cần hỗ trợ kỹ thuật.",
           "point": 1
         },
@@ -3752,19 +3752,19 @@
           ],
           "options": [
             {
-              "text": "through"
-            },
-            {
-              "text": "between"
+              "text": "along"
             },
             {
               "text": "among"
             },
             {
-              "text": "along"
+              "text": "between"
+            },
+            {
+              "text": "through"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Between...and... nối hai địa điểm.",
           "point": 1
         },
@@ -3774,10 +3774,10 @@
           ],
           "options": [
             {
-              "text": "efficiently"
+              "text": "efficient"
             },
             {
-              "text": "efficient"
+              "text": "efficiently"
             },
             {
               "text": "efficiency"
@@ -3786,7 +3786,7 @@
               "text": "efficiencies"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Trạng từ efficiently bổ nghĩa cho processed.",
           "point": 1
         },
@@ -3796,19 +3796,19 @@
           ],
           "options": [
             {
-              "text": "select"
+              "text": "selective"
             },
             {
-              "text": "selective"
+              "text": "selection"
             },
             {
               "text": "selectively"
             },
             {
-              "text": "selection"
+              "text": "select"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Sau a much wider cần danh từ selection.",
           "point": 1
         },
@@ -3821,13 +3821,13 @@
               "text": "Because"
             },
             {
-              "text": "Unless"
+              "text": "Although"
             },
             {
               "text": "Despite"
             },
             {
-              "text": "Although"
+              "text": "Unless"
             }
           ],
           "correctAnswer": "C",
@@ -3840,16 +3840,16 @@
           ],
           "options": [
             {
-              "text": "caring"
+              "text": "care"
             },
             {
               "text": "carefully"
             },
             {
-              "text": "careful"
+              "text": "caring"
             },
             {
-              "text": "care"
+              "text": "careful"
             }
           ],
           "correctAnswer": "B",
@@ -3862,19 +3862,19 @@
           ],
           "options": [
             {
-              "text": "missing"
+              "text": "misses"
+            },
+            {
+              "text": "to miss"
             },
             {
               "text": "miss"
             },
             {
-              "text": "misses"
-            },
-            {
-              "text": "to miss"
+              "text": "missing"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Report something missing: báo rằng vật đó bị mất.",
           "point": 1
         },
@@ -3887,16 +3887,16 @@
               "text": "since"
             },
             {
-              "text": "during"
-            },
-            {
               "text": "within"
             },
             {
               "text": "until"
+            },
+            {
+              "text": "during"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Until + mệnh đề nêu thời điểm kết thúc trạng thái đóng cửa.",
           "point": 1
         },
@@ -3906,16 +3906,16 @@
           ],
           "options": [
             {
-              "text": "practice"
+              "text": "practicing"
             },
             {
-              "text": "practicing"
+              "text": "practically"
             },
             {
               "text": "practical"
             },
             {
-              "text": "practically"
+              "text": "practice"
             }
           ],
           "correctAnswer": "C",
@@ -3931,16 +3931,16 @@
               "text": "to sending"
             },
             {
-              "text": "sent"
+              "text": "sending"
             },
             {
-              "text": "sending"
+              "text": "sent"
             },
             {
               "text": "send"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Sent là phân từ quá khứ rút gọn mệnh đề bị động: documents that were sent.",
           "point": 1
         },
@@ -3950,19 +3950,19 @@
           ],
           "options": [
             {
-              "text": "enough"
+              "text": "several"
+            },
+            {
+              "text": "a few"
             },
             {
               "text": "many"
             },
             {
-              "text": "several"
-            },
-            {
-              "text": "a few"
+              "text": "enough"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Time không đếm được; enough time phù hợp nghĩa còn đủ thời gian.",
           "point": 1
         },
@@ -3972,19 +3972,19 @@
           ],
           "options": [
             {
-              "text": "at"
+              "text": "in"
             },
             {
-              "text": "for"
+              "text": "at"
             },
             {
               "text": "by"
             },
             {
-              "text": "in"
+              "text": "for"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "A",
           "explanation": "Cụm cố định interested in + V-ing.",
           "point": 1
         },
@@ -4019,16 +4019,16 @@
               "text": "assuringly"
             },
             {
-              "text": "assurance"
-            },
-            {
               "text": "assure"
             },
             {
               "text": "assured"
+            },
+            {
+              "text": "assurance"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "A written + danh từ; assurance là sự bảo đảm.",
           "point": 1
         },
@@ -4060,19 +4060,19 @@
           ],
           "options": [
             {
-              "text": "because"
+              "text": "unless"
+            },
+            {
+              "text": "despite"
             },
             {
               "text": "although"
             },
             {
-              "text": "unless"
-            },
-            {
-              "text": "despite"
+              "text": "because"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Despite + cụm danh từ several unexpected delays diễn tả tương phản.",
           "point": 1
         },
@@ -4083,7 +4083,7 @@
           ],
           "options": [
             {
-              "text": "yet"
+              "text": "ever"
             },
             {
               "text": "still"
@@ -4092,7 +4092,7 @@
               "text": "again"
             },
             {
-              "text": "ever"
+              "text": "yet"
             }
           ],
           "correctAnswer": "C",
@@ -4106,13 +4106,13 @@
           ],
           "options": [
             {
-              "text": "for"
+              "text": "at"
             },
             {
               "text": "in"
             },
             {
-              "text": "at"
+              "text": "for"
             },
             {
               "text": "on"
@@ -4129,19 +4129,19 @@
           ],
           "options": [
             {
-              "text": "This allows other teams to reserve the space."
-            },
-            {
               "text": "The restaurant menu has been redesigned."
             },
             {
               "text": "All employees must purchase new laptops."
             },
             {
+              "text": "This allows other teams to reserve the space."
+            },
+            {
               "text": "The demonstration has already been canceled."
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "This chỉ hành động hủy lịch không dùng, giúp nhóm khác đặt phòng; nối mạch văn trực tiếp.",
           "point": 1
         },
@@ -4152,19 +4152,19 @@
           ],
           "options": [
             {
-              "text": "availability"
-            },
-            {
               "text": "availably"
             },
             {
-              "text": "avail"
+              "text": "availability"
             },
             {
               "text": "available"
+            },
+            {
+              "text": "avail"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Be available diễn tả bản ghi có sẵn trên intranet.",
           "point": 1
         },
@@ -4175,19 +4175,19 @@
           ],
           "options": [
             {
-              "text": "preferable"
-            },
-            {
-              "text": "preferably"
+              "text": "preference"
             },
             {
               "text": "prefer"
             },
             {
-              "text": "preference"
+              "text": "preferably"
+            },
+            {
+              "text": "preferable"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Chủ ngữ you cần động từ prefer: màu bạn thích hơn.",
           "point": 1
         },
@@ -4198,13 +4198,13 @@
           ],
           "options": [
             {
-              "text": "approvingly"
+              "text": "approve"
             },
             {
               "text": "approval"
             },
             {
-              "text": "approve"
+              "text": "approvingly"
             },
             {
               "text": "approved"
@@ -4221,9 +4221,6 @@
           ],
           "options": [
             {
-              "text": "After printing starts, however, further changes will incur a fee."
-            },
-            {
               "text": "The notebooks can only be purchased in stores."
             },
             {
@@ -4231,9 +4228,12 @@
             },
             {
               "text": "All logos must be removed before printing."
+            },
+            {
+              "text": "After printing starts, however, further changes will incur a fee."
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Tương phản với chỉnh miễn phí ở giai đoạn proof; khi đã in thì thay đổi phát sinh phí.",
           "point": 1
         },
@@ -4250,13 +4250,13 @@
               "text": "most soon"
             },
             {
-              "text": "soonly"
+              "text": "sooner"
             },
             {
-              "text": "sooner"
+              "text": "soonly"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Sooner phù hợp nhu cầu nhận sớm hơn lịch thường và đối chiếu express delivery.",
           "point": 1
         },
@@ -4267,19 +4267,19 @@
           ],
           "options": [
             {
-              "text": "leads"
-            },
-            {
               "text": "leadership"
             },
             {
               "text": "led"
             },
             {
+              "text": "leads"
+            },
+            {
               "text": "leading"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "An orientation led by... là cụm bị động rút gọn: buổi hướng dẫn do điều phối viên dẫn dắt.",
           "point": 1
         },
@@ -4290,19 +4290,19 @@
           ],
           "options": [
             {
-              "text": "Only weekday afternoons are available."
-            },
-            {
               "text": "We ask that they continue for a minimum of three months."
             },
             {
               "text": "The center has stopped offering reading lessons."
             },
             {
+              "text": "Only weekday afternoons are available."
+            },
+            {
               "text": "All volunteers must buy new textbooks."
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "They tiếp nối volunteers; minimum three months giải thích consistency ở câu sau.",
           "point": 1
         },
@@ -4313,19 +4313,19 @@
           ],
           "options": [
             {
-              "text": "interested"
-            },
-            {
               "text": "interesting"
             },
             {
-              "text": "interest"
+              "text": "interested"
             },
             {
               "text": "interestingly"
+            },
+            {
+              "text": "interest"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Be interested in: quan tâm đến việc tham gia.",
           "point": 1
         },
@@ -4336,10 +4336,10 @@
           ],
           "options": [
             {
-              "text": "unless"
+              "text": "despite"
             },
             {
-              "text": "despite"
+              "text": "unless"
             },
             {
               "text": "whereas"
@@ -4359,19 +4359,19 @@
           ],
           "options": [
             {
-              "text": "except for"
-            },
-            {
-              "text": "along with"
+              "text": "instead of"
             },
             {
               "text": "as of"
             },
             {
-              "text": "instead of"
+              "text": "along with"
+            },
+            {
+              "text": "except for"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "As of July 1 nêu mốc bắt đầu áp dụng.",
           "point": 1
         },
@@ -4382,10 +4382,10 @@
           ],
           "options": [
             {
-              "text": "Packing lines will be permanently closed."
+              "text": "This will give staff an opportunity to ask questions before the change takes effect."
             },
             {
-              "text": "This will give staff an opportunity to ask questions before the change takes effect."
+              "text": "Packing lines will be permanently closed."
             },
             {
               "text": "The old equipment will be sold to visitors."
@@ -4394,7 +4394,7 @@
               "text": "No training materials will be provided."
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "This nối việc review trước hạn với cơ hội hỏi đáp trước ngày áp dụng.",
           "point": 1
         },
@@ -4405,19 +4405,19 @@
           ],
           "options": [
             {
-              "text": "accurately"
+              "text": "accuracy"
             },
             {
               "text": "accurate"
             },
             {
-              "text": "accuracy"
+              "text": "accurately"
             },
             {
               "text": "accurateness"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Trạng từ accurately bổ nghĩa recorded.",
           "point": 1
         },
@@ -4428,19 +4428,19 @@
           ],
           "options": [
             {
-              "text": "cooperate"
+              "text": "cooperatively"
             },
             {
               "text": "cooperative"
             },
             {
-              "text": "cooperatively"
+              "text": "cooperation"
             },
             {
-              "text": "cooperation"
+              "text": "cooperate"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Your + danh từ cooperation: sự hợp tác.",
           "point": 1
         },
@@ -4457,13 +4457,13 @@
               "text": "To introduce a new membership fee"
             },
             {
-              "text": "To explain temporary access arrangements"
+              "text": "To announce a permanent library closure"
             },
             {
-              "text": "To announce a permanent library closure"
+              "text": "To explain temporary access arrangements"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Sửa bậc thềm khiến thư viện thông báo lối vào tạm thời.",
           "point": 1
         },
@@ -4474,19 +4474,19 @@
           ],
           "options": [
             {
-              "text": "It has no book-return facility"
-            },
-            {
               "text": "It is accessible to wheelchair users"
             },
             {
-              "text": "It is open only after normal hours"
+              "text": "It has no book-return facility"
             },
             {
               "text": "It is located inside a workshop room"
+            },
+            {
+              "text": "It is open only after normal hours"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "Văn bản nêu lối này có đường bằng phẳng và phù hợp xe lăn.",
           "point": 1
         },
@@ -4497,9 +4497,6 @@
           ],
           "options": [
             {
-              "text": "To coordinate an office visit"
-            },
-            {
               "text": "To complain about a transport service"
             },
             {
@@ -4507,9 +4504,12 @@
             },
             {
               "text": "To cancel a staff demonstration"
+            },
+            {
+              "text": "To coordinate an office visit"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Email xác nhận số người, lịch và chỗ đỗ cho chuyến tham quan chi nhánh.",
           "point": 1
         },
@@ -4520,19 +4520,19 @@
           ],
           "options": [
             {
-              "text": "The minibus will remain overnight"
+              "text": "Visitors cannot use the main road"
             },
             {
-              "text": "Visitors cannot use the main road"
+              "text": "Some equipment must be unloaded"
             },
             {
               "text": "The customer service area is closed"
             },
             {
-              "text": "Some equipment must be unloaded"
+              "text": "The minibus will remain overnight"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "Một người mang thiết bị trình diễn nên cần dỡ đồ gần cửa.",
           "point": 1
         },
@@ -4543,19 +4543,19 @@
           ],
           "options": [
             {
-              "text": "A new bicycle seat"
-            },
-            {
-              "text": "Unlimited major repairs"
-            },
-            {
               "text": "Chain cleaning"
             },
             {
               "text": "Replacement of all worn parts"
+            },
+            {
+              "text": "A new bicycle seat"
+            },
+            {
+              "text": "Unlimited major repairs"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Danh sách dịch vụ có chain cleaning; phụ tùng thay thế tính riêng.",
           "point": 1
         },
@@ -4566,19 +4566,19 @@
           ],
           "options": [
             {
-              "text": "Before issuing a service voucher"
-            },
-            {
-              "text": "Before installing a part costing over $15"
-            },
-            {
               "text": "Before adjusting tire pressure"
             },
             {
               "text": "Before accepting any weekday booking"
+            },
+            {
+              "text": "Before issuing a service voucher"
+            },
+            {
+              "text": "Before installing a part costing over $15"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Xưởng liên hệ xin chấp thuận trước khi lắp món trên $15.",
           "point": 1
         },
@@ -4589,19 +4589,19 @@
           ],
           "options": [
             {
-              "text": "It must be used for the same bicycle"
-            },
-            {
-              "text": "It is valid only on Sundays"
-            },
-            {
               "text": "It can be exchanged for $15"
             },
             {
+              "text": "It must be used for the same bicycle"
+            },
+            {
               "text": "It is valid for one year"
+            },
+            {
+              "text": "It is valid only on Sundays"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Voucher kiểm tra áp suất miễn phí chỉ dùng cho chính chiếc xe đó trong tháng sau.",
           "point": 1
         },
@@ -4612,19 +4612,19 @@
           ],
           "options": [
             {
-              "text": "People who have never entered a formula"
+              "text": "People with some spreadsheet experience"
             },
             {
-              "text": "Only professional software developers"
+              "text": "People who have never entered a formula"
             },
             {
               "text": "Students seeking a general computing degree"
             },
             {
-              "text": "People with some spreadsheet experience"
+              "text": "Only professional software developers"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "A",
           "explanation": "Yêu cầu đã biết công thức và sắp xếp dữ liệu, muốn cải thiện báo cáo.",
           "point": 1
         },
@@ -4638,16 +4638,16 @@
               "text": "Visit a nearby cafe as a class"
             },
             {
-              "text": "Take a formal certification exam"
+              "text": "Prepare a report using sample sales data"
             },
             {
-              "text": "Prepare a report using sample sales data"
+              "text": "Take a formal certification exam"
             },
             {
               "text": "Install the instructor's software"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Buổi chiều tạo báo cáo với bộ dữ liệu bán hàng và nhận phản hồi cá nhân.",
           "point": 1
         },
@@ -4658,19 +4658,19 @@
           ],
           "options": [
             {
-              "text": "Pay for an additional lunch"
+              "text": "Bring a printed certificate"
+            },
+            {
+              "text": "Register on the morning of the course"
             },
             {
               "text": "Make arrangements in advance"
             },
             {
-              "text": "Bring a printed certificate"
-            },
-            {
-              "text": "Register on the morning of the course"
+              "text": "Pay for an additional lunch"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Laptop cho mượn có giới hạn và cần prior arrangement.",
           "point": 1
         },
@@ -4681,19 +4681,19 @@
           ],
           "options": [
             {
+              "text": "It increases the length of the cable"
+            },
+            {
               "text": "It helps avoid glare on a screen"
             },
             {
               "text": "It makes the lamp easier to pack"
             },
             {
-              "text": "It increases the length of the cable"
-            },
-            {
               "text": "It switches the lamp off automatically"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Có thể hướng ánh sáng vào sổ mà không gây phản chiếu lên màn hình.",
           "point": 1
         },
@@ -4704,13 +4704,13 @@
           ],
           "options": [
             {
-              "text": "The base was too light to be stable"
-            },
-            {
               "text": "One brightness setting did not work"
             },
             {
               "text": "The delivery arrived late"
+            },
+            {
+              "text": "The base was too light to be stable"
             },
             {
               "text": "The cable did not reach the preferred outlet"
@@ -4727,19 +4727,19 @@
           ],
           "options": [
             {
-              "text": "The lamp had no brightness controls"
-            },
-            {
-              "text": "The packaging was mostly plastic"
-            },
-            {
               "text": "The cable length was correctly described"
             },
             {
               "text": "The product was unsuitable for small desks"
+            },
+            {
+              "text": "The lamp had no brightness controls"
+            },
+            {
+              "text": "The packaging was mostly plastic"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Người mua thừa nhận mô tả chiều dài dây là chính xác, bản thân chưa kiểm tra.",
           "point": 1
         },
@@ -4776,10 +4776,10 @@
               "text": "An expected disposal date"
             },
             {
-              "text": "The purchase price of each item"
+              "text": "A client's personal address"
             },
             {
-              "text": "A client's personal address"
+              "text": "The purchase price of each item"
             },
             {
               "text": "The name of a recycling company"
@@ -4799,10 +4799,10 @@
               "text": "Leave them unlabeled for two weeks"
             },
             {
-              "text": "Donate them directly to the art school"
+              "text": "Place them near the reception printer"
             },
             {
-              "text": "Place them near the reception printer"
+              "text": "Donate them directly to the art school"
             },
             {
               "text": "Arrange secure disposal through the administrator"
@@ -4819,19 +4819,19 @@
           ],
           "options": [
             {
+              "text": "A successful trial period"
+            },
+            {
               "text": "A plan to move all stalls indoors"
             },
             {
               "text": "A shortage of cleaning staff"
             },
             {
-              "text": "A successful trial period"
-            },
-            {
               "text": "A reduction in daytime bus services"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Thử nghiệm sáu tuần thu hút dân văn phòng tốt nên mở muộn thường xuyên.",
           "point": 1
         },
@@ -4845,16 +4845,16 @@
               "text": "Businesses near the central square"
             },
             {
-              "text": "Fish stalls"
+              "text": "Every independent shop"
             },
             {
               "text": "All food stalls"
             },
             {
-              "text": "Every independent shop"
+              "text": "Fish stalls"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Các quầy cá tiếp tục đóng lúc 5 giờ để giữ lịch giao và vệ sinh.",
           "point": 1
         },
@@ -4865,19 +4865,19 @@
           ],
           "options": [
             {
-              "text": "The extended schedule will be evaluated"
-            },
-            {
-              "text": "The market will double in size"
-            },
-            {
               "text": "All Thursday trading will stop"
             },
             {
               "text": "The fish stalls will close permanently"
+            },
+            {
+              "text": "The extended schedule will be evaluated"
+            },
+            {
+              "text": "The market will double in size"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Ban tổ chức xem doanh thu và phản hồi trước khi cân nhắc thêm ngày mở tối.",
           "point": 1
         },
@@ -4888,19 +4888,19 @@
           ],
           "options": [
             {
-              "text": "Mara Ellis"
-            },
-            {
-              "text": "The visitor-pass coordinator"
+              "text": "Omar Dean"
             },
             {
               "text": "A representative from main reception"
             },
             {
-              "text": "Omar Dean"
+              "text": "Mara Ellis"
+            },
+            {
+              "text": "The visitor-pass coordinator"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "A",
           "explanation": "Lịch 9:20–10:10 ghi Omar Dean.",
           "point": 1
         },
@@ -4911,19 +4911,19 @@
           ],
           "options": [
             {
+              "text": "A two-page summary"
+            },
+            {
               "text": "A visitor-pass application"
             },
             {
               "text": "All previous group presentations"
             },
             {
-              "text": "A two-page summary"
-            },
-            {
               "text": "The complete research report"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Cần đọc bản tóm tắt hai trang được email ngày 8 tháng 9.",
           "point": 1
         },
@@ -4934,19 +4934,19 @@
           ],
           "options": [
             {
+              "text": "A new location for main reception"
+            },
+            {
               "text": "All clients attending the workshop"
             },
             {
               "text": "Two changes suitable for a short trial"
             },
             {
-              "text": "A new location for main reception"
-            },
-            {
               "text": "The total cost of building repairs"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "C",
           "explanation": "Hoạt động chọn hai thay đổi có thể thử trong tháng tới.",
           "point": 1
         },
@@ -4957,19 +4957,19 @@
           ],
           "options": [
             {
-              "text": "A charge based on ten participants"
+              "text": "An increase in the session duration"
             },
             {
-              "text": "A refund for a canceled course"
+              "text": "A charge based on ten participants"
             },
             {
               "text": "A change to the training language"
             },
             {
-              "text": "An increase in the session duration"
+              "text": "A refund for a canceled course"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Hóa đơn ghi 12 nhưng thực tế có 10 người tham dự.",
           "point": 1
         },
@@ -4980,19 +4980,19 @@
           ],
           "options": [
             {
-              "text": "The trainer arrived late"
-            },
-            {
-              "text": "All participants were beginners"
-            },
-            {
               "text": "The original contract had expired"
             },
             {
+              "text": "The trainer arrived late"
+            },
+            {
               "text": "He provided sufficient advance notice"
+            },
+            {
+              "text": "All participants were beginners"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Đã thông báo trước 4 ngày làm việc, vượt yêu cầu tối thiểu 2 ngày.",
           "point": 1
         },
@@ -5003,19 +5003,19 @@
           ],
           "options": [
             {
-              "text": "The instructor omitted all client examples"
+              "text": "The materials arrived too late"
             },
             {
               "text": "The course was too long for the participants"
             },
             {
-              "text": "The role-play activities were useful"
+              "text": "The instructor omitted all client examples"
             },
             {
-              "text": "The materials arrived too late"
+              "text": "The role-play activities were useful"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Đồng nghiệp thấy bài đóng vai phù hợp với cuộc gọi khách hàng.",
           "point": 1
         },
@@ -5026,19 +5026,19 @@
           ],
           "options": [
             {
-              "text": "A group requiring unlimited meeting-room use"
-            },
-            {
-              "text": "Someone needing a workspace occasionally"
-            },
-            {
               "text": "A company requiring a permanent private office"
             },
             {
+              "text": "A group requiring unlimited meeting-room use"
+            },
+            {
               "text": "Someone storing equipment at a desk overnight"
+            },
+            {
+              "text": "Someone needing a workspace occasionally"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Gói dành cho người chỉ cần chỗ làm vài ngày mỗi tháng.",
           "point": 1
         },
@@ -5049,9 +5049,6 @@
           ],
           "options": [
             {
-              "text": "They expire"
-            },
-            {
               "text": "They are automatically refunded"
             },
             {
@@ -5059,9 +5056,12 @@
             },
             {
               "text": "They are carried into the following month"
+            },
+            {
+              "text": "They expire"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "D",
           "explanation": "Unused visits cannot be carried forward: lượt chưa dùng hết hạn sau kỳ.",
           "point": 1
         },
@@ -5095,19 +5095,19 @@
           ],
           "options": [
             {
-              "text": "Purchase a personal printer"
-            },
-            {
-              "text": "Pay for a permanent locker"
-            },
-            {
               "text": "Complete an online orientation"
             },
             {
+              "text": "Purchase a personal printer"
+            },
+            {
               "text": "Rent a private office"
+            },
+            {
+              "text": "Pay for a permanent locker"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Hoàn thành hướng dẫn trực tuyến rồi nhân viên mới kích hoạt thẻ.",
           "point": 1
         },
@@ -5118,9 +5118,6 @@
           ],
           "options": [
             {
-              "text": "A food-safety inspection"
-            },
-            {
               "text": "A first-aid course"
             },
             {
@@ -5128,9 +5125,12 @@
             },
             {
               "text": "An outdoor sports competition"
+            },
+            {
+              "text": "A food-safety inspection"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "Tên khóa Practical First Aid và nội dung xử lý tai nạn nơi làm việc.",
           "point": 1
         },
@@ -5141,19 +5141,19 @@
           ],
           "options": [
             {
-              "text": "Attendance for the whole session"
+              "text": "Completion of an online examination"
             },
             {
-              "text": "A separate registration fee"
+              "text": "Attendance for the whole session"
             },
             {
               "text": "Previous medical employment"
             },
             {
-              "text": "Completion of an online examination"
+              "text": "A separate registration fee"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "B",
           "explanation": "Chứng nhận dành cho người học trọn buổi.",
           "point": 1
         },
@@ -5164,19 +5164,19 @@
           ],
           "options": [
             {
-              "text": "$210"
+              "text": "$189"
             },
             {
-              "text": "$175"
+              "text": "$210"
             },
             {
               "text": "$231"
             },
             {
-              "text": "$189"
+              "text": "$175"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "A",
           "explanation": "6 × $35 = $210; giảm 10% còn $189.",
           "point": 1
         },
@@ -5187,19 +5187,19 @@
           ],
           "options": [
             {
-              "text": "Whether participants under sixteen are accepted"
-            },
-            {
               "text": "Whether certificates can be sent before attendance"
             },
             {
-              "text": "Whether she can submit all names together"
+              "text": "Whether participants under sixteen are accepted"
             },
             {
               "text": "Whether the course can start in the evening"
+            },
+            {
+              "text": "Whether she can submit all names together"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Email hỏi đăng ký riêng từng người hay gửi danh sách chung.",
           "point": 1
         },
@@ -5210,19 +5210,19 @@
           ],
           "options": [
             {
-              "text": "The participant cannot read the supplied materials"
-            },
-            {
-              "text": "A knee injury may affect practice activities"
-            },
-            {
               "text": "The participant must leave before noon"
             },
             {
+              "text": "The participant cannot read the supplied materials"
+            },
+            {
               "text": "The participant is below the minimum age"
+            },
+            {
+              "text": "A knee injury may affect practice activities"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Một đồng nghiệp bị chấn thương đầu gối nên có thể cần tư thế thực hành điều chỉnh.",
           "point": 1
         },
@@ -5233,19 +5233,19 @@
           ],
           "options": [
             {
-              "text": "The customer"
-            },
-            {
-              "text": "The delivery driver"
+              "text": "The customer's employer"
             },
             {
               "text": "The manufacturer in every case"
             },
             {
-              "text": "The customer's employer"
+              "text": "The customer"
+            },
+            {
+              "text": "The delivery driver"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Chính sách quy định khách chịu phí trả hàng tiêu chuẩn.",
           "point": 1
         },
@@ -5259,10 +5259,10 @@
               "text": "He is returning a custom-made shelf"
             },
             {
-              "text": "He has used the item for thirty days"
+              "text": "He is leaving on a business trip"
             },
             {
-              "text": "He is leaving on a business trip"
+              "text": "He has used the item for thirty days"
             },
             {
               "text": "An incorrect item was delivered"
@@ -5279,19 +5279,19 @@
           ],
           "options": [
             {
-              "text": "Repair of a damaged shelf"
-            },
-            {
-              "text": "A store credit for delivery charges"
+              "text": "A refund for all office furniture"
             },
             {
               "text": "An exchange for the walnut version"
             },
             {
-              "text": "A refund for all office furniture"
+              "text": "A store credit for delivery charges"
+            },
+            {
+              "text": "Repair of a damaged shelf"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Khách nói muốn đổi sang bản walnut nếu còn hàng.",
           "point": 1
         },
@@ -5302,9 +5302,6 @@
           ],
           "options": [
             {
-              "text": "It was delivered more than thirty days ago"
-            },
-            {
               "text": "It was a standard catalog item"
             },
             {
@@ -5312,9 +5309,12 @@
             },
             {
               "text": "It arrived with a damaged surface"
+            },
+            {
+              "text": "It was delivered more than thirty days ago"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "Marcus phân biệt shelves làm riêng với organizer hàng catalog.",
           "point": 1
         },
@@ -5325,19 +5325,19 @@
           ],
           "options": [
             {
-              "text": "Stock availability"
-            },
-            {
-              "text": "The color of his original packaging"
-            },
-            {
               "text": "Approval from his employer"
             },
             {
               "text": "His willingness to buy custom shelves"
+            },
+            {
+              "text": "Stock availability"
+            },
+            {
+              "text": "The color of his original packaging"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Chính sách nêu exchanges depend on stock availability.",
           "point": 1
         },
@@ -5348,13 +5348,13 @@
           ],
           "options": [
             {
+              "text": "Designing a new theatre building"
+            },
+            {
               "text": "Teaching weekly painting classes"
             },
             {
               "text": "Managing all center finances"
-            },
-            {
-              "text": "Designing a new theatre building"
             },
             {
               "text": "Updating event listings"
@@ -5374,16 +5374,16 @@
               "text": "Managing a professional art gallery"
             },
             {
-              "text": "Working as a theatre lighting engineer"
+              "text": "Handling bookings at a sports center"
             },
             {
-              "text": "Handling bookings at a sports center"
+              "text": "Working as a theatre lighting engineer"
             },
             {
               "text": "Teaching office software full time"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "B",
           "explanation": "Sofia làm lễ tân trung tâm thể thao, xử lý đặt chỗ và khách.",
           "point": 1
         },
@@ -5394,19 +5394,19 @@
           ],
           "options": [
             {
-              "text": "She submitted her application after the deadline"
+              "text": "Her current employer refused to change her hours"
             },
             {
-              "text": "She has a family commitment on the original date"
+              "text": "She submitted her application after the deadline"
             },
             {
               "text": "The center is closed throughout August 20"
             },
             {
-              "text": "Her current employer refused to change her hours"
+              "text": "She has a family commitment on the original date"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Email ứng tuyển nêu sự kiện gia đình ngày 20, có thể đến ngày 21.",
           "point": 1
         },
@@ -5420,13 +5420,13 @@
               "text": "Details of two referees"
             },
             {
-              "text": "A completed event listing"
+              "text": "A certificate from an arts venue"
             },
             {
               "text": "Her personal presentation equipment"
             },
             {
-              "text": "A certificate from an arts venue"
+              "text": "A completed event listing"
             }
           ],
           "correctAnswer": "A",
@@ -5440,10 +5440,10 @@
           ],
           "options": [
             {
-              "text": "It requires a portfolio prepared in advance"
+              "text": "It will be completed at the sports center"
             },
             {
-              "text": "It will be completed at the sports center"
+              "text": "It requires a portfolio prepared in advance"
             },
             {
               "text": "It replaces the need for an interview"
@@ -5469,13 +5469,13 @@
               "text": "Five"
             },
             {
-              "text": "Three"
+              "text": "Two"
             },
             {
-              "text": "Two"
+              "text": "Three"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Từ April 7 đến April 10 là ba đêm, đúng booking summary.",
           "point": 1
         },
@@ -5486,19 +5486,19 @@
           ],
           "options": [
             {
-              "text": "$426"
-            },
-            {
               "text": "$390"
             },
             {
               "text": "$360"
             },
             {
+              "text": "$426"
+            },
+            {
               "text": "$405"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "A",
           "explanation": "3 × $120 + 2 × $15 cho một người = $390; không đỗ xe.",
           "point": 1
         },
@@ -5512,13 +5512,13 @@
               "text": "Free luggage storage"
             },
             {
-              "text": "A guaranteed upgraded room"
+              "text": "Free breakfast on the arrival day"
             },
             {
               "text": "A refund for the first night"
             },
             {
-              "text": "Free breakfast on the arrival day"
+              "text": "A guaranteed upgraded room"
             }
           ],
           "correctAnswer": "A",
@@ -5532,19 +5532,19 @@
           ],
           "options": [
             {
-              "text": "The conference has moved to another city"
-            },
-            {
               "text": "The hotel no longer offers breakfast"
             },
             {
-              "text": "Her train will arrive after check-in time"
+              "text": "The conference has moved to another city"
             },
             {
               "text": "Roadworks have changed the walking route"
+            },
+            {
+              "text": "Her train will arrive after check-in time"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "C",
           "explanation": "Lối trực tiếp đang thi công, đường thay thế mất khoảng 15 phút thay vì 10.",
           "point": 1
         },
@@ -5555,19 +5555,19 @@
           ],
           "options": [
             {
-              "text": "It has been postponed by one day"
+              "text": "It does not require a special check-out arrangement"
             },
             {
               "text": "It requires overnight parking"
             },
             {
-              "text": "It does not require a special check-out arrangement"
+              "text": "It is later than the hotel permits"
             },
             {
-              "text": "It is later than the hotel permits"
+              "text": "It has been postponed by one day"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "A",
           "explanation": "Rời lúc 8 giờ trước hạn check-out11giờ, khách sạn xác nhận không cần xử lý riêng.",
           "point": 1
         },
@@ -5578,16 +5578,16 @@
           ],
           "options": [
             {
-              "text": "Wooden storage cabinets"
+              "text": "Printed paper receipts"
             },
             {
               "text": "Recyclable display boxes"
             },
             {
-              "text": "Printed paper receipts"
+              "text": "Glass beverage bottles"
             },
             {
-              "text": "Glass beverage bottles"
+              "text": "Wooden storage cabinets"
             }
           ],
           "correctAnswer": "B",
@@ -5601,19 +5601,19 @@
           ],
           "options": [
             {
-              "text": "A retailer has increased its order"
-            },
-            {
-              "text": "The first delivery was damaged"
+              "text": "A tax regulation has changed"
             },
             {
               "text": "The supplier has stopped selling smaller quantities"
             },
             {
-              "text": "A tax regulation has changed"
+              "text": "A retailer has increased its order"
+            },
+            {
+              "text": "The first delivery was damaged"
             }
           ],
-          "correctAnswer": "A",
+          "correctAnswer": "C",
           "explanation": "Email nêu nhà bán lẻ tăng đơn nên đổi từ800 lên1000 hộp.",
           "point": 1
         },
@@ -5627,16 +5627,16 @@
               "text": "$900"
             },
             {
-              "text": "$985"
+              "text": "$960"
             },
             {
               "text": "$860"
             },
             {
-              "text": "$960"
+              "text": "$985"
             }
           ],
-          "correctAnswer": "D",
+          "correctAnswer": "B",
           "explanation": "1000 × $0.90 + setup$60 + delivery$0 = $960.",
           "point": 1
         },
@@ -5653,13 +5653,13 @@
               "text": "A shortage of reserved material"
             },
             {
-              "text": "The use of a second printing color"
+              "text": "A change to the box size"
             },
             {
-              "text": "A change to the box size"
+              "text": "The use of a second printing color"
             }
           ],
-          "correctAnswer": "C",
+          "correctAnswer": "D",
           "explanation": "Màu in thứ hai thêm một ngày: từ7 lên8 ngày làm việc.",
           "point": 1
         },
@@ -5673,16 +5673,16 @@
               "text": "The designer must only send the initial file"
             },
             {
-              "text": "Hugo must approve the proof in writing"
-            },
-            {
               "text": "The retailer must publish its promotion"
             },
             {
               "text": "The supplier must receive a tax certificate"
+            },
+            {
+              "text": "Hugo must approve the proof in writing"
             }
           ],
-          "correctAnswer": "B",
+          "correctAnswer": "D",
           "explanation": "Thư trả lời phân biệt nhậnfilechưa đủ; cần chấp thuận proof bằng văn bản.",
           "point": 1
         }
