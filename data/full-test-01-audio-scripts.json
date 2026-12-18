@@ -1,0 +1,191 @@
+[
+  {
+    "name": "full-01-p2.mp3",
+    "part": 2,
+    "ssml": "Part two. Questions seven through thirty one. Listen to each question and the three responses. Choose the best response. Question 7. Where is the revised budget? <break time=\"800ms\"/> A. In the shared finance folder. <break time=\"700ms\"/> B. About twenty dollars. <break time=\"700ms\"/> C. Yes, it was revised.. <break time=\"5s\"/> Question 8. When will the technician arrive? <break time=\"800ms\"/> A. At the front entrance. <break time=\"700ms\"/> B. The new printer works well. <break time=\"700ms\"/> C. Shortly after ten.. <break time=\"5s\"/> Question 9. Who approved the purchase order? <break time=\"800ms\"/> A. By express delivery. <break time=\"700ms\"/> B. Ms. Patel from accounting. <break time=\"700ms\"/> C. We ordered five chairs.. <break time=\"5s\"/> Question 10. Could you cover the reception desk during lunch? <break time=\"800ms\"/> A. Certainly, I am free until one. <break time=\"700ms\"/> B. The desk is made of wood. <break time=\"700ms\"/> C. Lunch was delicious.. <break time=\"5s\"/> Question 11. Why was the afternoon workshop canceled? <break time=\"800ms\"/> A. In the training room. <break time=\"700ms\"/> B. I will cancel my subscription. <break time=\"700ms\"/> C. The instructor missed her flight.. <break time=\"5s\"/> Question 12. Do we have to print all fifty copies? <break time=\"800ms\"/> A. I took the express train. <break time=\"700ms\"/> B. No, most participants prefer a digital version. <break time=\"700ms\"/> C. It costs fifty dollars.. <break time=\"5s\"/> Question 13. Which entrance should delivery drivers use? <break time=\"800ms\"/> A. The one behind the warehouse. <break time=\"700ms\"/> B. They deliver fresh fruit. <break time=\"700ms\"/> C. Before the end of the month.. <break time=\"5s\"/> Question 14. How often do you update the inventory? <break time=\"800ms\"/> A. We have three in stock. <break time=\"700ms\"/> B. It is on the top shelf. <break time=\"700ms\"/> C. Every Friday afternoon.. <break time=\"5s\"/> Question 15. The conference room is already booked, is it not? <break time=\"800ms\"/> A. She is a conference speaker. <break time=\"700ms\"/> B. Let us use the smaller meeting room. <break time=\"700ms\"/> C. A book about architecture.. <break time=\"5s\"/> Question 16. Would you like me to email the draft or bring a paper copy? <break time=\"800ms\"/> A. An email would be more convenient. <break time=\"700ms\"/> B. No, the printer is new. <break time=\"700ms\"/> C. At the downtown branch.. <break time=\"5s\"/> Question 17. How long does the safety inspection take? <break time=\"800ms\"/> A. Every six months. <break time=\"700ms\"/> B. The building is very tall. <break time=\"700ms\"/> C. Usually about forty minutes.. <break time=\"5s\"/> Question 18. Has the supplier confirmed our shipment? <break time=\"800ms\"/> A. The address is correct. <break time=\"700ms\"/> B. Not yet; I will call them now. <break time=\"700ms\"/> C. There are six boxes.. <break time=\"5s\"/> Question 19. Where can I leave my visitor badge? <break time=\"800ms\"/> A. Please return it to security. <break time=\"700ms\"/> B. I visited last summer. <break time=\"700ms\"/> C. That is a useful suggestion.. <break time=\"5s\"/> Question 20. Are you taking the shuttle to the exhibition? <break time=\"800ms\"/> A. The exhibit opens at nine. <break time=\"700ms\"/> B. Take the next left. <break time=\"700ms\"/> C. Actually, I am cycling there.. <break time=\"5s\"/> Question 21. Why don't we extend the application deadline? <break time=\"800ms\"/> A. The line is already long. <break time=\"700ms\"/> B. That would give more people time to apply. <break time=\"700ms\"/> C. He has a direct extension.. <break time=\"5s\"/> Question 22. Who is responsible for maintaining the website? <break time=\"800ms\"/> A. Our new communications assistant. <break time=\"700ms\"/> B. The site is easy to navigate. <break time=\"700ms\"/> C. It should be ready tomorrow.. <break time=\"5s\"/> Question 23. Can these samples be sent overnight? <break time=\"800ms\"/> A. They are made of cotton. <break time=\"700ms\"/> B. I slept well last night. <break time=\"700ms\"/> C. Only if we place the order before three.. <break time=\"5s\"/> Question 24. Is the museum within walking distance? <break time=\"800ms\"/> A. I enjoyed the new exhibit. <break time=\"700ms\"/> B. Yes, just two blocks from here. <break time=\"700ms\"/> C. It closes on Mondays.. <break time=\"5s\"/> Question 25. What should I include in the expense report? <break time=\"800ms\"/> A. All receipts from your business trip. <break time=\"700ms\"/> B. I reported it yesterday. <break time=\"700ms\"/> C. The trip takes two hours.. <break time=\"5s\"/> Question 26. Did you manage to repair the projector? <break time=\"800ms\"/> A. The manager is away. <break time=\"700ms\"/> B. Project proposals are due Friday. <break time=\"700ms\"/> C. It needed a replacement cable.. <break time=\"5s\"/> Question 27. How many guests have registered so far? <break time=\"800ms\"/> A. Since early June. <break time=\"700ms\"/> B. Just over eighty. <break time=\"700ms\"/> C. At the registration counter.. <break time=\"5s\"/> Question 28. Should we reschedule the site visit? <break time=\"800ms\"/> A. Let us check the weather forecast first. <break time=\"700ms\"/> B. The site has several pages. <break time=\"700ms\"/> C. Your schedule is on the desk.. <break time=\"5s\"/> Question 29. What time is the final train to Oakville? <break time=\"800ms\"/> A. It leaves from platform four. <break time=\"700ms\"/> B. I prefer traveling by train. <break time=\"700ms\"/> C. I can check the timetable for you.. <break time=\"5s\"/> Question 30. Would you mind reviewing this translation? <break time=\"800ms\"/> A. I translated it into French. <break time=\"700ms\"/> B. Of course not; send it to me. <break time=\"700ms\"/> C. The review was positive.. <break time=\"5s\"/> Question 31. We are nearly out of shipping labels. <break time=\"800ms\"/> A. I will request another box. <break time=\"700ms\"/> B. The ship arrives next week. <break time=\"700ms\"/> C. The label is blue.. <break time=\"5s\"/>"
+  },
+  {
+    "name": "full-01-p3-01.mp3",
+    "part": 3,
+    "text": "Questions 32 through 34. Speaker one: I booked a service appointment for the office printer at eleven, but the engineer can come at nine instead. Speaker two: That is better. We need to print the board reports before noon. Speaker one: Could you let reception know and clear the paper trays? Speaker two: Yes. I will put a notice on the printer so no one starts a large job.",
+    "start": 32,
+    "end": 34,
+    "ssml": "Questions 32 through 34. Speaker one: I booked a service appointment for the office printer at eleven, but the engineer can come at nine instead. Speaker two: That is better. We need to print the board reports before noon. Speaker one: Could you let reception know and clear the paper trays? Speaker two: Yes. I will put a notice on the printer so no one starts a large job. <break time=\"1s\"/> Number 32. What are the speakers discussing? <break time=\"15s\"/> Number 33. Why is the earlier time preferable? <break time=\"15s\"/> Number 34. What will the second speaker do? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-02.mp3",
+    "part": 3,
+    "text": "Questions 35 through 37. Speaker one: Hello, I ordered six ergonomic chairs, but only four arrived this morning. Speaker two: I am sorry. The other two are coming from our western depot tomorrow. Speaker one: Our training session starts at eight. Can they arrive before then? Speaker two: I can arrange delivery at seven thirty, and there will be no extra charge.",
+    "start": 35,
+    "end": 37,
+    "ssml": "Questions 35 through 37. Speaker one: Hello, I ordered six ergonomic chairs, but only four arrived this morning. Speaker two: I am sorry. The other two are coming from our western depot tomorrow. Speaker one: Our training session starts at eight. Can they arrive before then? Speaker two: I can arrange delivery at seven thirty, and there will be no extra charge. <break time=\"1s\"/> Number 35. What problem does the customer report? <break time=\"15s\"/> Number 36. Where are the remaining items? <break time=\"15s\"/> Number 37. What does the representative offer? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-03.mp3",
+    "part": 3,
+    "text": "Questions 38 through 40. Speaker one: The new cafe near the station wants us to design its opening poster. Speaker two: Do they already have photographs? Speaker one: Yes, but the owner asked for a simpler layout than our first draft. She wants the opening date much larger. Speaker two: I can revise it this afternoon. Please ask her to send the final menu prices before two.",
+    "start": 38,
+    "end": 40,
+    "ssml": "Questions 38 through 40. Speaker one: The new cafe near the station wants us to design its opening poster. Speaker two: Do they already have photographs? Speaker one: Yes, but the owner asked for a simpler layout than our first draft. She wants the opening date much larger. Speaker two: I can revise it this afternoon. Please ask her to send the final menu prices before two. <break time=\"1s\"/> Number 38. Where do the speakers most likely work? <break time=\"15s\"/> Number 39. What change has the owner requested? <break time=\"15s\"/> Number 40. What information is still needed? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-04.mp3",
+    "part": 3,
+    "text": "Questions 41 through 43. Speaker one: Have you tried the employee bicycle program? Speaker two: Not yet. I live close enough to cycle, but I do not have a safe place to leave a bicycle. Speaker one: They installed secure racks behind the north building last week. You can request a locker key from facilities. Speaker two: In that case, I will sign up before Friday. The registration fee is reduced until then.",
+    "start": 41,
+    "end": 43,
+    "ssml": "Questions 41 through 43. Speaker one: Have you tried the employee bicycle program? Speaker two: Not yet. I live close enough to cycle, but I do not have a safe place to leave a bicycle. Speaker one: They installed secure racks behind the north building last week. You can request a locker key from facilities. Speaker two: In that case, I will sign up before Friday. The registration fee is reduced until then. <break time=\"1s\"/> Number 41. What has discouraged the second speaker from cycling? <break time=\"15s\"/> Number 42. What improvement does the first speaker mention? <break time=\"15s\"/> Number 43. Why will the second speaker register before Friday? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-05.mp3",
+    "part": 3,
+    "text": "Questions 44 through 46. Speaker one: Our software training is moving online next month. Speaker two: Will we still receive the workbook? I find printed examples useful. Speaker one: Yes. We will mail it to the address on your registration form. The instructor will also offer a short practice session the day before the course. Speaker two: Great. I will attend that session to check my microphone.",
+    "start": 44,
+    "end": 46,
+    "ssml": "Questions 44 through 46. Speaker one: Our software training is moving online next month. Speaker two: Will we still receive the workbook? I find printed examples useful. Speaker one: Yes. We will mail it to the address on your registration form. The instructor will also offer a short practice session the day before the course. Speaker two: Great. I will attend that session to check my microphone. <break time=\"1s\"/> Number 44. What change is being announced? <break time=\"15s\"/> Number 45. How will participants receive the workbook? <break time=\"15s\"/> Number 46. Why does the second speaker want to join the practice session? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-06.mp3",
+    "part": 3,
+    "text": "Questions 47 through 49. Speaker one: We have three rooms available for your seminar. The Cedar Room holds forty people, the Maple Room holds sixty, and the Willow Room holds ninety. Speaker two: We expect fifty five guests, and we do not want to pay for unused space. Speaker one: The Maple Room should suit you. It has a projector, but catering must be booked separately. Speaker two: Please reserve it and send me the catering menu.",
+    "start": 47,
+    "end": 49,
+    "ssml": "Questions 47 through 49. Speaker one: We have three rooms available for your seminar. The Cedar Room holds forty people, the Maple Room holds sixty, and the Willow Room holds ninety. Speaker two: We expect fifty five guests, and we do not want to pay for unused space. Speaker one: The Maple Room should suit you. It has a projector, but catering must be booked separately. Speaker two: Please reserve it and send me the catering menu. <break time=\"1s\"/> Number 47. What is the second speaker planning? <break time=\"15s\"/> Number 48. Which room best meets the group's needs? <break time=\"15s\"/> Number 49. What does the second speaker ask to receive? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-07.mp3",
+    "part": 3,
+    "text": "Questions 50 through 52. Speaker one: I see your flight to the supplier's factory is on Tuesday. Have you booked a hotel? Speaker two: Yes, but I booked only two nights. The supplier has added a demonstration on Friday morning. Speaker one: Then you will need another night. I can contact the travel desk. Speaker two: Thank you. Please keep the same hotel; it is within walking distance of the factory.",
+    "start": 50,
+    "end": 52,
+    "ssml": "Questions 50 through 52. Speaker one: I see your flight to the supplier's factory is on Tuesday. Have you booked a hotel? Speaker two: Yes, but I booked only two nights. The supplier has added a demonstration on Friday morning. Speaker one: Then you will need another night. I can contact the travel desk. Speaker two: Thank you. Please keep the same hotel; it is within walking distance of the factory. <break time=\"1s\"/> Number 50. Why does the travel arrangement need to change? <break time=\"15s\"/> Number 51. What will the first speaker arrange? <break time=\"15s\"/> Number 52. Why does the traveler prefer the current hotel? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-08.mp3",
+    "part": 3,
+    "text": "Questions 53 through 55. Speaker one: The client liked the sample packaging, especially the recycled material. Speaker two: Good. Did she approve the blue lettering? Speaker one: She prefers dark green because the blue looks faint on the brown cardboard. Speaker two: That is an easy change. I will send an updated proof this morning. We can begin production once she signs it.",
+    "start": 53,
+    "end": 55,
+    "ssml": "Questions 53 through 55. Speaker one: The client liked the sample packaging, especially the recycled material. Speaker two: Good. Did she approve the blue lettering? Speaker one: She prefers dark green because the blue looks faint on the brown cardboard. Speaker two: That is an easy change. I will send an updated proof this morning. We can begin production once she signs it. <break time=\"1s\"/> Number 53. What feature did the client like? <break time=\"15s\"/> Number 54. Why is a color change requested? <break time=\"15s\"/> Number 55. What must happen before production starts? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-09.mp3",
+    "part": 3,
+    "text": "Questions 56 through 58. Speaker one: I cannot find my reservation for the six o'clock cooking class. Speaker two: Let me check your confirmation email. It says Wednesday the twelfth, but today is Tuesday. Speaker one: Oh, I put the wrong date in my calendar. Are there any spaces tonight? Speaker two: There is one cancellation. I can transfer your booking, but tonight's class focuses on baking rather than noodles. Speaker one: That sounds interesting. Please go ahead.",
+    "start": 56,
+    "end": 58,
+    "ssml": "Questions 56 through 58. Speaker one: I cannot find my reservation for the six o'clock cooking class. Speaker two: Let me check your confirmation email. It says Wednesday the twelfth, but today is Tuesday. Speaker one: Oh, I put the wrong date in my calendar. Are there any spaces tonight? Speaker two: There is one cancellation. I can transfer your booking, but tonight's class focuses on baking rather than noodles. Speaker one: That sounds interesting. Please go ahead. <break time=\"1s\"/> Number 56. What mistake has the customer made? <break time=\"15s\"/> Number 57. Why can the booking be transferred? <break time=\"15s\"/> Number 58. What will the customer learn tonight? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-10.mp3",
+    "part": 3,
+    "text": "Questions 59 through 61. Speaker one: The community center asked us to sponsor its autumn employment fair. Speaker two: Could we send recruiters instead of just donating money? Speaker one: Yes. They have offered us a booth beside the main entrance. Speaker two: Excellent. Ask human resources to prepare a list of vacancies. We should also bring brochures about our apprenticeship program.",
+    "start": 59,
+    "end": 61,
+    "ssml": "Questions 59 through 61. Speaker one: The community center asked us to sponsor its autumn employment fair. Speaker two: Could we send recruiters instead of just donating money? Speaker one: Yes. They have offered us a booth beside the main entrance. Speaker two: Excellent. Ask human resources to prepare a list of vacancies. We should also bring brochures about our apprenticeship program. <break time=\"1s\"/> Number 59. What event are the speakers discussing? <break time=\"15s\"/> Number 60. Where will the company's booth be located? <break time=\"15s\"/> Number 61. What will human resources be asked to prepare? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-11.mp3",
+    "part": 3,
+    "text": "Questions 62 through 64. Speaker one: Our rooftop garden proposal passed the first review. Speaker two: That is encouraging. Do we still need approval from building management? Speaker one: Yes, and they want a report on the roof's weight limit. A structural engineer will visit on Thursday. Speaker two: I will join the visit and bring the planting plan. We may need lighter containers.",
+    "start": 62,
+    "end": 64,
+    "ssml": "Questions 62 through 64. Speaker one: Our rooftop garden proposal passed the first review. Speaker two: That is encouraging. Do we still need approval from building management? Speaker one: Yes, and they want a report on the roof's weight limit. A structural engineer will visit on Thursday. Speaker two: I will join the visit and bring the planting plan. We may need lighter containers. <break time=\"1s\"/> Number 62. What has recently happened? <break time=\"15s\"/> Number 63. What information does building management require? <break time=\"15s\"/> Number 64. What might the speakers change? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-12.mp3",
+    "part": 3,
+    "text": "Questions 65 through 67. Speaker one: Our delivery van is due for a battery inspection. Could you book it for Wednesday? Speaker two: The garage has no openings then. They can inspect it on Tuesday afternoon or Thursday morning. Speaker one: Tuesday is our busiest delivery day. Thursday is better. Speaker two: I will book the first appointment. Could you arrange a temporary van for the morning route? Speaker one: I will ask the rental agency.",
+    "start": 65,
+    "end": 67,
+    "ssml": "Questions 65 through 67. Speaker one: Our delivery van is due for a battery inspection. Could you book it for Wednesday? Speaker two: The garage has no openings then. They can inspect it on Tuesday afternoon or Thursday morning. Speaker one: Tuesday is our busiest delivery day. Thursday is better. Speaker two: I will book the first appointment. Could you arrange a temporary van for the morning route? Speaker one: I will ask the rental agency. <break time=\"1s\"/> Number 65. What does the van need? <break time=\"15s\"/> Number 66. When will the garage inspect the van? <break time=\"15s\"/> Number 67. What will the first speaker do next? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p3-13.mp3",
+    "part": 3,
+    "text": "Questions 68 through 70. Speaker one: We have received twenty applications for the translation internship. Speaker two: Have the candidates completed the language exercise? Speaker one: Eighteen have. The remaining two requested extra time because of technical problems. Speaker two: Give them until noon tomorrow. Then send the completed exercises to the evaluation team without the candidates' names. Speaker one: Understood. I will number each submission instead.",
+    "start": 68,
+    "end": 70,
+    "ssml": "Questions 68 through 70. Speaker one: We have received twenty applications for the translation internship. Speaker two: Have the candidates completed the language exercise? Speaker one: Eighteen have. The remaining two requested extra time because of technical problems. Speaker two: Give them until noon tomorrow. Then send the completed exercises to the evaluation team without the candidates' names. Speaker one: Understood. I will number each submission instead. <break time=\"1s\"/> Number 68. How many candidates have completed the exercise? <break time=\"15s\"/> Number 69. Why was more time requested? <break time=\"15s\"/> Number 70. How will the submissions be identified? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-01.mp3",
+    "part": 4,
+    "text": "Questions 71 through 73. Good morning, passengers. The eight fifteen service to Lakeford will depart from platform six instead of platform three because of track maintenance. The train will still leave on time. Please follow the yellow signs to the eastern walkway. Staff members wearing orange jackets are available to assist anyone with heavy luggage.",
+    "start": 71,
+    "end": 73,
+    "ssml": "Questions 71 through 73. Good morning, passengers. The eight fifteen service to Lakeford will depart from platform six instead of platform three because of track maintenance. The train will still leave on time. Please follow the yellow signs to the eastern walkway. Staff members wearing orange jackets are available to assist anyone with heavy luggage. <break time=\"1s\"/> Number 71. Where is this announcement being made? <break time=\"15s\"/> Number 72. What has changed? <break time=\"15s\"/> Number 73. Who can help passengers with luggage? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-02.mp3",
+    "part": 4,
+    "text": "Questions 74 through 76. Hello, this is Nora from Bellview Dental. I am calling about your checkup on the twenty third. Dr. Lin will be attending a professional conference that morning. We can offer you an appointment at four in the afternoon on the same day or ten the following morning. Please call us by Wednesday to tell us which time you prefer. Your cleaning appointment remains unchanged.",
+    "start": 74,
+    "end": 76,
+    "ssml": "Questions 74 through 76. Hello, this is Nora from Bellview Dental. I am calling about your checkup on the twenty third. Dr. Lin will be attending a professional conference that morning. We can offer you an appointment at four in the afternoon on the same day or ten the following morning. Please call us by Wednesday to tell us which time you prefer. Your cleaning appointment remains unchanged. <break time=\"1s\"/> Number 74. Who is most likely leaving this message? <break time=\"15s\"/> Number 75. Why is a schedule change necessary? <break time=\"15s\"/> Number 76. What is the listener asked to do? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-03.mp3",
+    "part": 4,
+    "text": "Questions 77 through 79. Welcome to the Harrington Museum. Today's guided architecture tour starts at eleven in the central courtyard. Normally, the tour includes the west wing, but that area is closed while lighting is replaced. Instead, visitors will see our newly restored reading room. The tour is included in your admission ticket, but places are limited. Please collect a numbered pass at the information desk.",
+    "start": 77,
+    "end": 79,
+    "ssml": "Questions 77 through 79. Welcome to the Harrington Museum. Today's guided architecture tour starts at eleven in the central courtyard. Normally, the tour includes the west wing, but that area is closed while lighting is replaced. Instead, visitors will see our newly restored reading room. The tour is included in your admission ticket, but places are limited. Please collect a numbered pass at the information desk. <break time=\"1s\"/> Number 77. What is the announcement mainly about? <break time=\"15s\"/> Number 78. Why will the group not visit the west wing? <break time=\"15s\"/> Number 79. What should interested visitors obtain? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-04.mp3",
+    "part": 4,
+    "text": "Questions 80 through 82. Thank you for attending this staff briefing. Starting next month, employees can work remotely up to two days a week after discussing their schedule with a supervisor. Teams must maintain coverage during core hours from ten until three. This policy does not apply to roles requiring on-site equipment. An updated handbook will be available on the intranet by Friday, and questions can be sent to the human resources mailbox.",
+    "start": 80,
+    "end": 82,
+    "ssml": "Questions 80 through 82. Thank you for attending this staff briefing. Starting next month, employees can work remotely up to two days a week after discussing their schedule with a supervisor. Teams must maintain coverage during core hours from ten until three. This policy does not apply to roles requiring on-site equipment. An updated handbook will be available on the intranet by Friday, and questions can be sent to the human resources mailbox. <break time=\"1s\"/> Number 80. What is the speaker introducing? <break time=\"15s\"/> Number 81. What must teams ensure? <break time=\"15s\"/> Number 82. Where will employees find further details? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-05.mp3",
+    "part": 4,
+    "text": "Questions 83 through 85. You are listening to the Green Streets business report. Local furniture maker Alder Works has opened a repair workshop next to its original showroom. Customers can bring in older Alder tables and chairs for assessment. Simple repairs will be completed within a week. The company hopes the service will reduce waste and create four skilled jobs. Appointments can be reserved online from tomorrow.",
+    "start": 83,
+    "end": 85,
+    "ssml": "Questions 83 through 85. You are listening to the Green Streets business report. Local furniture maker Alder Works has opened a repair workshop next to its original showroom. Customers can bring in older Alder tables and chairs for assessment. Simple repairs will be completed within a week. The company hopes the service will reduce waste and create four skilled jobs. Appointments can be reserved online from tomorrow. <break time=\"1s\"/> Number 83. What new service is described? <break time=\"15s\"/> Number 84. What is one goal of the service? <break time=\"15s\"/> Number 85. How can customers make an appointment? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-06.mp3",
+    "part": 4,
+    "text": "Questions 86 through 88. Hello everyone. Before we start the outdoor photography workshop, please check that you have a charged battery and an empty memory card. Rain is expected after two, so we will photograph the riverside market first and move indoors for editing later. Please do not photograph individual vendors without asking permission. At the end of the session, each participant will choose three images to discuss with the group.",
+    "start": 86,
+    "end": 88,
+    "ssml": "Questions 86 through 88. Hello everyone. Before we start the outdoor photography workshop, please check that you have a charged battery and an empty memory card. Rain is expected after two, so we will photograph the riverside market first and move indoors for editing later. Please do not photograph individual vendors without asking permission. At the end of the session, each participant will choose three images to discuss with the group. <break time=\"1s\"/> Number 86. What kind of session is about to begin? <break time=\"15s\"/> Number 87. Why will the group visit the market first? <break time=\"15s\"/> Number 88. What must participants do before photographing a vendor? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-07.mp3",
+    "part": 4,
+    "text": "Questions 89 through 91. This is a reminder for exhibitors at tomorrow's technology fair. Loading access at the north gate begins at seven. All delivery vehicles must leave by eight thirty so that pedestrian routes are clear before visitors arrive at nine. If you need a power outlet at your stand, contact the event office by six this evening. Requests made tomorrow may not be accommodated.",
+    "start": 89,
+    "end": 91,
+    "ssml": "Questions 89 through 91. This is a reminder for exhibitors at tomorrow's technology fair. Loading access at the north gate begins at seven. All delivery vehicles must leave by eight thirty so that pedestrian routes are clear before visitors arrive at nine. If you need a power outlet at your stand, contact the event office by six this evening. Requests made tomorrow may not be accommodated. <break time=\"1s\"/> Number 89. Who is the intended audience? <break time=\"15s\"/> Number 90. By what time must delivery vehicles leave? <break time=\"15s\"/> Number 91. Why should listeners contact the event office today? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-08.mp3",
+    "part": 4,
+    "text": "Questions 92 through 94. Good afternoon, team. Our customer satisfaction survey shows that clients appreciate our helpful staff but find the order-tracking page confusing. This month, we will simplify the page and add clear delivery estimates. Please send examples of frequently asked questions to the web team by Thursday. We will test the revised page with a small group of customers before releasing it to everyone.",
+    "start": 92,
+    "end": 94,
+    "ssml": "Questions 92 through 94. Good afternoon, team. Our customer satisfaction survey shows that clients appreciate our helpful staff but find the order-tracking page confusing. This month, we will simplify the page and add clear delivery estimates. Please send examples of frequently asked questions to the web team by Thursday. We will test the revised page with a small group of customers before releasing it to everyone. <break time=\"1s\"/> Number 92. What concern did customers raise? <break time=\"15s\"/> Number 93. What are employees asked to submit? <break time=\"15s\"/> Number 94. What will happen before the revised page is released? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-09.mp3",
+    "part": 4,
+    "text": "Questions 95 through 97. Thank you for calling Seabrook Hotel. Our rooftop restaurant is temporarily closed for resurfacing. Breakfast is being served in the ground-floor garden room from six thirty to ten, with the same menu and prices. Guests who have a dinner reservation will be contacted individually to discuss alternatives. Room service continues to operate until eleven each evening.",
+    "start": 95,
+    "end": 97,
+    "ssml": "Questions 95 through 97. Thank you for calling Seabrook Hotel. Our rooftop restaurant is temporarily closed for resurfacing. Breakfast is being served in the ground-floor garden room from six thirty to ten, with the same menu and prices. Guests who have a dinner reservation will be contacted individually to discuss alternatives. Room service continues to operate until eleven each evening. <break time=\"1s\"/> Number 95. Why is the rooftop restaurant closed? <break time=\"15s\"/> Number 96. Where is breakfast available? <break time=\"15s\"/> Number 97. What service remains available until eleven? <break time=\"15s\"/>"
+  },
+  {
+    "name": "full-01-p4-10.mp3",
+    "part": 4,
+    "text": "Questions 98 through 100. I am pleased to announce the winner of this year's staff improvement award. Our warehouse team suggested reusable crates for deliveries between branches. During a three-month trial, damaged items fell by a quarter, and spending on disposable packaging dropped substantially. Next month, the system will be introduced at all regional branches. Please join me in thanking the warehouse team for an idea that benefits both our business and the environment.",
+    "start": 98,
+    "end": 100,
+    "ssml": "Questions 98 through 100. I am pleased to announce the winner of this year's staff improvement award. Our warehouse team suggested reusable crates for deliveries between branches. During a three-month trial, damaged items fell by a quarter, and spending on disposable packaging dropped substantially. Next month, the system will be introduced at all regional branches. Please join me in thanking the warehouse team for an idea that benefits both our business and the environment. <break time=\"1s\"/> Number 98. What did the warehouse team suggest? <break time=\"15s\"/> Number 99. What happened during the trial? <break time=\"15s\"/> Number 100. What will happen next month? <break time=\"15s\"/>"
+  }
+]

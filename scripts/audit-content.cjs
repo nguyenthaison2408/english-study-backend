@@ -8,6 +8,17 @@ function inspect(quizzes,{localAssets=false}={}) {
     if(!Number.isFinite(quiz.timeLimit)||quiz.timeLimit<=0)report('INVALID_DURATION');
     if(quiz.totalQuestions!==quiz.questions.length)report('QUESTION_COUNT_MISMATCH');
     if(quiz.part===0&&quiz.questions.length!==200)report('FULL_TEST_REQUIRES_200');
+    if(quiz.part===0&&quiz.questions.length===200){
+      const sections=[[0,6],[6,31],[31,70],[70,100],[100,130],[130,146],[146,200]];
+      sections.forEach(([start,end],partIndex)=>quiz.questions.slice(start,end).forEach((q,j)=>{
+        if(q.options?.length!==(partIndex===1?3:4))report('FULL_INVALID_OPTION_COUNT',start+j);
+        if(partIndex===0&&!q.questionImage)report('FULL_PART1_MISSING_IMAGE',start+j);
+        if(partIndex<4&&!q.questionAudio&&!quiz.audio)report('FULL_MISSING_LISTENING_AUDIO',start+j);
+      }));
+      for(const[start,end]of [[31,70],[70,100]])for(let i=start;i<end;i+=3){
+        if(new Set(quiz.questions.slice(i,i+3).map(q=>q.questionAudio)).size!==1)report('FULL_INCOMPLETE_LISTENING_GROUP',i);
+      }
+    }
     if([3,4].includes(quiz.part)&&quiz.questions.length%3)report('INCOMPLETE_LISTENING_GROUP');
     if(quiz.part===6&&quiz.questions.length%4)report('INCOMPLETE_READING_GROUP');
     const assets=new Set(quiz.audio?[quiz.audio]:[]);const ids=new Set();
@@ -33,7 +44,8 @@ function inspect(quizzes,{localAssets=false}={}) {
     if(localAssets)for(const asset of assets){
       if(!asset.startsWith('{{ASSET_BASE_URL}}/')){report('NONLOCAL_DEMO_ASSET');continue;}
       const name=asset.slice('{{ASSET_BASE_URL}}/'.length);
-      if(!/^[a-z0-9-]+\.(svg|wav)$/.test(name)||!fs.existsSync(path.join(root,'public/demo-assets',name)))report('MISSING_LOCAL_ASSET');
+      if(!/^[a-z0-9-]+\.(svg|wav|mp3)$/.test(name)||!fs.existsSync(path.join(root,'public/demo-assets',name)))report('MISSING_LOCAL_ASSET');
+      else if(name.endsWith('.mp3')){const mp3=fs.readFileSync(path.join(root,'public/demo-assets',name));if(mp3.length<1000||!(mp3.toString('ascii',0,3)==='ID3'||(mp3[0]===255&&(mp3[1]&224)===224)))report('INVALID_MP3');}
       else if(name.endsWith('.wav')){const wav=fs.readFileSync(path.join(root,'public/demo-assets',name));if(wav.length<1000||wav.toString('ascii',0,4)!=='RIFF')report('INVALID_WAV');}
     }
   }
